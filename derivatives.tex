@@ -1,0 +1,136 @@
+\subsection{When the derivatives pass to the limit}\label{sec:derivatives}
+Theorem~\ref{thm:local} controls graph values even at a double endpoint. Derivatives can have a different dependence on distant data. To measure it, keep a finite length $L$ of the history in the linear comparison~\eqref{eq:twoend}. Use the full matrices, $F=G=0$, and define
+\[
+ S_L v_0=w(0)\qquad\text{for }v(0)=v_0,\quad w(L)=0 .
+\]
+The comparison and solvability argument for~\eqref{eq:twoend} works on the full network by~\eqref{eq:supercomp}. Thus $S_L$ is nonnegative and increases with $L$. For $T=A+US$, the pair $(e^{Tt}v_0,S e^{Tt}v_0)$ solves the two differential equations. Consequently $S_L\le S$, and for $v_0\ge0$ the response at time zero to the data
+\begin{equation}\label{eq:pastloss}
+ v(0)=0,\qquad w(L)=S e^{TL}v_0
+\end{equation}
+is exactly $(S-S_L)v_0$.
+
+On a family of finite networks as in Theorem~\ref{thm:local} define
+\[
+ \Delta(L)=\sup\norm{S-S_L}_\infty .
+\]
+For a family of fields let $\Omega(d)$ be the supremum of the operator norm of differences of $D\psi$ at phases at maximum distance at most $d$, over the family. Use flat coordinates and the maximum norm. When specified, $\omega$ is a common nondecreasing modulus of continuity of the derivatives of the fast-time vector fields on their products, with $\omega(0+)=0$.
+
+\begin{theorem}\label{thm:tails}
+The following statements hold with constants uniform over the family.
+\begin{enumerate}
+\item In the variational equation along a graph history, prescribe the slow variation at $0$ and set the fast variation to zero at backward time $L$. The resulting map to the fast variation at $0$ differs from $D\psi$ in block norms by at most $S-S_L$. For the class of Definition~\ref{def:class} the bound is attained simultaneously at every $L$.
+\item With $R_j$ from~\eqref{eq:radius},
+\begin{equation}\label{eq:tailtest}
+ \lim_{L\to\infty}\Delta(L)=0
+ \quad\Longleftrightarrow\quad
+ \lim_{m\to\infty}\sup\norm{\sum_{j\ge m}R_j}_\infty=0 .
+\end{equation}
+Under the enlarged bounds of Theorem~\ref{thm:local}, $\Delta(L)\le C e^{-cL}$.
+\item If the field derivatives have common modulus $\omega$, then
+\begin{equation}\label{eq:uppermod}
+ \Omega(d)\le 2\Delta(L)+C e^{CL}\omega(Ce^{CL}d).
+\end{equation}
+Suppose at every index there is an equilibrium phase $x_*$ and a tangent direction $v$ with $\abs v=\one$ such that
+\[
+ \abs{D\psi(x_*)v}=S\one ,
+\]
+as in~\eqref{eq:rotate}. Then, even without a common $\omega$,
+\begin{equation}\label{eq:lowermod}
+ \Delta(L)\le \Omega(d)+C e^{-cL}/d \qquad(0<d<1).
+\end{equation}
+\item If the limits in~\eqref{eq:tailtest} vanish and $\omega$ exists, the graphs on rooted limits in Corollary~\ref{cor:limit} are Fr\'echet $C^1$ in the supremum norm. The finite derivatives applied to uniformly bounded directions converge at each fixed site when the phases and directions converge locally. If also $\omega(d)\le C d^\alpha$ for some $\alpha>0$ and the enlarged bounds hold, the finite and limiting derivatives have a common positive H\"older exponent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partproof{(1)}
+The linear boundary problem is uniquely solvable. Indeed the homogeneous problem has zero solution by applying~\eqref{eq:diff} and~\eqref{eq:supercomp} to lengths, so the same square linear map argument as for~\eqref{eq:twoend} applies. For a slow direction of block lengths $v_0$, the true fast variation at $L$ is bounded by $S e^{TL}v_0$ by~\eqref{eq:growth}. Comparison on the difference with~\eqref{eq:pastloss} gives the bound. In~\eqref{eq:rotate} the phase and imaginary variations at equilibrium satisfy exactly~\eqref{eq:twoend} by~\eqref{eq:exactvar}. Thus the difference of the maps on a real direction $v_0$ is $\iu(S-S_L)v_0$.
+
+\partproof{(2)}
+We relate the order of a term in~\eqref{eq:radius} to the number of integrations in~\eqref{eq:walkop}. Write $E=\binom I0$ for the constant matrix embedding the slow columns. For a matrix of functions use subscript $z$ to select the fast rows. Then
+\begin{equation}\label{eq:sumwalk}
+ S_L=\sum_{j\ge0}(\mathcal P_L^j E)_z(0),\qquad
+ R_j=(\mathcal P_\infty^j E)_z(0).
+\end{equation}
+For the first identity iterate the integral equation with data $E$. Its solution on $[0,L]$ is bounded in row norm by $C e^{CL}$ by comparison with $(e^{Tt},S e^{Tt})$. After $m$ integrations the remainder at zero in the fast rows is bounded by
+\begin{equation}\label{eq:remainder}
+ C e^{CL-c m^{1/3}}\qquad (m\ge L^3,\ m\ge1)
+\end{equation}
+by Step~2 of Theorem~\ref{thm:local}, enlarging the interval to $[0,m^{1/3}]$ in the positive walk integral.
+
+For the second identity form the formal series $R(z)=\sum_{j\ge1}z^j R_j$. With $A,U,V,B$ multiplied by $z$, it solves~\eqref{eq:ric} by~\eqref{eq:radius}. Hence
+\[
+ v(t)=e^{z(A+UR(z))t},\qquad w(t)=R(z)v(t)
+\]
+solve~\eqref{eq:twoend} with the scaled matrices and zero inputs, prescribing only $v(0)=I$. Each coefficient is polynomial in $t$. Integrating each fast equation from the right against $e^{-\gamma_i(u-t)}$ therefore leaves no boundary term at infinity. The coefficient at order zero is $E$ and each next coefficient is $\mathcal P_\infty$ of the preceding one, proving~\eqref{eq:sumwalk}.
+
+At any fixed order $j$ the finite terms converge uniformly in row norm to the infinite ones. Indeed an omitted walk must have total increase at least $L$. With $\gamma_*=\inf_i\gamma_i>0$, replacing $\Gamma$ by $\Gamma/2$ bounds the omitted mass by $e^{-\gamma_*L/2}$ times the unrestricted mass for those new holding rates. That mass at order $j$ is $2^j R_j$ by homogeneity of~\eqref{eq:radius}. The same formal calculation works for these coefficients regardless of convergence of their sum. Since the terms are nonnegative, uniform convergence of the tails on the right of~\eqref{eq:tailtest} gives that on the left. Conversely
+\[
+ \sup\norm{\sum_{j\ge m}R_j}_\infty
+ \le\Delta(L)+C e^{CL-c m^{1/3}}\qquad(m\ge\max(1,L^3))
+\]
+by~\eqref{eq:remainder}. First take $L$ large and then $m$ large. Under the enlarged bounds use $\Gamma/(1+\theta)$ instead of $\Gamma/2$. The new coefficients $(1+\theta)^j R_j$ have uniformly bounded sums. Summing the omitted mass bound yields exponential decay with $c=\gamma_*\theta/(1+\theta)$.
+
+\partproof{(3)}
+Take two histories with terminal phases at distance at most $d$. Their distances on $[0,L]$ are at most $C e^{CL}d$ by~\eqref{eq:growth}. The two truncated variations of part~(1) with the same unit terminal direction are bounded by $C e^{CL}$ by comparison with the full positive solution. In their difference equation the change in the linearized coefficients thus gives inputs of norm at most $C e^{CL}\omega(C e^{CL}d)$. Both boundary differences vanish. The estimate at time zero follows by integrating~\eqref{eq:supercomp} with these inputs as in Step~1 of Theorem~\ref{thm:local}. Part~(1) gives~\eqref{eq:uppermod}.
+
+For the reverse estimate compare $x_*$ and $x_*+d v$ in flat coordinates. For the two graph histories on $[0,L]$ the fast discrepancy at zero is bounded above by
+\[
+ d S_L\one + C e^{-c L}\one .
+\]
+Indeed the first term is the response to the slow data and the second bounds the fast boundary contribution by~\eqref{eq:supercomp}. Taylor's formula gives the lower bound $d S\one-d\Omega(d)\one$. This proves~\eqref{eq:lowermod} since the row sums of $S-S_L$ are nonnegative.
+
+\partproof{(4)}
+Equation~\eqref{eq:uppermod} gives $\Omega(d)\to0$. The secant quotients with step $d>0$ in directions of norm at most one are within $\Omega(d)$ of the finite derivatives in those directions. For any limiting phase and direction, approximate both on increasing balls. For fixed $d$, the secants converge sitewise by Corollary~\ref{cor:limit}. Thus the finite derivative values in the given directions have a limit at each site, independent of the approximations, by letting $d\downarrow0$. The resulting operator is bounded and linear by the finite estimates and simultaneous approximation of directions. Its error in the limiting secant quotient is at most $\Omega(d)$ at every site, uniformly in the direction. This proves Fr\'echet differentiability. Simultaneously approximating two phases with their distance preserved gives the same continuity bound on the derivative. For the last assertion take $L$ to be a sufficiently small positive multiple of $\log(1/d)$ in~\eqref{eq:uppermod} and use part~(2).
+\end{proof}
+
+The tail condition in~\eqref{eq:tailtest} has a local interpretation. For each fast root $o$ record the single number $(S\one)_o$. Use local convergence of just the graph and the matrix marks $\Gamma,A,U,V,B$. Then~\eqref{eq:tailtest} with zero limits is equivalent to
+\[
+ (S\one)_o\longrightarrow(S_\infty\one)_{o_\infty}
+\]
+along every convergent sequence of these rooted networks, where $S_\infty$ is the sum in~\eqref{eq:radius} on the limit. Indeed each finite partial row sum converges by locality and the uniform bound on $\Gamma^{-1}$. The full sum at the limit is bounded by the same uniform constant. Thus the tail condition suffices. Conversely if it fails, choose roots with tail at least $\eta>0$ at orders tending to infinity. By compactness of the bounded marks and bounded degree, pass to a locally convergent subsequence along which the recorded numbers converge. Their limit exceeds every limiting partial row sum by at least $\eta$, contradicting the asserted convergence.
+
+There is a direct consequence for a countable network in Theorem~\ref{thm:countable}. If
+\[
+ \lim_{m\to\infty}\norm{\sum_{j\ge m}R_j}_\infty=0
+\]
+and the row derivatives have a common modulus in the supremum norm, then the graph is Fr\'echet $C^1$. Indeed the finite restrictions with exterior variables fixed at zero inherit the same modulus and have each coefficient in~\eqref{eq:radius} bounded by the corresponding restricted coefficient of the full network. Apply Theorem~\ref{thm:tails}\textup{(4)} to this exhaustion. The argument works simultaneously on all connected components, since the estimates are uniform in the sites.
+
+\input{critical}
+
+\subsection{Loss of derivative regularity as the network grows}
+The logarithmic loss of Theorem~\ref{thm:criticalmod} can arise uniformly over a family even when all components at every finite size have intervals of positive length. We first compute the common modulus for the paths~\eqref{eq:localchain} and then give connected graphs with a limit that fails to be differentiable.
+
+For~\eqref{eq:localchain} the derivative at zero equals $S=I-\sqrt{I-V}$. Indeed $2S=V+S^2$ and the displayed polynomial is the least solution by iteration from zero or by comparing coefficients up to the nilpotency order. The variational equation at zero is~\eqref{eq:exactvar} and the argument of Section~\ref{sec:rotation} applies. We have
+\begin{equation}\label{eq:chainloss}
+ \Delta(L)=1/(1+L)
+\end{equation}
+over all sizes. To see this, expand~\eqref{eq:sumwalk}. Each term in $S-S_L$ is a sum of nonnegative multiples of powers of $V$, with scalar coefficients independent of $n$. Its largest row sum is at site zero, where powers up to $n$ contribute one and higher powers vanish. Taking the supremum over $n$ therefore amounts to putting $V=1$ and using the scalar comparison with $A=U=V=1$, $D=3$. In this comparison $S=1$. The scalar solution of~\eqref{eq:twoend} with $R=L$, $v_0=1$ and $w_R=0$ gives $S_L=L/(1+L)$. This proves~\eqref{eq:chainloss}. The field derivatives are uniformly Lipschitz. Taking $L$ a small multiple of $\log(1/d)$ in~\eqref{eq:uppermod} and a large multiple in~\eqref{eq:lowermod} gives the sharp uniform order
+\[
+ \Omega(d)\asymp 1/\log(1/d).
+\]
+
+For the second family use $\eps=1$ and fast sites $0\le j\le n$. At each $j$ take a separate slow chain of length $j+1$. In forward time let
+\begin{equation}\label{eq:nondiff}
+ \begin{aligned}
+ x_{j,l}'&=-\sin x_{j,l}-2\sin x_{j,l+1} &&(0\le l\le j),\\
+ z_j'&=-2z_j+\beta_j z_{j+1}+2^{-j}\sin x_{j,0},
+       &\qquad \beta_j&=8^{-(j+1)} .
+ \end{aligned}
+\end{equation}
+Omit the missing terms at the ends, putting $\beta_n=0$ in the finite system. Use unit fast radii, $f_j=2-\beta_j$, $C_a=0$, $U=0$ and the absolute coefficients for $A,B,V=u$, with $\Gamma=2I$. The equations are analytic with uniform bounds on each order of derivatives. For $w=\one$ the second inequality of~\eqref{eq:super} holds. For the first use
+\[
+ R_{j,(k,l)}
+  =\left(\prod_{i=j}^{k-1}\beta_i\right)2^{l-k}
+                 \binom{k-j+l}{l}\quad(k\ge j),\qquad
+ R_{j,(k,l)}=0\quad(k<j).
+\]
+Indeed $DR=V+RA$ by Pascal's identity, with the empty product equal to one. At $k=j$ the sum over $l$ is at most two. At $k>j$ the product is at most $8^{-k}$ and the binomial coefficient is at most $4^k$. Thus $\norm R_\infty$ is uniformly bounded.
+
+Root at $z_0$ and let $n\to\infty$. In the limit change only the terminal value of $x_{j,j}$ from the zero phase. Then all fast sites with index above $j$ stay zero by the decoupled slow chains and exponential stability of the fast tail. The derivative of the graph value at $z_j$ in this direction is
+\[
+ 2^{-j}\int_0^\infty e^{-2t}e^t(2t)^j/j!\dd t=1 .
+\]
+The factor $e^t(2t)^j/j!$ is the backward variation in $x_{j,0}$, and also bounds the difference quotient in modulus by the slow comparison, justifying integration for fixed $j$. But the graph value at $z_j$ is bounded by $2^{-j-1}$ for every such phase change. Taking changes of size $2^{-j/2}$ as $j\to\infty$ contradicts Fr\'echet differentiability at zero in the supremum norm. Thus the common Lipschitz and attraction bounds alone do not give $C^1$ regularity in the rooted limit.
+
+Keep the bounds of~\eqref{eq:nondiff} and replace the field by $x'=0$, $z_j'=-2z_j$. Every graph is now zero. To compute the comparison error, fix $j\le n$. No slow variable in chain $j$ reaches a fast site of index greater than $j$. Thus for $s_l=S_{j,(j,l)}$ the equation $DS=V+SA$ reduces to $s_0=2^{-j}$ and $s_l=2s_{l-1}$ for $1\le l\le j$. Hence $s_j=1$. Every walk from $x_{j,j}$ to $z_j$ needs at least $j$ slow edges and one edge to $z_j$. By~\eqref{eq:radius}, $(R_k)_{j,(j,j)}=0$ for $k<j+1$. The tail starting at $j+1$ therefore retains the entire unit entry. As $j$ grows, uniform decay in~\eqref{eq:tailtest} fails although all graph derivatives vanish.

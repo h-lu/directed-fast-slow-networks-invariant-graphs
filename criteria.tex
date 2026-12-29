@@ -1,0 +1,233 @@
+\section{What the block bounds guarantee}\label{sec:criteria}
+
+We first specify the displacement and derivative information available at each site. An estimate for displacements answers the tracking question directly. The derivative bounds give a different test for existence of a graph because a change in the slow motion can return through the network.
+
+\subsection{Displacements from a reference graph}\label{sec:class}
+Fix positive integers $p,m$. There are $p$ slow blocks $x_a\in\T^{k_a}$ and $m$ fast blocks $z_i\in\R^{q_i}$, with positive finite dimensions. Write $\bX$ for the product of the tori and $\abs z$ for the column of block lengths. For two slow states write $\mathrm d(x,\tilde x)$ for the column of shortest flat distances. In fast time $s$ the equations are
+\begin{equation}\label{eq:model}
+ x'_a=\eps F_a(x,z),\qquad z'_i=G_i(x,z),\qquad \eps>0 .
+\end{equation}
+The fields may depend on $\eps$. For a reference graph $y=h_0(x)$, the coordinates $z=y-h_0(x)$ give a term $-\eps Dh_0 F$ in $G$. We study both the size of $z$ and the existence of an exact graph in these same coordinates.
+
+Let $\Gamma=\diag(\gamma_i)$ with $\gamma_i>0$, let $B\ge0$ have zero diagonal, and assume
+\begin{equation}\label{eq:D}
+ D=\Gamma-B,\qquad d=-\sa(-D)>0 .
+\end{equation}
+Here $\sa$ denotes the spectral abscissa. Since $-D$ has nonnegative off-diagonal entries, $e^{-sD}\ge0$ for $s\ge0$, by the exponential series after a scalar shift. For $y<d$,
+\begin{equation}\label{eq:inv}
+ (D-yI)^{-1}=\int_0^\infty e^{ys}e^{-sD}\dd s\ge0 .
+\end{equation}
+An entry is positive exactly when there is a directed path from its column to its row in $B$, including paths of length zero.
+
+Fix $f>0$ and set $h=D^{-1}f>0$. We use the closed product of balls
+\[
+ \bZ=\{z:\abs z\le\eps h\}.
+\]
+Let $L,P,u$ be nonnegative matrices of sizes $p\times p$, $p\times m$, $m\times p$, with $L_{aa}>0$. For each $a$ fix a nonnegative $m\times m$ matrix $C_a$. We require $(C_a)_{ij}=0$ when $i\ne j$ and $B_{ij}=0$. This allows the slow state to change the local fast dynamics as well as the transmissions on directed edges.
+
+\begin{definition}\label{def:class}
+For these data consider all $C^1$ fields on a neighborhood of $\bX\times\bZ$ satisfying on the closed product
+\begin{equation}\label{eq:class}
+\begin{aligned}
+ &\abs{G_i(x,0)}\le\eps f_i,\qquad
+ \sym D_{z_i}G_i\le-\gamma_i I,\qquad
+ \norm{D_{z_j}G_i}\le B_{ij}\quad (j\ne i),\\
+ &\norm{D_{x_a}G_i}\le\eps u_{ia}+(C_a\abs z)_i,\\
+ &\sym D_{x_a}F_a\ge-L_{aa}I,\qquad
+ \norm{D_{x_c}F_a}\le L_{ac}\quad(c\ne a),\qquad
+ \norm{D_{z_i}F_a}\le P_{ai}.
+\end{aligned}
+\end{equation}
+The symmetric parts are ordered as quadratic forms. An invariant graph is the graph of a continuous function $\psi:\bX\to\bZ$ invariant under the flow in both time directions. For fixed data, a guarantee means that the conclusion holds for every field satisfying~\eqref{eq:class} on this product and for every choice of block dimensions unless they are specified.
+\end{definition}
+
+Even forward invariance of such a graph suffices. At a fixed positive time its slow projection, as a map of the initial slow variable, lifts to $\xi\mapsto\xi+r(\xi)$ with bounded continuous periodic $r$. For any target $\eta$, Brouwer's theorem applied to $\xi\mapsto\eta-r(\xi)$ on a large ball gives a preimage. Together with uniqueness of solutions, this gives complete orbits in the graph.
+
+The one-sided bounds in~\eqref{eq:class} act in opposite directions of time. The first line alone gives forward invariance of $\bX\times\bZ$ and
+\begin{equation}\label{eq:track}
+ \abs{z(s)}\le e^{-sD}\abs{z(0)}+\eps D^{-1}(I-e^{-sD})f,\qquad s\ge0 .
+\end{equation}
+Indeed differentiation of block lengths, using the segment from $0$ to $z$, gives the upper right derivative bound $-D\abs z+\eps f$. At a face $\abs{z_i}=\eps h_i$ it is nonpositive. To justify invariance, in a small neighborhood project each fast block radially to its ball. At an exceeding or active block the radial derivative at the projected state is nonpositive. The difference of the two fields is bounded by a constant times the maximum excess. Gronwall's inequality for that excess proves invariance. Integration of the length inequality gives~\eqref{eq:track}.
+
+For any absolute monotone norm $E$ on the block lengths, tracking from $z(0)=0$ means that $\sup_{0\le s\le T/\eps}\norm{\abs{z(s)}}_E\to0$ for a fixed slow horizon $T>0$. Along any sequence of data, the necessary and sufficient condition for this convergence uniformly over the class is
+\begin{equation}\label{eq:trackiff}
+ \eps\norm{D^{-1}(I-e^{-TD/\eps})f}_E\longrightarrow0 .
+\end{equation}
+In fact the forcing term in~\eqref{eq:track} is nondecreasing, and the scalar system $z'=-Dz+\eps f$, $F=0$ attains equality throughout. For initial errors $\abs{z(0)}\le w\le\eps h$ one needs in addition $\max_{0\le s\le T/\eps}\norm{e^{-sD}w}_E\to0$, by the same system. If $F$ has common Lipschitz bounds in the chosen slow and fast norms, Gronwall's inequality on the slow interval also gives convergence to the motion generated by $F(x,0)$ with the same initial phases.
+
+\subsection{The component intervals}\label{sec:intervals}
+For two histories in the product, the derivative of $G_i$ in $x_a$ costs at most $\eps K_{ia}$ per unit change of phase, where
+\begin{equation}\label{eq:blocks}
+ K_{ia}=u_{ia}+(C_a h)_i,\qquad A=\eps L,\qquad U=\eps P,\qquad V=\eps K .
+\end{equation}
+All three matrices $A,U,V$ refer to fast time. When a forward invariant product is given directly we shall also use these letters for nonnegative derivative bounds in fast time, still with $A_{aa}>0$.
+
+\begin{definition}\label{def:interval}
+Form the directed graph on slow and fast blocks with an edge from column to row for every positive entry of
+\[
+ \begin{pmatrix}A&U\\V&B\end{pmatrix}.
+\]
+Order its strongly connected components topologically, with sources first. Write $i\sto j$ for a path from component $i$ to a \emph{different} component $j$. Subscripts on the block matrices will indicate restrictions to components. In particular $D_j$ is the principal fast submatrix in component $j$, and $V_j$ is taken after computing $h$ on the full network.
+
+A component containing both kinds of blocks is called mixed. On a mixed component $j$ let
+\begin{equation}\label{eq:test}
+ W_j(y)=\begin{pmatrix}A_j-yI&U_j\\ V_j&-D_j+yI\end{pmatrix},
+ \qquad I_j=\{y\in\R:\sa(W_j(y))\le0\}.
+\end{equation}
+When nonempty, $I_j=[a_j,b_j]$. For a purely slow component put $a_j=\rho(A_j)$, $b_j=\infty$, and for a purely fast component put $a_j=0$, $b_j=-\sa(-D_j)$. Here $\rho$ denotes the spectral radius.
+\end{definition}
+
+Lemma~\ref{lem:interval} below proves the interval assertion. Equivalently the test for a mixed component is
+\begin{equation}\label{eq:resolvent}
+ \rho\big(A_j+U_j(D_j-yI)^{-1}V_j\big)\le y,\qquad
+                0<y<-\sa(-D_j).
+\end{equation}
+For one slow and one fast block with losses and couplings $A,U,V,D>0$, this becomes $A+2\sqrt{UV}\le D$ after optimization. At equality the only rate is $(D+A)/2$.
+
+We now give the criterion for an invariant graph. For the error at the current phase write
+\[
+ e(s)=\abs{z(s)-\psi(x(s))}.
+\]
+
+\begin{theorem}\label{thm:exist}
+For the fixed data, a necessary and sufficient condition that every system in Definition~\ref{def:class} have an invariant graph is
+\begin{equation}\label{eq:exist}
+ I_j\ne\varnothing\quad\text{for each mixed component }j.
+\end{equation}
+When~\eqref{eq:exist} holds, the graph is unique and consists exactly of the points with an entire past in the product. There are $C,c>0$ depending only on the given data and block dimensions such that $\norm{e(s)}_\infty\le Ce^{-cs}$ throughout the product for $s\ge0$.
+If~\eqref{eq:exist} fails, there is a real analytic system satisfying~\eqref{eq:class} globally, with one real coordinate in every block, which has no continuous invariant graph over $\bX$ anywhere.
+\end{theorem}
+
+The positive conclusions still hold for any forward invariant product of closed balls of positive radii with the derivative bounds in~\eqref{eq:class}, using $\norm{D_{x_a}G_i}\le V_{ia}$ in place of the second line. The forcing bound and the particular formula for $V$ enter the class converse. The same distinction applies to the regularity results below.
+
+\subsection{Regularity and sharp bounds}\label{sec:results}
+The additive error estimate in Theorem~\ref{thm:exist} permits a graph with very low regularity. To bound the error in proportion to the initial discrepancy, we shall use a comparison of rates along paths between components.
+
+\begin{theorem}\label{thm:lip}
+Assume~\eqref{eq:exist}. The data guarantee a Lipschitz invariant graph for every system in Definition~\ref{def:class} if and only if
+\begin{equation}\label{eq:sep}
+ a_i<b_j\qquad (i\sto j).
+\end{equation}
+Under~\eqref{eq:sep} the graph is $C^1$, even when $a_j=b_j$ inside one or more mixed components. There is a least nonnegative solution $S$ of
+\begin{equation}\label{eq:ric}
+ DS=V+SA+SUS .
+\end{equation}
+With $H=D-SU$ one has $\sa(-H)<0$ and
+\begin{equation}\label{eq:sharp}
+ \abs{\psi(x)-\psi(\tilde x)}\le S\,\mathrm d(x,\tilde x),\qquad
+ e(s)\le e^{-Hs}e(0)\quad(s\ge0).
+\end{equation}
+A single analytic system attains the two right sides to first order in every nonnegative direction of the initial distances, at each fixed $s$ in the second estimate. When~\eqref{eq:sep} fails, the graph of some real analytic system is not Lipschitz at an equilibrium. The sharpness and failure assertions here allow two real coordinates per fast block and one per slow block.
+\end{theorem}
+
+All interval configurations allowed by Definition~\ref{def:interval} can occur. Take $\eps=f_i=1$, $C_a=0$. For a mixed interval $[a,b]$ with $0<a\le b<\infty$ use one block of each type and set
+\[
+ A=a/2,\qquad D=a+b-A,\qquad U=V=\sqrt{(a-A)(b-A)}
+\]
+within the component. Then~\eqref{eq:resolvent} is equivalent to $(y-a)(y-b)\le0$. Pure intervals use just the corresponding scalar $A$ or $D$. Entries from earlier to later components can be chosen positive on any specified edges of a directed acyclic graph. The fast matrix remains triangular with positive diagonal.
+
+For example, two mixed components can have singleton intervals $\{1\}$ and $\{3\}$. With an edge from the first to the second,~\eqref{eq:sep} holds despite the absence of a common rate. Reversing the edge preserves~\eqref{eq:exist} but can reduce the H\"older exponent to $1/3$ in the sense of the next theorem.
+
+\begin{definition}\label{def:path}
+For a directed path of components starting at a component $i$ with slow blocks, begin with $(\eta,r)=(a_i,1)$. At each subsequent component $j$ replace the pair by
+\begin{equation}\label{eq:path}
+ \eta'=\max\{a_j,\min\{b_j,\eta\}\},\qquad
+ r'=r\min\{1,\eta'/\eta\}.
+\end{equation}
+Let $r_*$ be the minimum of $1$ and all final values of $r$ for paths ending at components with fast blocks.
+\end{definition}
+
+Each decrease of $\eta$ can reduce the exponent. For instance, take four successive pure blocks, slow, fast, slow, fast, on a directed path. Let the slow rates be $4,6$ and the fast rates $2,3$ in that order. The successive pairs on the full path are
+\[
+ (4,1),\quad (2,1/2),\quad (6,1/2),\quad (3,1/4).
+\]
+Here $r_*=1/4$, strictly smaller than any ratio $b_j/a_i$ for an individual pair with $i\sto j$ and $a_i>0$.
+
+To decide regularity at $r_*$ we also need the order of the logarithmic factor. There are two ends to a history. A resonance can increase the estimate near one end, whereas a repeated rate within a single component imposes a restriction from the opposite end. The three logarithmic powers below correspond to the left end, the interior and the right end of a backward time interval, after removing the exponential dependence on time. The scalar solution of~\eqref{eq:twoend} in Section~\ref{sec:powers} explains the two initial triples in Definitions~\ref{def:log} and~\ref{def:faststart}.
+
+\begin{definition}\label{def:log}
+On each path of Definition~\ref{def:path}, carry three more numbers $(d_L,d_M,d_R)$. Start with $(0,0,0)$ if $a_i<b_i$ and $(0,0,-1)$ if $a_i=b_i$. When entering a component with endpoints $a,b$, use the \emph{incoming} rate $\eta$ in the following table, simultaneously with~\eqref{eq:path}.
+\begin{equation}\label{eq:logtable}
+\begin{array}{c|c|ccc}
+ &\text{condition}& d_L' & d_M' & d_R'\\ \hline
+ a<b & \eta<a & d_L & d_L & d_L\\
+ &\eta=a & d_L & d_M+1 & d_M+1\\
+ &a<\eta<b & d_L & d_M & d_R\\
+ &\eta=b & d_M+1 & d_M+1 & d_R\\
+ &\eta>b & bd_R/\eta & bd_R/\eta & bd_R/\eta\\ \hline
+ a=b &\eta<a & d_L & d_L & d_L-1\\
+ &\eta=a & d_M+1 & d_M+2 & d_M+1\\
+ &\eta>a & ad_R/\eta-1 & ad_R/\eta & ad_R/\eta
+\end{array}
+\end{equation}
+Among paths ending at a component with fast variables and giving $r=r_*$, let $d_*$ be the largest final $d_L$. Paths of length zero are included. If there is no path from a slow to a fast variable, set $d_*=0$.
+\end{definition}
+
+For a slow block of rate $a$ feeding a fast block of the same rate,~\eqref{eq:logtable} gives $(r_*,d_*)=(1,1)$. If the starting block is replaced by a mixed component with singleton interval $\{a\}$ and the fast rate is $b<a$, we obtain $(b/a,-b/a)$. Thus a negative power of the logarithm can also be sharp.
+
+\begin{theorem}\label{thm:power}
+Assume~\eqref{eq:exist}. Write $\delta=\norm{\mathrm d(x,\tilde x)}_\infty$. For all sufficiently small $\delta>0$, every system in Definition~\ref{def:class} satisfies
+\begin{equation}\label{eq:holder}
+ \norm{\abs{\psi(x)-\psi(\tilde x)}}_\infty
+       \le C\delta^{r_*}\big(\log(1/\delta)\big)^{d_*},
+\end{equation}
+where $C$ and the range of $\delta$ can be chosen for the given data and block dimensions. If some slow variable reaches a fast variable, a single real analytic system with one coordinate per slow block and two per fast block attains the reverse inequality with a positive constant for all sufficiently small $\delta$ along $x=\delta\one$, $\tilde x=0$, with $0$ an equilibrium phase. Otherwise every graph is constant.
+
+Consequently $r_*$ is the supremal guaranteed H\"older exponent in $(0,1]$. It is attained if and only if $d_*\le0$.
+\end{theorem}
+
+In particular $r_*=1$ when $a_i\le b_j$ for all $i\sto j$. Theorem~\ref{thm:lip} then distinguishes Lipschitz regularity from a logarithmic loss without using the table.
+
+The same calculation gives the sharp order at each fast site, even if the input distances have different orders of magnitude. For a slow block $a$ and a fast block $i$ let $r_{ia}$ and $d_{ia}$ be obtained by restricting the paths to those from the component of $a$ to the component of $i$. For $0<v<1$ put
+\[
+ \omega_{ia}(v)=v^{r_{ia}}(\log(1/v))^{d_{ia}}
+\]
+if such paths exist, with $\omega_{ia}(0)=0$. Otherwise set $\omega_{ia}\equiv0$.
+
+\begin{corollary}\label{cor:blockmod}
+Under~\eqref{eq:exist}, for sufficiently small phase distances $\delta_a=\mathrm d_a(x,\tilde x)$ we have
+\begin{equation}\label{eq:blockmod}
+ \abs{\psi_i(x)-\psi_i(\tilde x)}\le C\max_a\omega_{ia}(\delta_a).
+\end{equation}
+The analytic system in Theorem~\ref{thm:power} satisfies the reverse bound with a positive constant at $\tilde x=0$, $x=(\delta_a)_a$, simultaneously for all $i$ and every sufficiently small nonnegative column of phase distances.
+\end{corollary}
+
+We can also determine how long initial fast information persists. In this calculation the input is at the other end of a history. The same updates apply with a different initialization.
+
+\begin{definition}\label{def:faststart}
+Take paths starting at a component $j$ with fast variables, beginning with
+\begin{equation}\label{eq:faststart}
+ (\eta,r)=(b_j,b_j),\qquad
+ (d_L,d_M,d_R)=
+ \begin{cases}
+ (0,0,0),&a_j<b_j,\\
+ (-1,0,0),&a_j=b_j .
+ \end{cases}
+\end{equation}
+Use~\eqref{eq:path} and~\eqref{eq:logtable} on the remaining components. Among paths ending at the component of fast block $i$, let $\lambda_i$ be the smallest final $r$ and $d_i$ the largest final $d_L$ at that minimum. Include the path of length zero. For $s\ge1$ put
+\[
+ E_i(s)=e^{-\lambda_i s}s^{d_i}.
+\]
+\end{definition}
+
+We allow an error in the terminal phase at which the graph is evaluated. This gives one estimate for uncertainty in the current slow variables and for the effect of an unknown initial fast state.
+
+\begin{theorem}\label{thm:forget}
+Assume~\eqref{eq:exist}. For any trajectory in the product and any phase $\tilde x$ let $\delta_a=\mathrm d_a(x(s),\tilde x)$. For all sufficiently large $s$ and sufficiently small $\max_a\delta_a$,
+\begin{equation}\label{eq:forget}
+ \abs{z_i(s)-\psi_i(\tilde x)}
+ \le C\max\left\{E_i(s),\,\max_a\omega_{ia}(\delta_a)\right\}
+ \qquad(1\le i\le m).
+\end{equation}
+The constants and ranges depend only on the fixed data and dimensions. In a single analytic system with one real coordinate per slow block and two per fast block, for every such $s$ and nonnegative column $(\delta_a)_a$ there is a trajectory attaining the reverse bounds with a common positive constant, simultaneously for all $i$, with $x(s)=(\delta_a)_a$ and $\tilde x=0$.
+\end{theorem}
+
+In particular $E_i(s)$ is the sharp order of the absolute vertical error in Theorem~\ref{thm:exist}, by taking $\tilde x=x(s)$. A single mixed component with $a=b$ gives $e^{-bs}/s$. This extra factor $1/s$ concerns the absolute error over the whole product at large times. The proportional estimate in~\eqref{eq:sharp} is sharp at each fixed time in the limit of small initial error.
+
+Even the power of $s$ need not be integral. Take a chain of four pure components with intervals $[0,2],[0,2],[6,\infty),[0,3]$. The first two give $r=2$ and $(d_L,d_M,d_R)=(1,1,0)$ on the path from the first. The slow component raises the rate to $6$ with powers $(1,1,1)$, and the final projection halves $r$ and $d_R$. At the last site the resulting order $s^{1/2}e^{-s}$ dominates the contributions $e^{-s}$ and $e^{-3s}$ from the other fast starts.
+
+Under the weak ordering $a_j\le b_k$ for every $j\sto k$, $\lambda_i$ is the least $b_j$ among fast-containing components that can reach the component of $i$, including itself. Indeed up to the first increase of $\eta$, the pair satisfies $r=\eta$, the running minimum of the right endpoints. At an increase, $\eta$ becomes a left endpoint no larger than any later right endpoint. Thus no further decrease can occur.
+
+The path calculation does not require listing the paths. Suppose the endpoints on $q$ components with $e$ edges between them are given. Then $O(q(q+e))$ scalar operations and comparisons suffice for the global pair $(r_*,d_*)$ or for one fixed starting component and all destinations. It also suffices for the pairs $(\lambda_i,d_i)$ of Definition~\ref{def:faststart}, recorded once per component containing fast variables. In topological order keep one record per possible current rate $\eta$ at each component. Only finite positive endpoints can occur. At a fixed rate keep the least $r$ and, among ties, the three coordinatewise maxima of the logarithmic powers. Indeed the next multiplier of $r$ is fixed by $\eta$ and the target interval. Each entry of~\eqref{eq:logtable} is an increasing affine function of a single old entry, so taking these maxima commutes with each update even if different paths give the maxima. Merge the records and the permitted starts in arrays indexed by endpoints. An edge and an incoming rate require only one update, giving the stated bound. This calculation assumes exact comparisons of endpoints.
+
+We begin the proofs on one component at a time because the intervals in~\eqref{eq:exist} can be disjoint.

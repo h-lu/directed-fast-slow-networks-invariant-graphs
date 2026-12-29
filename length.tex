@@ -1,0 +1,103 @@
+\section{Graph and tracking scales for substochastic propagation}\label{sec:length}
+
+We measure the effective length of the fast network by its largest response to steady unit forcing. When $D\one\ge0$, the semigroup $e^{-sD}$ has row sums at most one. Even in this case a change in a frequency at a fast site can have a large cumulative effect before a signal returns to the slow equation.
+
+\subsection{A slow equation with a bounded observation}
+Take a single slow block of arbitrary positive dimension, with
+\begin{equation}\label{eq:lengthdata}
+ f=\one,\qquad u=0,\qquad C_1=I,\qquad
+ h=D^{-1}\one,\qquad R=\norm h_\infty,\qquad D\one\ge0.
+\end{equation}
+Use the fast bounds in~\eqref{eq:class}. On the slow row require
+\[
+ \sym D_x F\ge-lI,\qquad \norm{D_zF}_{\infty\to2}\le b
+ \qquad(l,b>0).
+\]
+Here the input norm is the maximum of the fast block lengths. The observation may vary with the state. In particular we impose no separate fixed caps on the observed sites.
+
+\begin{proposition}\label{prop:observed}
+For this class the exact guarantee of an invariant graph is
+\begin{equation}\label{eq:obs}
+ \eps l+\eps^2 b\,\norm{v(y)}_\infty\le y
+ \quad\text{for some }0<y<d,\qquad
+ v(y)=(D-yI)^{-1}h .
+\end{equation}
+When the test holds the graph is unique, Lipschitz with block constants $\eps v_i(y)$, and attracts exponentially at the given index. Failure can be realized with a fixed linear combination of saturated scalar fast inputs.
+\end{proposition}
+
+\begin{proof}
+Suppose~\eqref{eq:obs} holds and put $v=v(y)>0$. In backward time we have
+\[
+ X'\le\eps l X+\eps b\norm Z_\infty,\qquad
+ Z'\ge DZ-\eps h X.
+\]
+For $Y=Z-\eps v X$ this gives
+\[
+ Y'\ge D Y-\eps^2 b\, v\norm{Y_+}_\infty ,
+\]
+where $Y_+$ denotes the positive part. Indeed $Dv=h+yv$ and $\norm Z_\infty\le\eps\norm v_\infty X+\norm{Y_+}_\infty$. In forward time the positive maximum of $Y_i/v_i$ decays at rate at least $y-\eps^2 b\norm v_\infty\ge\eps l$. This follows by taking an active row and using $Dv\ge yv$ there. Thus on bounded pasts $Z\le\eps v X$. Existence, uniqueness and the Lipschitz bound follow by the construction in Section~\ref{sec:components}. For the forward deviation from this graph, comparison over a short interval as in Lemma~\ref{lem:assembly} gives
+\[
+ D^+e\le-De+\eps^2 b\,v\norm e_\infty.
+\]
+The same maximum argument gives exponential attraction.
+
+Conversely $v_i(y)$ are increasing convex functions by~\eqref{eq:inv}, and $\norm{v(y)}_\infty\to\infty$ as $y\uparrow d$ by pairing with a nonnegative left eigenvector of $D$ at $d$. If~\eqref{eq:obs} fails, the function
+\[
+ \max_i\{\eps l+\eps^2 b\,v_i(y)-y\}
+\]
+has a strictly positive minimum on $[0,d)$. At an interior minimum the smallest and largest active derivatives straddle zero, by the left and right derivatives of a finite maximum. At zero the largest active derivative is nonnegative. Thus a convex combination of the active functions has the same minimum by convexity. Mixing its weights slightly with the uniform weights gives $g>0$, $g^t\one=1$, with
+\[
+ \eps l+\eps^2 b\,g^t v(y)>y\quad(0\le y<d).
+\]
+Indeed the other combination is bounded below by $-d$. With $P=bg^t$ the influence graph consists of a single mixed component since $K=h>0$. The counterexample of Section~\ref{sec:obstruction} satisfies the observation bound because the sum of the block bounds is $b$.
+\end{proof}
+
+\subsection{The role of the steady displacements}
+Fix the whole list $h>0$ in~\eqref{eq:lengthdata} and allow all $D$ satisfying~\eqref{eq:D} and~\eqref{eq:lengthdata}. Let the distinct entries and their successive spacings be
+\[
+ 0=r_0<r_1<\dots<r_q=R,\qquad
+ L_j=r_j-r_{j-1},\qquad Q_h(y)=\prod_{j=1}^{q}(1-yL_j)^{-1},
+\]
+where $q$ denotes the number of distinct positive entries. For each such $D$ the parameters $\eps>0$ satisfying~\eqref{eq:obs} form an interval. We compute its two extremes to locate the graph threshold throughout this class.
+
+\begin{theorem}\label{thm:gtvolume}
+Over the stated matrices $D$, the largest interval is given by
+\begin{equation}\label{eq:gtlargest}
+ \eps l+\eps^2 b\,\frac{Q_h(y)-1-y R}{y^2}\le y
+              \qquad\text{for some }0<y<1/\max_j L_j.
+\end{equation}
+The smallest is given by
+\begin{equation}\label{eq:gtsmallest}
+ \eps l R+2\eps\sqrt{b R^3}\le1 .
+\end{equation}
+Both are attained. At fixed $q,R$ the largest interval uses $Q_h(y)=(1-yR/q)^{-q}$.
+\end{theorem}
+
+Let $\tau$ be the absorption time of the chain with transient generator $-D$ started at a state of mean $R$. Ordering the states by their mean absorption times, Aldous and Shepp~\cite[\S2, (2.8)--(2.9), p.~472]{AS} obtain $\operatorname{Var}\tau\ge\sum_j L_j^2$, since ties contribute zero spacings. This is the second-moment comparison in~\eqref{eq:gtorder} at the highest level. Indeed $\sum_j L_j=R$ and
+\[
+ Q_h(y)=1+Ry+\tfrac12\Big(R^2+\sum_j L_j^2\Big)y^2+O(y^3).
+\]
+For an absorption time of fixed phase-type order the Erlang comparison in convex order is classical~\cite{OCph}. Barritz~\cite[Proposition~11]{BarPH} gives this comparison at fixed conditional mean under a cap on the number of stages in a simple successful path, allowing loops and mixtures. In~\eqref{eq:gtlargest} the product retains each spacing of the distinct state means. The argument below uses a supporting line at every state.
+
+\begin{proof}
+Add an absorbing state $0$ with $h_0=0$ and use transition rates $B_{ij}$ and absorption rates $(D\one)_i$. For a function $F$ with value $F_0$ at absorption, the generator on live states is $\mathcal Q F=-DF+(D\one)F_0$. Thus $\mathcal Q h=-\one$. For $0<y<\min(d,1/\max_j L_j)$ set $F_0=1$ and
+\[
+ F_i=\prod_{k=1}^j(1-y L_k)^{-1}\qquad(h_i=r_j).
+\]
+The piecewise linear interpolant of $F$ against $h$ has left slope $y F_i$ at each positive $h_i$. The successive slopes increase, so each of these slopes gives a supporting line. Applying this line inequality to each jump from $i$, including absorption, gives $\mathcal Q F\ge-y F$. Hence
+\begin{equation}\label{eq:gtorder}
+ F\le (D-y I)^{-1}D\one=\one+y h+y^2 (D-y I)^{-1}h .
+\end{equation}
+We have $d\le1/\max_j L_j$, since otherwise the right side would stay finite at the first pole on the left. At the last level~\eqref{eq:gtorder} gives the lower bound on $\norm{v(y)}_\infty$ used in~\eqref{eq:gtlargest}.
+
+For attainment give each site with $h_i=r_j$ loss $1/L_j$ and just one predecessor with value $r_{j-1}$ and coefficient $1/L_j$ when $j>1$. There is no predecessor for $j=1$. Then $D^{-1}\one=h$, $d$ is the smallest loss and all the supporting lines give equality on the transitions used. The maximum of $(F_i-1-y h_i)/y^2$ is at the top level since the successive slopes exceed $y$. At fixed $q,R$, Jensen's inequality for $-\log(1-y L)$ minimizes the product at equal spacings, which also maximize the interval before the first pole.
+
+On the other side, $\norm{D^{-1}}_\infty=R$ implies $d\ge1/R$ and $\norm{v(y)}_\infty\le R^2/(1-y R)$ for $0<y<1/R$ by the Neumann series. Independent sites of losses $1/h_i$ give equality and $d=1/R$. For $\eps lR<1$ the maximum of $(y-\eps l)(1-y R)$ on $0<y<1/R$ is $(1-\eps lR)^2/(4R)$. Otherwise no such $y$ can pass. This gives~\eqref{eq:gtsmallest}.
+\end{proof}
+
+Thus for fixed $l,b>0$ and $R\to\infty$ the threshold for $\eps$ is of order $R^{-3/2}$ uniformly over the networks in~\eqref{eq:lengthdata}. Indeed~\eqref{eq:gtsmallest} suffices at a small multiple of this scale. Conversely $Q_h(y)\ge e^{yR}$ gives the necessary bound
+\[
+ \eps^2 b R^3\le\max_{v>0}\frac{v^3}{e^v-1-v}<\infty .
+\]
+
+For this class, uniform tracking from $z(0)=0$ in the maximum norm on a fixed positive slow interval requires exactly $\eps R\to0$. To see necessity put $U=T/\eps$ and $r(U)=\norm{\int_0^U e^{-sD}\one\dd s}_\infty$. Since $e^{-sD}\one$ decreases componentwise, $\norm{e^{-UD}}_\infty\le r(U)/U$. If $\eps r(U)\to0$, then $r(U)/U\to0$ and splitting the integral at $U$ gives $R\le r(U)/(1-r(U)/U)$. Sufficiency follows from~\eqref{eq:track}.

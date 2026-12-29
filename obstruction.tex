@@ -1,0 +1,111 @@
+\section{When every continuous graph can be excluded}\label{sec:obstruction}
+
+Suppose one mixed component fails~\eqref{eq:exist}. We construct a system for which trajectories above and below the zero phase must arrive there with opposite fast displacements. With several slow phases, an extra issue is to arrange that they reach zero simultaneously. We first isolate the obstruction to remaining in the positive region.
+
+\subsection{An exponentially weighted tail estimate}\label{sec:tail}
+For a mixed component write $W(y)$ as in~\eqref{eq:test}. If the interval is empty, then $\min_{\R}\sa(W(y))>0$. This property persists under small perturbations of the four blocks preserving the signs and the strongly connected support. Indeed the lower bounds by the two principal spectral abscissae are coercive uniformly for nearby data.
+
+\begin{lemma}\label{lem:tail}
+Let $W$ have this empty interval. There are no bounded strictly positive columns $x(s),Y(s)$, locally absolutely continuous on a half-line, satisfying in forward time
+\begin{equation}\label{eq:tail}
+ \binom{-x'}{Y'}\ge W(0)\binom{x}{Y}
+\end{equation}
+almost everywhere there.
+\end{lemma}
+
+\begin{proof}
+Put $q=(x,Y)$ as a column and move the initial time to zero. Let $\alpha$ be the supremum of the real $y$ for which $\int_0^\infty e^{ys}\norm{q(s)}_1\dd s$ is finite. Boundedness gives $\alpha\ge0$. The estimate $Y_i'\ge-\gamma_iY_i$ gives $\alpha<\infty$. For $y<\alpha$ and $S_0\ge0$ integrate~\eqref{eq:tail} with weight $e^{y(s-S_0)}$ up to arbitrarily late times along which $e^{ys}q(s)\to0$. Integration by parts gives
+\[
+ W(y)\int_{S_0}^\infty e^{y(s-S_0)}q(s)\dd s
+     \le\binom{x(S_0)}{-Y(S_0)} .
+\]
+A positive left eigenvector $v$ of $W(\alpha)$ at its spectral abscissa satisfies $v^t W(y)\ge c\one^t$ with some $c>0$ for all $y$ close to $\alpha$. Thus for such $y<\alpha$,
+\[
+ J_y(S_0)=\int_{S_0}^\infty e^{ys}\norm{q(s)}_1\dd s
+ \le C e^{y S_0}\norm{q(S_0)}_1=-C J_y'(S_0)
+\]
+with $C$ independent of $S_0$ and $y$. Hence $J_y(S_0)\le J_y(0)e^{-S_0/C}$. Summing over successive unit intervals gives convergence at $y+1/(2C)$, a contradiction as $y\uparrow\alpha$.
+\end{proof}
+
+\subsection{A scalar analytic realization}
+We use one circle per slow block and one real fast variable at every site. Let $\mathcal A,\mathcal I$ be the sets of slow and fast sites in the failing component. Only the phases in $\mathcal A$ will move. Define
+\begin{equation}\label{eq:saturate}
+ H_0(x)=\tfrac12\sin(2x),\quad
+ \chi(x)=1-\sin^4 x,\quad
+ \phi_\sigma(x)=\sigma\tanh(\sin x/\sigma),\quad
+ \beta_\sigma(v)=\sigma\tanh(v/\sigma).
+\end{equation}
+The last two functions are bounded in modulus by $\sigma$, with derivatives bounded by one and equal to one at the origin. For small $\sigma>0$ set, on the full fast network,
+\begin{equation}\label{eq:shift}
+ D_\sigma=D+\sigma\sum_{a\in\mathcal A}C_a,\qquad
+ f_\sigma=f-\sigma\sum_{a\in\mathcal A}u_{\cdot a},\qquad
+ z_*=\eps D_\sigma^{-1}f_\sigma .
+\end{equation}
+The fast equation is
+\begin{equation}\label{eq:scalar}
+ z'=-D_\sigma z+\eps f_\sigma+
+      \sum_{a\in\mathcal A}\phi_\sigma(x_a)
+                (\eps u_{\cdot a}+C_a z).
+\end{equation}
+For $a\in\mathcal A$ take
+\begin{equation}\label{eq:slow}
+ F_a=-L_{aa}H_0(x_a)-\chi(x_a)
+ \left(\sum_{c\in\mathcal A\setminus\{a\}}L_{ac}\phi_\sigma(x_c)
+       +\sum_{i\in\mathcal I}P_{ai}\beta_\sigma(z_i-z_{*,i})\right),
+\end{equation}
+and let $F_a=0$ otherwise.
+
+The entries of the fast coefficient matrix off the diagonal are between $B_{ij}-2\sigma\sum_{a\in\mathcal A}(C_a)_{ij}$ and $B_{ij}$. For small enough $\sigma$ they are nonnegative with the same support as $B$. The diagonal entries are at most $-\gamma_i$, and the forcing lies between $0$ and $\eps f$. In particular~\eqref{eq:shift} gives $z_*>0$ and $z_*\to\eps h$ as $\sigma\downarrow0$. All bounds in~\eqref{eq:class} hold globally. For the slow diagonal bound use
+\[
+ 1-H_0'(x)=2\sin^2 x,\qquad
+ \abs{\chi'(x)}\le4\sin^2 x
+\]
+and take $\sigma$ small enough that the parentheses in~\eqref{eq:slow} have modulus at most $L_{aa}/2$ for each $a$.
+
+Let $Y=z-z_*$. Its equation is
+\begin{equation}\label{eq:center}
+ Y'=M(x)Y+\sum_{a\in\mathcal A}\phi_\sigma(x_a) V^\sigma_{\cdot a},
+ \quad M(x)=-D_\sigma+\sum_{a\in\mathcal A}\phi_\sigma(x_a)C_a,\quad
+ V^\sigma_{\cdot a}=\eps u_{\cdot a}+C_a z_* .
+\end{equation}
+The linear propagator for $M(x)$ is nonnegative and bounded by $e^{-D(s-s_0)}$ from $s_0$ to $s\ge s_0$. Thus on any bounded complete trajectory $Y$ is given by integration of the source from $-\infty$. Also $\abs z\le\eps h$ by~\eqref{eq:track} from the past. Using every fast site in~\eqref{eq:shift} is essential for $V^\sigma_{\cdot a}\to V_{\cdot a}$ when a transmission into the component depends on an exterior fast value.
+
+A fast site outside $\mathcal I$ that can reach $\mathcal I$ by fast edges has zero displacement $Y$ on these histories. Otherwise some active slow site could reach it through a source and fast edges, putting it in the same strongly connected component. Within $\mathcal I$ every fast site is reached by such a path. If $0<x_a\le\pi/2$ for all active phases throughout the past, then $Y_i>0$ for every $i\in\mathcal I$. This follows by successive integration along the path, using the positive lower bounds on the nonzero transmissions. The same strict sign holds at a first zero of a phase by integration over earlier times.
+
+\subsection{Simultaneous arrival of the phases}
+We now show that an entire family of trajectories from one corner must reach a coordinate face in finite time. Varying the starting phases then gives a trajectory reaching all those faces at once.
+
+\begin{proof}[Proof of the necessity in Theorem~\ref{thm:exist}]
+Assume there is a continuous invariant graph. It is compact, so all its trajectories have the bounded histories just described. We work in three steps.
+
+\partproof{Step 1. Starting near the upper corner.}
+Write $d_0=\pi/2$. For $x_a$ in a sufficiently small interval $[d_0-\xi,d_0]$, the velocity satisfies
+\[
+ -x'_a\ge c(d_0-x_a),\qquad x'_a=0\ \text{at }x_a=d_0 .
+\]
+Indeed $H_0$ vanishes simply at $d_0$, whereas $\chi$ vanishes at least quadratically and the other inputs are bounded. Thus any history ending in this corner remains there backwards and tends to the upper corner. Fix the inactive phases and use the graph states at
+\begin{equation}\label{eq:simplex}
+ x_a(0)=d_0-\xi t_a,\qquad t_a\ge0,\qquad\sum_{a\in\mathcal A} t_a=1 .
+\end{equation}
+A coordinate with $t_a=0$ remains on its upper face. Every other active phase decreases strictly until the first zero of any active phase, by~\eqref{eq:slow} and the sign of $Y$.
+
+\partproof{Step 2. A first zero exists.}
+If no phase reaches zero, all those starting below $d_0$ tend to zero, by the term $L_{aa}H_0$. Suppose at least one phase remains at $d_0$. A directed path from such a phase to a decreasing one has a segment from an upper phase to a decreasing phase through fast sites alone, or a single slow edge. In the first case,~\eqref{eq:center} gives a positive lower bound at late times along the segment by integration on successive intervals of fixed length. In either case the receiving phase has velocity bounded above by a negative constant near zero, a contradiction.
+
+Thus all active phases tend to zero, and $Y\to0$ by stability in~\eqref{eq:center}. Restrict to the failing component, with no external $Y$ input. For each small $\tau>0$, at all sufficiently late times,
+\[
+ \binom{-x'}{Y'}\ge
+ \begin{pmatrix}
+ (1-\tau)A &(1-\tau)U\\
+ (1-\tau)V^\sigma&-D_\sigma
+ \end{pmatrix}\binom{x}{Y}.
+\]
+Here the matrices on the right are restricted to the component. The estimate follows from the derivatives at zero in~\eqref{eq:saturate}, $\chi(0)=1$ and $M(x)\ge-D_\sigma$ along this trajectory. Choose $\sigma$ at the outset, and then $\tau$, sufficiently small that the perturbed interval remains empty. Lemma~\ref{lem:tail} excludes this positive tail.
+
+\partproof{Step 3. The common slow point.}
+At the first zero some hitting phase has strictly negative velocity. Indeed the set of hitting phases is a proper nonempty subset of the mixed component and has an incoming edge from outside that subset within the component. Its sender is a positive phase or a strictly positive fast displacement. Thus~\eqref{eq:slow} gives transversality for the receiver. The first hitting time depends continuously on the simplex parameter. Positivity on compact intervals strictly before the hit gives lower semicontinuity, and a crossing of the transverse coordinate gives upper semicontinuity.
+
+Let $E_a$ be the closed set of parameters for which $a$ hits at the first time. At every parameter at least one hitting label has $t_a>0$, by~\eqref{eq:simplex}. It follows that $\bigcap_a E_a\ne\varnothing$. Indeed each $E_a$ contains its vertex, and if the intersection were empty the distances to the $E_a$, divided by their sum, would give a continuous self-map of the simplex. At a Brouwer fixed point all hitting labels would have zero coordinate, a contradiction. This is the simplex argument of the Knaster--Kuratowski--Mazurkiewicz lemma.
+
+The resulting trajectory arrives over zero active phases with $Y_i>0$ on $\mathcal I$. Starting from the negative corner gives another with $Y_i<0$. To check the latter argument replace $x,Y$ by $-x,-Y$. The slow equation has the same form, and $M(x)$ in~\eqref{eq:center} is replaced by $M(-x)$, with the same uniform edge bounds. On a tail tending to zero, the lower right block in Step~2 can now be taken as $-D_\sigma-\tau\sum_{a\in\mathcal A} C_a$ since $\phi_\sigma(x_a)\to0$. This perturbation preserves the obstruction for small $\tau$. The inactive phases were fixed identically in the two constructions. The opposite fast displacements above the same slow state contradict the graph property.
+\end{proof}

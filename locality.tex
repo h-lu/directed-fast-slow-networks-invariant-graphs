@@ -1,0 +1,143 @@
+\begin{theorem}\label{thm:local}
+Under the stated bounds the two graph values at the roots differ by at most
+\begin{equation}\label{eq:local}
+ C\big(\delta+\lambda+e^{-c k^{1/3}}\big)
+\end{equation}
+with uniform $c,C>0$. The exponent $1/3$ is optimal even for analytic scalar systems on paths with $\delta=\lambda=0$. If~\eqref{eq:super} holds with uniform bounds also after multiplying $A,U,V,B$ by a common $1+\theta>1$ and keeping $\Gamma$ fixed, one can replace $e^{-c k^{1/3}}$ by $(1+\theta)^{-k}$.
+\end{theorem}
+
+The power $1/3$ comes from two estimates on a past of length $L$. Fast boundary data cost $O(e^{-cL})$. To see a change at distance $k$ through the interior requires $k$ integrations with all intermediate times in $[0,L]$. We estimate the loss from this restriction by comparing the volumes of the integration domains at $L$ and at $3L$.
+
+\begin{proof}
+We first expand the comparison along directed walks. A change of variables in the integrals gives the upper bound, and a chain of alternating slow and fast variables gives the reverse estimate.
+
+\partproof{Step 1. Positive integrals.}
+Use backward time on $[0,L]$ and the matrices of the first network. For a nonnegative column $q=(X,Z)$ of functions define
+\begin{equation}\label{eq:walkop}
+ (\mathcal P_L q)_a(t)=\int_0^t(AX+UZ)_a(v)\dd v,\qquad
+ (\mathcal P_L q)_i(t)=\int_t^L e^{-\gamma_i(v-t)}(VX+BZ)_i(v)\dd v
+\end{equation}
+on slow and fast rows respectively. The columns of graph distances on the common ball are bounded by a fixed $M$. At distance $<k$,~\eqref{eq:diff} gives $q\le g+\mathcal P_Lq$, with
+\[
+ g_a(t)=\delta+\lambda t,\qquad
+ g_i(t)=M e^{-\gamma_i(L-t)}+\lambda\int_t^L e^{-\gamma_i(v-t)}\dd v .
+\]
+Indeed the row discrepancy can be estimated at the state of the second network, after which we use the first network for differences. Extend $q$ by zero outside the ball. At the fast root $o$, iteration gives
+\begin{equation}\label{eq:walksum}
+ Z_o(0)\le\left(\sum_{j=0}^{k-1}\mathcal P_L^j g\right)_o(0)
+             + M(\mathcal P_L^k\one)_o(0).
+\end{equation}
+Only interior row comparisons are needed, since every integration moves at most one edge.
+
+To bound the sum put $H_R=D-RU$ with $R$ from~\eqref{eq:super}. Define nonnegative columns $Y,\bar X,\bar Z$ by
+\[
+ \begin{aligned}
+ Y(t)&=M e^{-H_R(L-t)}\one+
+  \lambda\int_t^L e^{-H_R(v-t)}(\one+R\one)\dd v,\\
+ \bar X'&=(A+UR)\bar X+U Y+\lambda\one,\qquad \bar X(0)=\delta\one,
+ \qquad \bar Z=R\bar X+Y .
+ \end{aligned}
+\]
+Then $\bar Z'\le D\bar Z-V\bar X-\lambda\one$ by~\eqref{eq:super}, and $\bar Z(L)\ge M\one$. Hence $\bar q=(\bar X,\bar Z)\ge g+\mathcal P_L\bar q$, so the sum in~\eqref{eq:walksum} at the root is at most
+\[
+ \bar Z_o(0)\le C(\delta+\lambda+e^{-cL}).
+\]
+The same calculation with $\delta=M=0$ and $\lambda$ the maximum combined row sum in~\eqref{eq:walkop} gives
+\begin{equation}\label{eq:walkmass}
+ (\mathcal P_L^j\one)_o(0)\le C\qquad(j\ge1,\ L>0),
+\end{equation}
+since $\mathcal P_L\one\le g$. With the enlarged bounds, apply~\eqref{eq:walkmass} to $(1+\theta)\mathcal P_L$ and let $L\to\infty$ in~\eqref{eq:walksum} to obtain the exponential assertion.
+
+\partproof{Step 2. Restricting all intermediate times.}
+Take $L=k^{1/3}$, with $k$ large. Expand $(\mathcal P_L^k\one)_o(0)$ over walks starting at $o$ and following inputs. For a given walk let $u_j\ge0$ be the length of the $j$th integration step. From a fast row the time increases by $u_j$, and from a slow row it decreases by $u_j$. Starting at zero, all successive times must lie in $[0,L]$. The integral uses Lebesgue measure in the $u_j$ with weight
+\[
+ \prod_{j\ {\rm increasing}} e^{-\gamma_{i_j}u_j}
+\]
+where $i_j$ is the row at that step, multiplied by the product of the matrix entries on the walk. In particular the weight is independent of the lengths of the decreasing steps.
+
+Let $F$ be the sum of the increasing lengths. When $F\le c_0 k$, the total length is at most $2c_0k$ by nonnegativity of the final time. The sum of all these contributions is at most
+\[
+ M_0^k(2c_0 k)^k/k!\le (2e M_0 c_0)^k
+\]
+where $M_0\ge1$ bounds the combined row sums. Fix $c_0>0$ making this exponentially small.
+
+For $F>c_0k$ fix the walk and the increasing lengths. We show that the volume of the remaining lengths for $[0,L]$ is at most $C e^{-cL}$ times their volume for $[0,3L]$. We may assume a path in the smaller interval exists. Each increasing length is then at most $L$. Partition the steps into successive blocks, ending a block as soon as its total increase reaches $L^2$. Disregard the last incomplete block. The number $q_0$ of complete blocks satisfies
+\[
+ q_0\ge(F-L^2)/(L^2+L)\ge c_1 L .
+\]
+In block $j$ let $m_j$ be the number of decreasing steps and $T_j$ their total length. The two endpoint times give
+\[
+ L^2-L\le T_j\le L^2+2L.
+\]
+In particular $m_j\ge1$. Choose $J\le q_0/2$ such that $m_J\le 4k/q_0$, using $\sum m_j\le k$. The partition and $J$ depend only on the walk and the fixed increasing lengths.
+
+For any pair of blocks $j,j+1$ with $J\le j<q_0$, multiply all decreasing lengths in block $j$ by $1-2L/T_j$ and in block $j+1$ by $1+2L/T_{j+1}$. The time increases by $2L$ at the join, by an amount in $[0,2L]$ elsewhere in the pair, and is unchanged outside. The map is injective, as it translates the totals and preserves proportions. Its Jacobian is $e^{b_j}$ where
+\[
+ b_j=(m_j-1)\log(1-2L/T_j)+(m_{j+1}-1)\log(1+2L/T_{j+1}).
+\]
+Indeed in the coordinates of total length and proportions the volume factor for $m$ lengths is $T^{m-1}$.
+
+Figure~\ref{fig:walk} illustrates this change in a walk with $L=4$. The two blocks start and end at $7/2$. Each originally consists of six repetitions of a decrease and an increase by $8/3$. The new decreasing steps have lengths $4/3$ and $4$ in the first and second blocks respectively. The lines join consecutive integration times.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/walk.pdf}
+\caption{Changing the decreasing steps raises the time at the join by $2L$ while preserving both outer times.}
+\label{fig:walk}
+\end{figure}
+
+Choose any subset of the pairs with even $j$ and apply these maps together. The images for different subsets are disjoint, since the join times of the chosen pairs are in $[2L,3L]$ and those of the other even pairs are in $[0,L]$. The Jacobians multiply. The same argument applies to the odd pairs separately. Writing $\Omega_L$ for the domain of decreasing lengths, we obtain
+\begin{equation}\label{eq:volume}
+ 2|\Omega_{3L}|\ge
+ \int_{\Omega_L}\left(\prod_{j\ {\rm even}}(1+e^{b_j})
+                  +\prod_{j\ {\rm odd}}(1+e^{b_j})\right)\dd u ,
+\end{equation}
+where both products are restricted to $J\le j<q_0$.
+
+For $a_j=(m_j-1)/T_j$ we have $a_J\le C$ and
+\[
+ b_j\ge 2L(a_{j+1}-a_j)-C(m_j+m_{j+1})/L^2 .
+\]
+Thus $\sum_{j=J}^{q_0-1}b_j\ge-C(L+k/L^2)\ge-C' q_0$. Convexity of $\log(1+e^x)$ gives
+\[
+ \sum_{j=J}^{q_0-1}\log(1+e^{b_j})\ge c_2 q_0
+\]
+since $q_0-J\ge q_0/2$. At least one product in~\eqref{eq:volume} is at least $e^{c_2 q_0/2}$ at every point. This proves the volume comparison. Integrating the unchanged weights over the increasing lengths and summing over walks gives
+\[
+ (\mathcal P_L^k\one)_o(0)\le (2e M_0 c_0)^k+
+             C e^{-c L}(\mathcal P_{3L}^k\one)_o(0).
+\]
+Now~\eqref{eq:walksum} and~\eqref{eq:walkmass} imply~\eqref{eq:local}.
+
+\partproof{Step 3. Sharpness on a path.}
+Take $\eps=1$, $n+1$ scalar sites of each type indexed from zero, and
+\begin{equation}\label{eq:localchain}
+ x_j'=-H_0(x_j)-\chi(x_j)z_j,\quad
+ z_j'=-3z_j+\sin x_{j+1}\quad(0\le j<n),
+ \qquad z_n'=-3z_n ,
+\end{equation}
+in forward time, with the same slow equation also at $j=n$. Use $f=\one$, $C_a=0$, $A=U=I$, $D=3I$ and $u=V$ the shift $(Vx)_j=x_{j+1}$ with last row zero. The radius is $1/3$, and~\eqref{eq:saturate} gives the slow diagonal bound on this product. The undirected graph is the path $x_0,z_0,x_1,z_1,\ldots,x_n,z_n$. The matrices
+\[
+ R=I-\sqrt{I-V},\qquad w=\tfrac12\one
+\]
+satisfy~\eqref{eq:super}. Indeed the series for $1-\sqrt{1-v}$ has nonnegative coefficients summing to one, truncates at $V^{n+1}=0$ on substitution, and $2R=V+R^2$. Thus $\norm R_\infty\le1$ and $(3I-R)w\ge\one$.
+
+In backward time take the graph history with terminal phase zero except for $x_n(0)=\sigma=e^{-2L}/L$, now with $L=n^{1/3}$. The zero phase has graph value zero. The phases of the chosen history stay in $[0,\pi/2]$ and the fast values are nonnegative. Indeed $z_n=0$ and $x_n$ solves the scalar backward equation. Descending in $j$, integrate $z_j$ from the past against the nonnegative input $\sin x_{j+1}$ and solve the slow equation back into the invariant interval. By $Z\le RX$ and $X'\le(I+R)X$ for differences from zero, every coordinate is at most $\sigma e^{2t}\le1/L$ for $0\le t\le L$.
+
+Write $f_j(t)=e^{-2t}x_j(t)$, $g_j(t)=e^{-2t}z_j(t)$, $r=1+L^{-2}$ and $\theta=1-L^{-2}$. On this interval $H_0(x),\sin x\ge\theta x$ and $\chi(x)\ge\theta$. Hence $f_n\ge\sigma e^{-rL}$ and, for $j<n$,
+\[
+ f_j(t)\ge\theta\int_0^t e^{-r(t-u)}g_j(u)\dd u,\qquad
+ g_j(t)\ge\theta\int_t^L e^{-r(u-t)}f_{j+1}(u)\dd u .
+\]
+The composition of the two integral operators without $\theta$ takes $f$ to the solution $v$ of
+\[
+ -v''+r^2v=f,\qquad v(0)=0,\qquad v'(L)+rv(L)=0 .
+\]
+For $f(t)=\sin(\pi t/L)$ this gives $v\ge f/(r^2+\pi^2/L^2)$, since the difference is a positive multiple of $\sinh(rt)$ by the right boundary condition. Iteration to $f_1$ and integration on $[0,1]$ for $g_0(0)$ give, for large $n$,
+\[
+ z_0(0)\ge \frac{c\sigma e^{-rL}}{L}
+       \left(\frac{\theta^2}{r^2+\pi^2/L^2}\right)^{n-1}
+       \ge e^{-C n^{1/3}} .
+\]
+The two terminal phase lists agree within distance $k=2n-2$ of $z_0$ and the vector fields are identical. This proves optimality of the power in~\eqref{eq:local}.
+\end{proof}

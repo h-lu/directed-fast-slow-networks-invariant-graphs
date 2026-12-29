@@ -1,0 +1,445 @@
+\section{Time and velocity of the first crossing}\label{sec:times}
+
+We analyze two mechanisms by which a first zero can escape every compact interval of $u$. Near an interior tangency the two dominant real roots of the characteristic equation merge. In the construction of Theorem~\ref{thm:attain} a small part of the transport response can decay more slowly than the limiting phase. We compute the time and velocity when either or both mechanisms are present. The estimates give the first time up to an additive $o(1)$ and the velocity up to a relative $o(1)$.
+
+Throughout this section we use either preparation of Section~\ref{sec:memory}, with $N=R\to\infty$, $x_0=A/N$ and fixed $0<A\le1$. Assume the hypotheses of Proposition~\ref{prop:gplimit}, in particular $r/N\to\rho<\infty$, $T_N\Rightarrow T$ with $\EE T>0$, and $\eps N^{3/2}\to\lambda$. We require $B_*=b\lambda^2>0$. Denote the first zero by $U_N$, taking $U_N=\infty$ in its absence. In either setting below the limiting phase stays positive, so $U_N\to\infty$ by Theorem~\ref{thm:gpzero}. Write
+\begin{equation}\label{eq:spec}
+ \mathcal D(z)=z+B_* M(-z),\qquad
+ \mathcal D_N(z)=z+a_N+B_N M_N(-z).
+\end{equation}
+These scalar characteristic functions refer to the phase equation. We use a positive rate $\alpha$ with
+\begin{equation}\label{eq:root}
+ B_*M(\alpha)=\alpha,\qquad B_* M'(\alpha)\le1 .
+\end{equation}
+In each case $M$ is finite on a neighborhood of $\alpha$. The root is simple for strict inequality and double for equality, since $M''(\alpha)>0$.
+
+The constants depend on the limiting nonlinear trajectory in~\eqref{eq:gplimit}. Let
+\begin{equation}\label{eq:gpnum}
+ \begin{aligned}
+ \mathcal R(u)&=B_*\big[(p*X)(u)-\im Y(u)\big],\\
+ E(u)&=\mathcal R(u)-B_* A\int_u^\infty p(v)\dd v ,\\
+ \mathcal N(z)&=A+\int_0^\infty e^{-zu} E(u)\dd u .
+ \end{aligned}
+\end{equation}
+The subtraction converts the constant negative-time history to zero history. We prove convergence near $-\alpha$ in Section~\ref{sec:decay}.
+
+\subsection{Two roots near an interior tangency}\label{sec:double}
+For the fundamental solution of $x'(u)+a x(u-1)=0$ with $a\downarrow 1/e$ from above, Pituk and Stavroulakis~\cite[Theorems~5--6 and (3.21)]{Pit} obtained a first zero at $\pi/\omega-1/3+o(1)$, where $\omega$ is the positive imaginary part of the leading pair. Here both the kernel and the pair vary with the network. The additive correction will involve the nonlinear trajectory through~\eqref{eq:gpnum}.
+
+Suppose $B_*=m_{\rm law}$ and its maximizing rate $\alpha$ is strictly below $\beta$ in~\eqref{eq:beta}. Thus $m_\beta=m_{\rm law}$ and equality holds in~\eqref{eq:root}. For large $N$ define
+\begin{equation}\label{eq:gpspec}
+ \Delta_N=\min_{0<y<N\min(1,d)}\mathcal D_N(-y),\qquad
+ \zeta_N=\mathop{\rm argmin}_{0<y<N\min(1,d)}\mathcal D_N(-y) .
+\end{equation}
+Strict convexity and local derivative convergence around $\alpha$ give a unique interior minimizer with $\zeta_N\to\alpha$ and $\Delta_N\to0$. With derivatives evaluated at $-\alpha$, put
+\begin{equation}\label{eq:gpamp}
+ A_*=\frac{2\mathcal N}{\mathcal D''},\qquad
+ C_*=\frac{2\mathcal N'}{\mathcal D''}
+        -\frac{2\mathcal N\mathcal D'''}{3(\mathcal D'')^2}.
+\end{equation}
+
+\begin{theorem}\label{thm:gptime}
+At the interior tangency $A_*>0$ and
+\begin{equation}\label{eq:critdecay}
+ X(u)=e^{-\alpha u}\big(A_*u+C_*+o(1)\big)\qquad(u\to\infty).
+\end{equation}
+For either preparation and all sufficiently large indices, $U_N<\infty$ exactly when $\Delta_N>0$. At these indices the roots of $\mathcal D_N$ near $-\alpha$ are $-\sigma_N\pm\iu\omega_N$ with $\omega_N>0$, and
+\begin{align}
+ \sigma_N&=\zeta_N+O(\Delta_N),\qquad
+ \omega_N=\sqrt{2\Delta_N/(B_N M_N''(\zeta_N))}+O(\Delta_N^{3/2}),\nonumber\\
+ U_N&=\pi/\omega_N-C_*/A_*+o(1),\qquad
+ X_N'(U_N)=-(A_*+o(1))e^{-\sigma_N U_N} .\label{eq:gptime}
+\end{align}
+\end{theorem}
+
+In particular $\im Y_N(U_N)=(A_*/B_*+o(1))e^{-\sigma_N U_N}$. The finite real part is needed since its error is multiplied by $U_N$ in the exponent. Along a crossing sequence the first slow time $\eps N U_N$ tends to zero if $N\Delta_N\to\infty$ and to infinity if $N\Delta_N\to0$. For $N\Delta_N\to c\in(0,\infty)$ it tends to
+\begin{equation}\label{eq:slowscale}
+ \pi\sqrt{B_*/b}\sqrt{\frac{B_* M''(\alpha)}{2c}} .
+\end{equation}
+Throughout this transition~\eqref{eq:gdtracking} holds. The real parts stay negative, so the transition is a crossing of the phase through zero while both characteristic modes decay.
+
+For Figure~\ref{fig:gppassage} take a single chain of $n$ transport sites with unit losses, unit transmission from $j$ to $j+1$ and $o=n$. Thus $\tau_o$ is gamma of shape $n$ and rate one. We use $N=n=64$, $r=7$, $b=l=1$, $A=0.8$ and preparation~\eqref{eq:gdcrit}. The plotted ratios use the critical parameter rounded to floating-point precision. The square marks the smaller real root in the $y$ variable, the circle the double root and the diamond the computed first zero. The exponential weight preserves signs and enlarges the late crossing. We integrated~\eqref{eq:gdmodel} by DOP853 after eliminating $Q$, equating tree coordinates at the same depth and applying the exponential weight to the phase, tree and imaginary coordinates. Decreasing the relative tolerance from $10^{-10}$ to $4\cdot10^{-13}$, with absolute tolerance one hundredth as large, changed the weighted phases by less than $2\cdot10^{-10}$ on a uniform grid of 401 points and the displayed hit time by less than $10^{-8}$.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/graph-passage.pdf}
+\caption{Characteristic function and numerical phase histories for the 64-site chain at three ratios $\eps/\eps_c$.}
+\label{fig:gppassage}
+\end{figure}
+
+\subsection{A small component with slower decay}\label{sec:rare}
+A small part of the kernel may be lost in the weak limit even though it determines the first crossing. We now allow either a simple or a double root in~\eqref{eq:root}. In the double case the oscillation due to splitting of the two roots can compete with the contribution from this small part. We need its decay law only on an interval of lags long enough to include the crossing.
+
+Let
+\begin{equation}\label{eq:mix}
+ K_N=(1-\delta_N)K_N^0+\delta_N K_N^1,\qquad
+ 0<\delta_N\to0 ,
+\end{equation}
+where the two terms are survival functions before weighting. Assume that for some $\Lambda>\alpha$ the integrals $\int_0^\infty e^{\Lambda t} K_N^0(t)\dd t$ are uniformly bounded. Suppose $\xi_N\to\xi\in(0,\alpha)$ and, for some $L>1/(\alpha-\xi)$ and $a>0$,
+\begin{equation}\label{eq:rare}
+ \begin{aligned}
+ H_N&=L\log(1/\delta_N),\qquad
+ \sup_{N,\,0\le t\le H_N} e^{\xi_N t}K_N^1(t)<\infty,\\
+ e^{\xi_N t_N}K_N^1(t_N)&\longrightarrow a
+ \quad\text{whenever }t_N\to\infty,\quad 0\le t_N\le H_N .
+ \end{aligned}
+\end{equation}
+Here the superscripts distinguish two parts of a transport law, independently of the choice of initial $Q$.
+
+Let $p_N^0$ be obtained as in~\eqref{eq:gpm} using $K_N^0$ alone, including the tree filter. Denote its exponential transform by $M_N^0(y)=\int_0^\infty e^{yv}p_N^0(v)\dd v$ on its own domain of convergence. Define
+\begin{equation}\label{eq:raredisp}
+ \mathcal D_N^0(z)=z+a_N+B_N(1-\delta_N)M_N^0(-z).
+\end{equation}
+Since the first law has the same weak limit as $T_N$ and the additional exponential bound, $\mathcal D_N^0$ converges with derivatives to $\mathcal D$ near $-\alpha$. In particular we can follow the root or roots near $-\alpha$ counting multiplicities. The second law need not have a uniform exponential moment at $\alpha$.
+
+Put
+\begin{equation}\label{eq:amplitude}
+ J_\xi=\int_0^\infty e^{\xi v}
+       \sin\left(\int_v^\infty X(t-\rho)\dd t\right)\dd v,\qquad
+ P_\xi=\frac{aB_*J_\xi}{\mathcal D(-\xi)}.
+\end{equation}
+Here $\mathcal D(-\xi)>0$ by~\eqref{eq:root}. The sign of $J_\xi$ determines whether the second part of the response opposes the leading positive mode. Monotonicity of the limiting phase will give a strict sign even for a large accumulated angle.
+
+The first time will be determined by the balance between a solution of a second-order scalar equation and a growing exponential. To specify its coefficients we distinguish two possibilities in~\eqref{eq:root}.
+\begin{itemize}
+\item If $B_*M'(\alpha)<1$, write $-\sigma_N$ for the simple root of $\mathcal D_N^0$ near $-\alpha$, real by conjugation. Put
+\[
+ q_N=0,\qquad A_*=0,\qquad C_*=\frac{\mathcal N(-\alpha)}{\mathcal D'(-\alpha)} .
+\]
+\item If $B_*M'(\alpha)=1$, use~\eqref{eq:gpamp} and write the two roots of $\mathcal D_N^0$ near $-\alpha$ as $-\sigma_N\pm\sqrt{-q_N}$. Thus $\sigma_N,q_N$ are real and $q_N$ can have either sign or vanish.
+\end{itemize}
+In both cases $\sigma_N\to\alpha$ and $q_N\to0$. Define $F_N$ and a time $\widehat U_N$ by
+\begin{align}
+ F_N''+q_N F_N&=0,\qquad F_N(0)=C_*,\quad F_N'(0)=A_* ,\label{eq:finitepair}\\
+ F_N(\widehat U_N)&=\delta_N P_\xi e^{(\sigma_N-\xi_N)\widehat U_N}.
+ \label{eq:balance}
+\end{align}
+Take the first solution of~\eqref{eq:balance} after a sufficiently large fixed time. This prescription uses only the limiting trajectory, the mixture data and the roots for the first part of the kernel.
+
+\begin{theorem}\label{thm:raretime}
+Assume~\eqref{eq:root} and~\eqref{eq:mix}--\eqref{eq:rare}. Then $0<J_\xi<\infty$ and
+\[
+ X(u)=e^{-\alpha u}(A_*u+C_*+o(1))\qquad (u\to\infty)
+\]
+with $C_*>0$ at a simple root and $A_*>0$ at a double root. For each sufficiently large fixed starting time, $\widehat U_N$ exists for all large $N$. Any two such choices agree on a tail. For both preparations $U_N<\infty$ eventually and
+\begin{equation}\label{eq:rareformula}
+ \begin{aligned}
+ U_N&=\widehat U_N+o(1),\\
+ X_N'(U_N)&=-(1+o(1))e^{-\sigma_N U_N}
+        \big(A_*+(\alpha-\xi)F_N(\widehat U_N)\big).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+An accurate crossing time in~\eqref{eq:rareformula} can coexist with a substantial relative error in the speed at finite $N$. At $\widehat U_N$ the derivative of the right side of~\eqref{eq:balance} minus that of the left is $(\sigma_N-\xi_N)F_N(\widehat U_N)-F_N'(\widehat U_N)$. At a double limiting root, Step~4 of the proof gives $F_N'(\widehat U_N)\to-A_*$ if $F_N(\widehat U_N)$ stays bounded near the first oscillatory zero. Along sequences with $F_N(\widehat U_N)\to\infty$, we have $F_N'(\widehat U_N)=o(F_N(\widehat U_N))$. For example, when $q_N=0$ we have $F_N'=A_*$. Replacing $-F_N'$ by $A_*$ in this case changes the difference by $2A_*$, negligible only in relative terms.
+
+At a simple root $F_N=C_*$, so
+\begin{equation}\label{eq:simpletime}
+ U_N=\frac{\log(1/\delta_N)+\log(C_*/P_\xi)}{\sigma_N-\xi_N}+o(1).
+\end{equation}
+At a double root there is no restriction on the relative sizes of the splitting and the small weight. Two consequences of~\eqref{eq:balance} illustrate the change in time. Put $h=\log(1/\delta_N)$. If $|q_N|h^2\to0$, then
+\begin{equation}\label{eq:loglog}
+ U_N=\frac{h+\log h+\log\big(A_*/((\alpha-\xi)P_\xi)\big)}
+               {\sigma_N-\xi_N}+o(1).
+\end{equation}
+Indeed $F_N(u)\sim A_* u$ for $u\asymp h$, by~\eqref{eq:finitepair}. The first solution after a large fixed time lies between $h/(2(\alpha-\xi))$ and $2h/(\alpha-\xi)$, since $F_N$ stays positive there and the ratio of the two sides of~\eqref{eq:balance} decreases up to the first zero of $F_N$, as proved below. Taking logarithms first gives $\widehat U_N\sim h/(\alpha-\xi)$ and then~\eqref{eq:loglog}.
+
+If $q_N>0$, let $t_N=\pi/\sqrt{q_N}-C_*/A_*$. Suppose $\delta_N e^{(\sigma_N-\xi_N)t_N}\to d_0<\infty$. Then
+\begin{equation}\label{eq:transition}
+ U_N=t_N-v+o(1),\qquad
+ v e^{(\alpha-\xi)v}=d_0P_\xi/A_*,\qquad v\ge0 .
+\end{equation}
+Indeed $F_N(t_N-w)\to A_* w$ on bounded sets of shifts $w$. The other side tends to $d_0 P_\xi e^{-(\alpha-\xi)w}$. The unique intersection gives~\eqref{eq:transition} by comparison at shifts on either side, since $F_N$ is a sinusoid with its first zero after the fixed starting time at $t_N+o(1)$.
+
+We can now prescribe the first crossing time even when the limiting phase is at its tangency threshold. We hold fixed the limiting absorption law, delay and both thresholds. The lengths and probabilities of the second path may depend on the prescribed times.
+
+\begin{corollary}\label{cor:clock}
+Let $T$ satisfy~\eqref{eq:residual}, fix $\rho\ge0$, and suppose
+\begin{equation}\label{eq:rareband}
+ \kappa\ge0,\qquad m_{1+\kappa}<B_*=b\lambda^2\le m_{\rm law}.
+\end{equation}
+At equality on the right assume that the maximizing rate $\alpha$ is strictly below $b_T$. In the construction of Theorem~\ref{thm:attain} take $\eps=\lambda N^{-3/2}$ for $B_*<m_{\rm law}$. At equality use the critical $\eps$ of the first conditional experiment alone, specified in the proof, with $\eps N^{3/2}\to\lambda$.
+For every sequence $u_n\to\infty$ with $u_n=O(n)$, requiring $u_n=o(n)$ when $\kappa=0$, we can achieve
+\begin{equation}\label{eq:hiddenclock}
+ b\eps_c^2N^3\to m_{1+\kappa},\qquad U_N=u_n+o(1)
+\end{equation}
+for both preparations with the same fixed $A$. Thus any limit in $[0,\infty]$ is possible for the slow first time $\eps N U_N$, with tracking on every fixed slow interval.
+\end{corollary}
+
+\begin{proof}
+We first check the two conditional laws, then choose the time-scale ratio and the mixture weight.
+
+\partproof{Step 1. The interval of slower decay.}
+Suppose $\delta_n\to0$ with $\log(1/\delta_n)/v_n\to\kappa$ in~\eqref{eq:branchprob}. The rate $\alpha$ in~\eqref{eq:root} satisfies $1+\kappa<\alpha<b_T$, by~\eqref{eq:rareband} and strict increase of $y/M(y)$ up to its maximizer. Use $\delta_N=\delta_n$ and the two conditional laws including the wait at $o$ in~\eqref{eq:mix}. The first transform in~\eqref{eq:branchmgf} is bounded at any fixed $\Lambda\in(\alpha,b_T)$ on a tail.
+
+In the second experiment, ignore the truncation at $s_n$ stages for a moment. Conditional on entering the path, its duration is exponential of rate $1/\ell_n$ by thinning a unit Poisson process. Including the first stage and the chance of immediate absorption gives survival at time $Nt$ equal to
+\[
+ (1-\vartheta_n)e^{-Nt}+\vartheta_n\,\frac{\ell_n e^{-\xi_N t}-e^{-Nt}}{\ell_n-1},
+ \qquad \xi_N=N/\ell_n\to1 .
+\]
+Choose $L>1/(\alpha-1)$ with $L\kappa<1$. For $0\le t\le L\log(1/\delta_n)$ the truncation error is bounded by the probability of at least $s_n$ jumps of a unit-rate Poisson process in time $Nt\le (L\kappa+o(1))s_n$. The exponential Markov bound is $e^{-c s_n}$ for some $c>0$, also negligible after multiplication by $e^{\xi_N t}$. This proves~\eqref{eq:rare} with $\xi=1$ and $a=\eta=\EE T$. In particular we can use $\delta_n=\exp(-\sqrt{v_n}-\kappa v_n)$ to conclude $P_1>0$ and $A_*u+C_*>0$ for large $u$ by Theorem~\ref{thm:raretime}. These constants depend only on the limiting problem.
+
+\partproof{Step 2. The rate at zero mixture weight.}
+For $\kappa>0$ take $s_n=\lceil n(\alpha-1)u_n/\kappa\rceil$. For $\kappa=0$ take $s_n=n^2$. Fix $\bar I_n=n$ as in Step~2 of Theorem~\ref{thm:attain}. Then $N,\xi_N$ and the transform $M_N^0$ of the first experiment are independent of $\delta_n$. We retain this normalization $N$ and the same tree filter even at zero weight. Write
+\[
+ D_N^*(y)=a_N+B_N M_N^0(y)-y .
+\]
+For $B_*<m_{\rm law}$ and $\eps=\lambda N^{-3/2}$ this function has a simple zero $\bar\alpha_N\to\alpha$ by~\eqref{eq:root}.
+
+At equality choose $\eps$ so that $D_N^*$ has a double zero $\bar\alpha_N\to\alpha$. Indeed writing $\eps=\lambda_N N^{-3/2}$, the equations at $y=\bar\alpha_N$ are
+\[
+ \lambda_N=\big(b(M_N^0)'(y)-N^{-3}\big)^{-1/2},\qquad
+ \frac{l\lambda_N}{\sqrt N}+\frac{M_N^0(y)}{(M_N^0)'(y)}-y=0 .
+\]
+Near $\alpha$ the left side of the second equation after substitution is strictly decreasing by strict convexity. It converges uniformly to $M/M'-y$, which crosses zero at $\alpha$ with negative derivative. Thus the stated choice exists and $\lambda_N\to(bM'(\alpha))^{-1/2}=\lambda$.
+
+\partproof{Step 3. Choice of the weight.}
+For all large $n$ set
+\[
+ \delta_n=\frac{A_*u_n+C_*}{P_1}\,
+              e^{-(\bar\alpha_N-\xi_N)u_n}.
+\]
+This tends to zero and $\log(1/\delta_n)/v_n\to\kappa$. Step~3 of Theorem~\ref{thm:attain} therefore gives the graph threshold in~\eqref{eq:hiddenclock}. The roots of $\mathcal D_N^0$ near $-\alpha$ differ from $-\bar\alpha_N$ by $O(\sqrt{\delta_n})$. Indeed $\mathcal D_N^0(-y)-D_N^*(y)=O(\delta_n)$ on a fixed disk, and $D_N^*(y)$ divided by $(y-\bar\alpha_N)$ to the multiplicity of its zero is bounded away from zero there by local analytic convergence. Thus
+\[
+ (\sigma_N-\bar\alpha_N)u_n\to0,\qquad |q_N|u_n^2\to0 .
+\]
+At $u_n$ the ratio of the two sides of~\eqref{eq:balance} tends to one by~\eqref{eq:finitepair}. At $u_n+w$ with $w$ fixed it tends to $e^{-(\alpha-1)w}$. The function $F_N$ stays positive from a sufficiently large fixed time up to $u_n+w$, by $|q_N|u_n^2\to0$ and~\eqref{eq:finitepair}. On this interval the ratio is strictly decreasing by Step~3 of the proof of Theorem~\ref{thm:raretime}. Taking fixed shifts of either sign gives $\widehat U_N=u_n+o(1)$. Theorem~\ref{thm:raretime} proves the assertion for $U_N$.
+
+The slow time is asymptotic to $\lambda u_n/\sqrt n$. Taking $u_n=n^{1/4},c\sqrt n,n^{3/4}$ with $c>0$ realizes all stated limits. Tracking follows from~\eqref{eq:gdtracking}.
+\end{proof}
+
+In particular, for fixed $s_n=n^2$ as in Theorem~\ref{thm:branch}, if $\delta_n\to0$, $\log(1/\delta_n)/n\to\kappa$ and both inequalities on $B_*$ in~\eqref{eq:rareband} are strict, then $U_N\sim\log(1/\delta_n)/(\alpha-1)$ by~\eqref{eq:simpletime}. For positive $\kappa$ the slow time diverges in this fixed construction.
+
+\subsection{Uniform decay up to the first zero}\label{sec:decay}
+The two time laws require estimates at times tending to infinity with the index. Compact convergence controls the beginning of a trajectory. We use positivity to control the rest up to its first hit, without assuming any decay after the hit.
+
+\begin{lemma}\label{lem:prehit}
+In either Theorem~\ref{thm:gptime} or Theorem~\ref{thm:raretime}, for every fixed $0<\gamma<\alpha$ and all sufficiently large $N$,
+\begin{equation}\label{eq:gptail}
+ 0\le X_N(u)\le C_\gamma e^{-\gamma u}
+               \qquad (0\le u\le U_N).
+\end{equation}
+The same bound holds for $X$ on $[0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Fix $L>0$, $H>\rho$ and $0<\tau<1$. For all large $N$, at sufficiently late times in the interval before the first hit,
+\begin{equation}\label{eq:gpiterate}
+ -X_N'(u)\ge(1-\tau)B_N
+  \int_0^L K_N(t)\int_0^t\int_0^H
+     X_N(u-j-v)\mu_N(\dd v)\dd j\dd t .
+\end{equation}
+Here the time beyond which this holds is independent of $N$. Indeed take $J>L$ large as in~\eqref{eq:limcut}. Up to lag $J$ the angles tend uniformly to zero as the lower time bound and $N$ increase. To see this, $X$ decreases to zero, so~\eqref{eq:gplimit} and monotonicity of $X_N$ give uniform smallness at late times up to $U_N$. Lags $v\le H$ in the tree filter then sample small values after $J+H$ further units, and the mass at $v>H$ is arbitrarily small by concentration. Each negative sine contribution paired with a lag in $[0,L]$ therefore costs at most a factor $C/(J-L)$ by~\eqref{eq:survivalratio} and~\eqref{eq:dtrans}. All other pairs have nonnegative total by the proof of Theorem~\ref{thm:gpzero}. On $[0,L]$ use the small-angle lower estimate for the sine and $d_N(u-t)\to1$ uniformly for $u\ge L+1$. The ratios $g_N(X)/X$ and $c_N(X)$ tend uniformly to one for $0\le X\le A$. Dropping the nonnegative contributions from $v>H$ proves~\eqref{eq:gpiterate}.
+
+Starting at zero, iteration of $\eta\mapsto B_*M(\eta)$ increases to $\alpha$ by~\eqref{eq:root} and strict convexity. Take finitely many iterations to exceed $\gamma$. For large $L$, small $\tau$ and then all large $N$, the same number of iterations exceeds $\gamma$ for the map given by the right side of~\eqref{eq:gpiterate} with $e^{\eta(j+v)}$ in place of $X_N(u-j-v)$. This follows by convergence on the bounded lag intervals and then monotone convergence in $L$ for the limiting map. If $-X_N'/X_N\ge\eta$ holds after some time up to the hit, then
+\[
+ X_N(u-j-v)/X_N(u)\ge e^{\eta(j+v)}
+\]
+after $L+H$ further units before the hit. Thus~\eqref{eq:gpiterate} gives the next lower bound. Starting with monotonicity gives~\eqref{eq:gptail} after adjusting the prefactor on a fixed initial interval. Passing to the limit gives the bound for $X$.
+\end{proof}
+
+For Theorem~\ref{thm:gptime} take $\delta_N=0$, $K_N^0=K_N$, $\mathcal D_N^0=\mathcal D_N$ and omit all terms from $K_N^1$. We may use any $\Lambda\in(\alpha,\beta)$ there. In both cases let $Y_N^j$ be the integral for $Y_N$ in~\eqref{eq:gpexact} with $K_N^j$ and the \emph{actual} phase history. Put $B_N^0=B_N(1-\delta_N)$. Up to $U_N$ define
+\begin{equation}\label{eq:gpres}
+ \begin{aligned}
+ \mathcal R_N(u)&=a_N(X_N-h_N(X_N))
+       +B_N^0\big[(p_N^0*X_N)(u)-c_N(X_N)\im Y_N^0(u)\big],\\
+ E_N(u)&=\mathcal R_N(u)-B_N^0 A\int_u^\infty p_N^0(v)\dd v .
+ \end{aligned}
+\end{equation}
+We extend $E_N$ by zero after a finite $U_N$. The constant past is included in $\mathcal R_N$. Thus up to $U_N$,
+\begin{equation}\label{eq:gpvol}
+ X_N'=-a_N X_N-B_N^0\int_0^u p_N^0(v)X_N(u-v)\dd v
+       + E_N-\delta_N B_N c_N(X_N)\im Y_N^1 .
+\end{equation}
+We shall invert the part involving $a_N$ and $p_N^0$. The last input in~\eqref{eq:gpvol} may decay more slowly than the phase of the limiting equation.
+
+\begin{lemma}\label{lem:residue}
+There are $\kappa>\alpha$ and a constant $C_0$ such that $\abs{E_N(u)}+\abs{E(u)}\le C_0 e^{-\kappa u}$ for $u\ge0$ on a tail of the sequence. The functions
+\[
+ \mathcal N_N(z)=A+\int_0^\infty e^{-zu}E_N(u)\dd u
+\]
+and their derivatives converge to $\mathcal N$ and its corresponding derivatives on compact subsets of $\re z>-\kappa$. Moreover $\mathcal N(-\alpha)>0$.
+\end{lemma}
+
+\begin{proof}
+Choose $\alpha/3<\gamma<\alpha$ and $\alpha<\kappa<\min(3\gamma,\Lambda)$. The bound in~\eqref{eq:gptail} extends to negative times as an upper bound. By the gamma moment estimates,
+\[
+ (\mu_N*X_N)(s)\le C_0 e^{-\gamma s},\qquad
+ \int_0^t(\mu_N*X_N)(u-j)\dd j
+      \le C_0 e^{-\gamma u}t e^{\gamma t}
+\]
+for $s,u\le U_N$. In particular
+\[
+ (p_N^0*X_N)(u)=\int_0^\infty K_N^0(t)
+                       \int_0^t(\mu_N*X_N)(u-j)\dd j\dd t .
+\]
+The part $t>u$ is $O(e^{-\kappa u})$ since the inner integral is bounded by $At$ and $K_N^0$ has a common exponential integral at $\Lambda$. The cost of the factor $d_N(u-t)-1$ on $t\le u$ in~\eqref{eq:gpexact} is also $O(e^{-\kappa u})$ by its bound $2e^{-N(u-t)}$.
+
+Put $q=\kappa/\gamma\in(1,3)$. The errors in $g_N(X),h_N(X)$ are bounded by $C_0|X|^q$ on $[0,A]$, and $\abs{\sin v-v}\le C_0|v|^q$ for all real $v$. In the inner integral we therefore bound the error from $g_N$ by $C_0 e^{-\kappa u}t e^{\kappa t}$ and the sine error by $C_0 e^{-\kappa u}t^q e^{\kappa t}$. Both are integrable against $K_N^0$ with the required bound. The factor $1-c_N(X_N)$ costs $O(e^{-2\gamma u})$ times an angular integral of order $e^{-\gamma u}$. Finally $\int_u^\infty p_N^0=O(e^{-\kappa u})$ by the moment bound. These estimates prove the assertion for $E_N$.
+
+By compact convergence and $U_N\to\infty$ we have $E_N(u)\to E(u)$ at fixed $u$. The estimates pass to $E$, and the transform convergence follows by domination. Since $\mathcal R\ge0$ by the positive-angle upper estimate in Theorem~\ref{thm:gpzero},
+\begin{equation}\label{eq:gpnumpos}
+ \mathcal N(-\alpha)\ge A\left(1-\frac{B_*(M(\alpha)-M(0))}{\alpha}\right)
+     =A B_* M(0)/\alpha>0 .
+     \qedhere
+\end{equation}
+\end{proof}
+
+\subsection{Separating the dominant roots}\label{sec:invert}
+Let $G_N$ be the fundamental solution of the scalar Volterra equation in~\eqref{eq:gpvol} with initial value one and both inputs removed. Set
+\begin{equation}\label{eq:pure}
+ P_N(u)=A G_N(u)+(G_N*E_N)(u).
+\end{equation}
+Here and below convolutions of functions specified on the positive half-line use zero extension unless a past is given. In Theorem~\ref{thm:gptime}, $P_N=X_N$ through the first hit. In Theorem~\ref{thm:raretime} the remaining convolution will be evaluated separately.
+
+\begin{lemma}\label{lem:invert}
+For some $c>0$ the only roots of $\mathcal D_N^0$ in $\re z\ge-\alpha-2c$ for large $N$ are the roots near $-\alpha$, counted with its multiplicity in $\mathcal D$. Let $\mathcal C$ be a sufficiently small positively oriented circle about $-\alpha$ lying in $\re z>-\alpha-c$. Then
+\begin{equation}\label{eq:contour}
+ P_N(u)=\frac1{2\pi\iu}\int_{\mathcal C}
+       e^{zu}\frac{\mathcal N_N(z)}{\mathcal D_N^0(z)}\dd z
+         +O(e^{-(\alpha+c)u}),\qquad u\ge0 .
+\end{equation}
+The derivative of the contour integral approximates $P_N'$ with the same error through $U_N$, using the left derivative there. The formula holds also for $G_N$ and $G_N'$ on the whole positive half-line with numerator one. In the limit the analogous formula with $\mathcal N,\mathcal D$ holds for $X$.
+\end{lemma}
+
+\begin{proof}
+We locate the roots, invert the fundamental solution and estimate the error from the input.
+
+\partproof{Step 1. The limiting root.}
+The only zero of $\mathcal D$ in $\re z\ge-\alpha$ is $-\alpha$. For a nonreal zero the imaginary part would give
+\[
+ 1<B_*\int_0^\infty v p(v)e^{\alpha v}\dd v
+   =B_*M'(\alpha)\le1
+\]
+by $\abs{\sin(tv)}<\abs{tv}$ for $tv\ne0$ and positive mass at positive lags. The real assertion follows from~\eqref{eq:root} and strict convexity. Choose $c>0$ with $\alpha+2c<\kappa$. On $\re z\ge-\alpha-2c$ all zeros have uniformly bounded modulus, since $a_N+B_N^0 M_N^0(-z)$ is uniformly bounded there by the kernel moments. Taking $c$ smaller if needed, convergence on compact sets and the argument principle give exactly the indicated roots in this half-plane.
+
+\partproof{Step 2. Inversion.}
+Direct integration of the equation for $G_N$, initially for large $\re z$, gives its Laplace transform $1/\mathcal D_N^0(z)$. A common exponential growth bound follows from Gronwall and the bounded masses of $p_N^0$. Subtract $1/(z+d_0)$ with $d_0>\alpha+2c$. On the strip from a fixed inversion line to $\re z=-\alpha-c$ the difference is $O(\abs{\im z}^{-2})$ at large imaginary part, uniformly by the same moment bound. On the final line it is uniformly bounded also at small imaginary part by Step~1 and compact convergence. Fourier inversion after the subtraction and the residue theorem give~\eqref{eq:contour} for $G_N$ with numerator one. The subtracted exponential decays faster than the stated error.
+
+\partproof{Step 3. The forcing and differentiation.}
+Substitute the formula for $G_N$ into~\eqref{eq:pure}. The exponentially small error keeps its order under convolution with $E_N$ by Lemma~\ref{lem:residue}. In the circle integral extend the input transform from $[0,u]$ to $[0,\infty)$. The cost is $O(e^{-\kappa u})$ since $\re z>-\kappa$ there and the denominators on the circle are bounded away from zero. This gives~\eqref{eq:contour}.
+
+The contour term solves the homogeneous equation with convolution over the entire past. Indeed applying the equation's left side under the integral multiplies by $\mathcal D_N^0$ and leaves an analytic integrand. Its extension to $u<0$ is bounded by $C_0 e^{-(\alpha+c)u}$ by the circle representation. The cost of deleting that past at $u\ge0$ is at most
+\[
+ C_0 B_N^0 e^{-(\alpha+c)u}
+       \int_u^\infty e^{(\alpha+c)v}p_N^0(v)\dd v .
+\]
+This is of the stated order. Subtracting the Volterra equations gives the derivative estimates by~\eqref{eq:contour}, the exponential moment bound and Lemma~\ref{lem:residue}. For $X$ the identical inversion uses~\eqref{eq:gpnum} and the limiting kernel.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gptime}]
+The double-pole residue in Lemma~\ref{lem:invert} is $e^{-\alpha u}(A_*u+C_*)$ with the constants of~\eqref{eq:gpamp}. By~\eqref{eq:gpnumpos}, $A_*>0$. The zero criterion follows from Theorem~\ref{thm:gpzero} and~\eqref{eq:scaledtest}. It remains to analyze $\Delta_N>0$.
+
+At the real minimum we have
+\[
+ \mathcal D_N(-\zeta_N+v)=\Delta_N+\tfrac12 B_N M_N''(\zeta_N)v^2+O(v^3).
+\]
+The quadratic coefficient is bounded away from zero. The analytic factor of $v^2$ after subtracting $\Delta_N$ has a square root positive at zero in a fixed neighborhood, with uniform analytic bounds. Multiplying $v$ by this square root gives a locally invertible coordinate with a uniformly bounded inverse series on a smaller disk. Evaluating that series at $\pm\iu\sqrt{\Delta_N}$ gives the root estimates in~\eqref{eq:gptime}, since the quadratic correction is real.
+
+The two residues in~\eqref{eq:contour} now give, up to the first zero,
+\begin{equation}\label{eq:gppair}
+ X_N(u)=e^{-\sigma_N u}
+    \left(A_N^*\,\frac{\sin(\omega_N u)}{\omega_N}
+             +C_N^*\cos(\omega_N u)\right)
+            +O(e^{-(\alpha+c)u}).
+\end{equation}
+The coefficients $C_N^*,A_N^*$ are the values at zero of the contour term and of its image under $\partial_u+\sigma_N$, respectively. Convergence on the fixed circle gives $C_N^*\to C_*$ and $A_N^*\to A_*$.
+
+For a large fixed $K_0$, the sine term in parentheses is bounded below by a positive constant times $K_0$ on $K_0\le u\le\pi/\omega_N-K_0$. It dominates the cosine term and the error after division by the exponential there. On $[0,K_0]$ we have compact convergence to a positive limit. At $\pi/\omega_N+K_0$ the sign would be negative if positivity persisted. Thus $U_N=\pi/\omega_N+O(1)$. On this bounded shift the parentheses are
+\[
+ -A_*(u-\pi/\omega_N)-C_*+o(1)
+\]
+uniformly, with derivative tending to $-A_*$. Lemma~\ref{lem:invert} gives the differentiated estimate, whose error after division by $e^{-\sigma_N U_N}$ tends to zero. Evaluating at the first zero proves~\eqref{eq:gptime}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:raretime}]
+Lemma~\ref{lem:invert} gives the stated expansion of $X$ by the limiting residue. At a simple root $C_*>0$ by~\eqref{eq:gpnumpos} and $\mathcal D'(-\alpha)=1-B_*M'(\alpha)>0$. At a double root use~\eqref{eq:gpamp} and~\eqref{eq:gpnumpos}. In particular $J_\xi$ is absolutely convergent since $\xi<\alpha$. Put $\Theta(v)=\int_v^\infty X(t-\rho)\dd t$. The phase $X$ is positive and nonincreasing, including its constant past. Thus $\Theta$ decreases strictly to zero. In the variable $\theta=\Theta(v)$,
+\[
+ J_\xi=\int_0^{\Theta(0)}
+       \frac{e^{\xi v(\theta)}}{X(v(\theta)-\rho)}
+             \sin\theta\dd\theta ,
+ \qquad v(\theta)=\Theta^{-1}(\theta).
+\]
+The weight is positive and strictly decreasing in $\theta$ since $\xi>0$. Pair each negative half-period, including any final partial one, with its predecessor. The integral is strictly positive.
+
+We compute the response to the second kernel, compare it to the leading modes of the first kernel and locate the first zero.
+
+\partproof{Step 1. The slowly decaying input.}
+Choose $\xi<\gamma<\alpha$. For $0\le t\le U_N$,~\eqref{eq:gptail} and the gamma moments give $0\le W_N(t)\le C_0 e^{-\gamma t}$. Changing variables from lag to initial time in~\eqref{eq:gpexact}, we obtain
+\begin{equation}\label{eq:slowsignal}
+ e^{\xi_N u}\im Y_N^1(u)=\int_0^u e^{\xi_N v}
+  \big[e^{\xi_N(u-v)}K_N^1(u-v)\big]d_N(v)
+  \sin\left(\int_v^u W_N(t)\dd t\right)\dd v .
+\end{equation}
+For $0\le u\le\min(U_N,H_N)$ the integrand is bounded by $C_0 e^{-(\gamma-\xi)v/2}$ for large $N$. Along any $u=u_N\to\infty$ in that range the bracket tends to $a$ for fixed $v$, $d_N(v)\to1$ for $v>0$, and the angle tends to $\int_v^\infty X(t-\rho)\dd t$ by compact convergence and the tail bound. Dominated convergence gives, with $f_N=B_N c_N(X_N)\im Y_N^1$,
+\begin{equation}\label{eq:slowinput}
+ e^{\xi_N u} f_N(u)\longrightarrow aB_*J_\xi
+\end{equation}
+along every such sequence. The weighted inputs are uniformly bounded throughout the indicated intervals.
+
+\partproof{Step 2. The response and the leading modes.}
+Let $G$ be the limiting fundamental solution. Lemma~\ref{lem:invert} on a circle of radius smaller than $\alpha-\gamma$ gives a uniform $O(e^{-\gamma u})$ bound on $G_N,G_N'$. The convergence $G_N\to G$ and $G_N'\to G'$ on compact intervals follows by the Volterra equations, $L^1$ convergence of $p_N^0$ and Gronwall. Therefore~\eqref{eq:slowinput} gives
+\begin{equation}\label{eq:slowresponse}
+ e^{\xi_N u}(G_N*f_N)(u)\longrightarrow
+          aB_*J_\xi\int_0^\infty e^{\xi v}G(v)\dd v
+          =P_\xi
+\end{equation}
+along the same sequences. Indeed the integrand at lag $v$ is dominated by $C_0e^{-(\gamma-\xi)v/2}$. The transform identity holds at $-\xi$ by exponential decay. For the derivative of the convolution the corresponding limit is $-\xi P_\xi$, since $G_N(0)=1$ and
+\[
+ 1+\int_0^\infty e^{\xi v}G'(v)\dd v
+     =-\xi\int_0^\infty e^{\xi v}G(v)\dd v .
+\]
+
+Write $s_q,c_q$ for the solutions of $f''+qf=0$ with initial pairs $(f(0),f'(0))=(0,1),(1,0)$, respectively. Thus $s_q'=c_q$ and $c_q'=-q s_q$. At $q>0$ they are $\sin(\sqrt q\,u)/\sqrt q$ and $\cos(\sqrt q\,u)$. At $q<0$ use $\sinh$ and $\cosh$ with $\sqrt{-q}$ in place of $\sqrt q$, and at $q=0$ use $u$ and one. The contour term for $P_N$ in Lemma~\ref{lem:invert} is
+\[
+ e^{-\sigma_N u}\widetilde F_N(u),\qquad
+ \widetilde F_N=A_N^* s_{q_N}+C_N^* c_{q_N}.
+\]
+Indeed these are the two modes at the indicated roots, with the affine factor at a repeated root. In the simple case $A_N^*=0$. Evaluating the weighted contour term and its derivative at zero gives $C_N^*\to C_*$ and $A_N^*\to A_*$ by convergence on the fixed circle.
+
+Define $R_N(u)=\delta_N P_\xi e^{(\sigma_N-\xi_N)u}$. Since $X_N=P_N-\delta_N G_N*f_N$ up to $U_N$, at every sequence of times tending to infinity through $\min(U_N,H_N)$ we have
+\begin{equation}\label{eq:weightedbalance}
+ \begin{aligned}
+ e^{\sigma_N u}X_N(u)&=\widetilde F_N(u)-(1+o(1))R_N(u)+o(1),\\
+ \big(e^{\sigma_N u}X_N(u)\big)'&=\widetilde F_N'(u)
+                         -(\alpha-\xi+o(1))R_N(u)+o(1).
+ \end{aligned}
+\end{equation}
+The additive errors tend to zero by the exponential remainder in~\eqref{eq:contour}. No rate is assumed for the convergence of the two contour coefficients.
+
+\partproof{Step 3. The first solution of~\eqref{eq:balance}.}
+At a large fixed $K_0$ we have $F_N(K_0)\to A_*K_0+C_*>0$ and $F_N'(K_0)/F_N(K_0)<(\alpha-\xi)/3$ for large $N$. While $F_N$ stays positive, its logarithmic derivative $r$ satisfies $r'=-q_N-r^2$. As $q_N\to0$, the derivative is strictly negative at $r=(\alpha-\xi)/3$, so $r$ stays below this level. Thus $F_N/R_N$ decreases at a logarithmic rate at least $(\alpha-\xi)/2$ up to the first zero of $F_N$ after $K_0$. The ratio tends to infinity at each fixed $u\ge K_0$. Also, for $u\ge0$,
+\[
+ |F_N(u)|\le C_0(1+u)e^{\sqrt{|q_N|}u}.
+\]
+By~\eqref{eq:rare} this bound divided by $R_N(u)$ tends to zero at $u=H_N-w$ for every fixed $w$. Consequently there is a unique crossing on this positive interval. It tends to infinity, is unchanged for any other sufficiently large fixed $K_0$ on a tail, and satisfies $H_N-\widehat U_N\to\infty$.
+
+\partproof{Step 4. The first phase zero.}
+In the simple case $\widetilde F_N$ is constant in time and tends to $C_*>0$. In the double case we need two estimates because the contour coefficient errors may multiply large functions. Consider any sequence $u\to\infty$ with $K_0\le u\le\widehat U_N$. Pass to a subsequence so that $F_N(u)$ is bounded or tends to infinity.
+\begin{itemize}
+\item If $F_N(u)$ is bounded then $q_N>0$ eventually. Indeed, at $q_N\le0$ we have $s_{q_N}(u)\ge u$ and $c_{q_N}(u)/s_{q_N}(u)\le1/u+\sqrt{|q_N|}$. For $q_N>0$, boundedness requires $s_{q_N}(u)$ bounded and $c_{q_N}(u)\to-1$, since the first zero after $K_0$ is $\pi/\sqrt{q_N}-C_*/A_*+o(1)$ and $u\to\infty$. Thus on any bounded set of shifts $v$,
+\begin{equation}\label{eq:shortshift}
+ \widetilde F_N(u+v)=F_N(u)-A_*v+o(1),\qquad
+ \widetilde F_N'(u+v)=-A_*+o(1).
+\end{equation}
+The same formulas hold with $F_N$ on the left, and also in the simple case with $A_*=0$.
+\item If $F_N(u)\to\infty$, then $c_{q_N}(u)=o(s_{q_N}(u))$ by the same bounds. Hence
+\begin{equation}\label{eq:largeshift}
+ \widetilde F_N(u+v)/F_N(u)\to1,\qquad
+ \widetilde F_N'(u+v)/F_N(u)\to0
+\end{equation}
+uniformly for bounded $v$. Indeed these limits hold at $v=0$ and the shifted equation has coefficient $q_N\to0$.
+\end{itemize}
+
+Fix $\eta>0$. If $U_N\le\widehat U_N-\eta$ along a subsequence, then $U_N\to\infty$ and
+\[
+ R_N(U_N)\le e^{-(\alpha-\xi)\eta/2} F_N(U_N)
+\]
+by Step~3. In the bounded case $F_N(U_N)$ stays away from zero. For a double root this follows from~\eqref{eq:shortshift} and $F_N(U_N+\eta)>0$, and for a simple root from $C_*>0$. Equations~\eqref{eq:shortshift}--\eqref{eq:largeshift} at $v=0$ now contradict~\eqref{eq:weightedbalance} at the hit in both cases.
+
+If $U_N\ge\widehat U_N+\eta$ along a subsequence, use~\eqref{eq:weightedbalance} at $\widehat U_N+\eta$. Since $R_N(\widehat U_N)=F_N(\widehat U_N)$, the bounded case gives the weighted phase
+\[
+ -A_*\eta-\big(e^{(\alpha-\xi)\eta}-1\big)F_N(\widehat U_N)+o(1),
+\]
+strictly negative for large $N$. In the unbounded case dividing by $F_N(\widehat U_N)$ gives the negative limit $1-e^{(\alpha-\xi)\eta}$. This proves $U_N=\widehat U_N+o(1)$. At the hit $R_N(U_N)\sim F_N(\widehat U_N)$. The differentiated estimates~\eqref{eq:shortshift} and~\eqref{eq:largeshift} with $u=\widehat U_N$, $v=U_N-\widehat U_N$ in~\eqref{eq:weightedbalance} give the relative velocity in~\eqref{eq:rareformula}.
+\end{proof}

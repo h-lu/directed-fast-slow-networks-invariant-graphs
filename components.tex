@@ -1,0 +1,114 @@
+\section{Rates and comparison on a single component}\label{sec:components}
+
+We work first on one mixed component and suppress its index. An admissible rate controls the slow variables backwards and the fast variables forwards. Two different rates enter the comparison when the interval has positive length. We obtain both from a single nonnegative matrix.
+
+\subsection{The two endpoints}
+For a matrix with nonnegative off-diagonal entries we use Perron--Frobenius theory after adding a large scalar multiple of the identity. In particular, irreducibility gives positive left and right eigenvectors at the spectral abscissa and a simple eigenvalue there, strictly dominant in real part.
+
+\begin{lemma}\label{lem:interval}
+On a mixed component $\Lambda(y)=\sa(W(y))$ is strictly convex on $\R$ and tends to $+\infty$ at both ends. The condition $\Lambda(y)\le0$ is equivalent to~\eqref{eq:resolvent}. If $I=[a,b]\ne\varnothing$, then $0<a\le b<d$ with $d=-\sa(-D)$ on this component. At both endpoints $W(y)$ has a strictly positive null vector.
+\end{lemma}
+
+\begin{proof}
+The slow and fast principal blocks of $W(y)$ have spectral abscissae $\rho(A)-y$ and $y-d$. Here $d>0$ since the spectral abscissa of a principal submatrix of $-D$ cannot exceed that of the full matrix. Each of the two principal bounds is strictly smaller than $\Lambda(y)$ by irreducibility. This gives the limits and the strict restrictions on $y$.
+
+For the convexity we use~\cite[Corollary~1.1]{Nuss}. For a fixed irreducible nonnegative matrix, the spectral abscissa after addition of a real diagonal matrix is convex in the diagonal. Equality on an interior convex combination requires that the diagonals differ by a scalar matrix. Take the off-diagonal part of $W(0)$ as the fixed matrix. The change in the diagonal between two distinct rates has both signs, giving strict convexity.
+
+For $0<y<d$, let $R=A+U(D-yI)^{-1}V$. Its slow graph is strongly connected by replacing each run through fast sites with a single edge, by~\eqref{eq:inv}. For a positive Perron vector $p$ of $R$, $z=(D-yI)^{-1}Vp>0$ since every fast site can be reached from a slow one. Consequently
+\[
+ W(y)\binom{p}{z}=\binom{(\rho(R)-y)p}{0}.
+\]
+Pairing with the positive left eigenvector of $W(y)$ proves the equivalence. Continuity gives $\Lambda=0$ at both endpoints, including a singleton.
+\end{proof}
+
+For $y\in I$ the block matrix $-W(y)$ has nonpositive off-diagonal entries and spectrum in the closed right half-plane. It is an irreducible $M$-matrix, with a positive vector mapped into the nonnegative cone. The minimal nonnegative solution is known in this setting~\cite[Theorem~2]{Guo}. Indeed the diagonal blocks $yI-A,D-yI$ and the off-diagonal blocks $-U,-V$ in that order give precisely~\eqref{eq:ric}, since the two scalar shifts cancel. We use an integral iteration that also applies to positive histories and identifies both endpoint rates.
+
+\begin{lemma}\label{lem:ric}
+On a mixed component passing~\eqref{eq:exist}, there is a least nonnegative solution $S$ of~\eqref{eq:ric}. It is strictly positive. Both $T=A+US$ and $-H=-D+SU$ are irreducible, and
+\begin{equation}\label{eq:rates}
+ \sa(T)=a,\qquad \sa(-H)=-b,\qquad
+ \norm{e^{Tt}}\le C e^{at},\qquad \norm{e^{-Ht}}\le C e^{-bt}
+ \quad(t\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We construct $S$ by an iteration which will also give lower bounds for positive solutions. Starting at $S_0=0$, put
+\begin{equation}\label{eq:iterate}
+ T_k=A+US_k,\qquad S_{k+1}=\int_0^\infty e^{-Dt}V e^{T_k t}\dd t .
+\end{equation}
+For $y=a$ or $b$, let $(p_y,z_y)>0$ span the nullspace of $W(y)$. If $S_k p_y\le z_y$, then $T_k p_y\le y p_y$. Hence $e^{T_k t}p_y\le e^{yt}p_y$ and
+\[
+ S_{k+1}p_y\le (D-yI)^{-1}V p_y=z_y .
+\]
+This proves convergence of each integral and the bound by induction. The iterates increase by positivity of the matrix exponentials and converge to a finite $S$. By monotone convergence, $S$ satisfies~\eqref{eq:iterate} with $T=A+US$ in the integrand. Integrating the derivative of that integrand gives~\eqref{eq:ric}, since $Tp_a\le a p_a$ and $a<d$. For any nonnegative solution $R$ of~\eqref{eq:ric} the identity
+\[
+ R=e^{-Dt}R e^{(A+UR)t}+\int_0^t e^{-Du}V e^{(A+UR)u}\dd u
+\]
+gives $S_k\le R$ successively, by first restricting the integral in~\eqref{eq:iterate} to finite times.
+
+Every path from a slow block to a fast block gives a positive entry of $S$. Indeed
+\[
+ S=D^{-1}V+D^{-1}SA+D^{-1}SUS .
+\]
+A path with a single change of type uses $V$, possibly preceded by slow edges and followed by fast edges. These are covered by the first two terms and~\eqref{eq:inv}, by induction on length. A path with more changes splits at a fast-to-slow edge into two shorter slow-to-fast paths, giving the third term. Thus $S>0$. The slow paths through fast sites give edges of $US$ between their slow ends, and the fast paths through slow sites give edges of $SU$ between their fast ends. It follows that $T$ and $-H$ are irreducible.
+
+Write $\lambda=\rho(T)\le a$. For a positive eigenvector $p$ at $\lambda$,~\eqref{eq:ric} gives $W(\lambda)\binom{p}{Sp}=0$. Thus $\lambda=a$ and $Sp_a=z_a$. If $a<b$ the vector $z_b-Sp_b\ge0$ is nonzero, since otherwise $T p_b=b p_b$. By~\eqref{eq:ric},
+\[
+ H(z_b-Sp_b)=b(z_b-Sp_b).
+\]
+Therefore $\sa(-H)=-b$.
+
+If $a=b$, multiply $A,U,V$ by $\tau<1$ tending upwards to one. The spectral abscissa of $W(a)$ decreases strictly under this change by irreducibility. The two new endpoints converge to $a$ by compactness and strict convexity. The corresponding least solutions increase and are bounded above by $S$, by~\eqref{eq:iterate}. Their limit solves the original Riccati equation and hence equals $S$ by minimality. Continuity gives the asserted spectral abscissa of $-H$. The semigroup bounds in~\eqref{eq:rates} follow from simplicity and strict dominance in real part.
+\end{proof}
+
+A pure component has an empty rectangular matrix $S$. Only $T=A$ for a slow component or $H=D$ for a fast one remains in~\eqref{eq:rates}. The corresponding bound follows in the same way.
+
+\subsection{Comparison with data at opposite ends of an interval}
+In this subsection and in the regularity arguments, $t$ measures time \emph{backwards} from the terminal phase. Consider two histories in the product. Denote their columns of slow and fast distances on the component by $X(t),Z(t)$. Contributions to the two estimates from earlier components are denoted by $F_0,G_0$. In component $j$ they are the nonnegative columns
+\begin{equation}\label{eq:external}
+ F_0=\sum_{i<j}(A_{ji}X_i+U_{ji}Z_i),\qquad
+ G_0=\sum_{i<j}(V_{ji}X_i+B_{ji}Z_i).
+\end{equation}
+The derivatives in~\eqref{eq:class} give, almost everywhere,
+\begin{equation}\label{eq:diff}
+ X'\le AX+UZ+F_0,\qquad Z'\ge DZ-VX-G_0 .
+\end{equation}
+Indeed we use shortest phase segments and straight fast segments between the states. At a positive slow distance use a minimizing lift at that time. Its length is a local upper bound touching the distance, so at differentiability times the derivatives agree. A nonnegative distance has zero derivative almost everywhere on its zero set. The second inequality follows from the forward length estimate for fast differences, with the sign reversed. The same argument applies to lengths of solutions of the variational equation.
+
+The signs in~\eqref{eq:diff} prescribe the data for comparison. We bound $X$ from its value at $0$ and $Z$ from a value deep in the past.
+
+\begin{lemma}\label{lem:comp}
+Suppose the component passes~\eqref{eq:exist}, with $S,T,H$ as in Lemma~\ref{lem:ric} or the pure component convention. For nonnegative absolutely continuous $X,Z$ satisfying~\eqref{eq:diff} on $[0,L_0]$ let
+\[
+ R(t)=e^{-H(L_0-t)}Z(L_0)
+          +\int_t^{L_0}e^{-H(u-t)}(G_0+S F_0)(u)\dd u .
+\]
+Then
+\begin{equation}\label{eq:comp}
+ \begin{aligned}
+ Z(t)&\le SX(t)+R(t),\\
+ X(t)&\le e^{Tt}X(0)+\int_0^t e^{T(t-u)}(F_0+UR)(u)\dd u .
+ \end{aligned}
+\end{equation}
+For bounded histories on $[0,\infty)$ one may take $L_0=\infty$ and omit the terminal term in $R$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:ric} and~\eqref{eq:diff}, $Y=Z-SX$ satisfies
+\[
+ Y'\ge H Y-G_0-S F_0 .
+\]
+Integrating from the right with $e^{-Ht}\ge0$ and using $Y(L_0)\le Z(L_0)$ gives the first estimate. Substitution into the first inequality of~\eqref{eq:diff} and integration from the left give the second. Estimate~\eqref{eq:rates} justifies the infinite interval.
+\end{proof}
+
+\subsection{Construction by terminal phases}
+Existence of a past uses compactness of the product. The component estimates are needed for uniqueness, since projection onto the slow variables could otherwise identify quite different pasts.
+
+\begin{proof}[Proof of the sufficiency in Theorem~\ref{thm:exist}]
+Fix a terminal phase. On a finite interval $[-L_0,0]$ in forward time start from an arbitrary fixed fast state in the product. The map of initial to final slow phase is onto by the bounded-displacement argument following Definition~\ref{def:class}. Take solutions through the prescribed terminal phase with $L_0\to\infty$. Compactness of the states and boundedness of their velocities give a locally uniformly convergent subsequence by diagonal extraction. The limiting solution has the required past.
+
+For two such histories use Lemma~\ref{lem:comp} on the infinite interval. On the first component $F_0=G_0=0$ and $X(0)=0$, so $X=Z=0$. Applying the same argument in topological order proves equality of the two pasts. This proof includes pure components, for which only one of the estimates is needed. Compactness of histories on bounded intervals and uniqueness give continuity of the fast state $\psi$ at the endpoint as a function of the phase. Translation of a past and forward continuation in the product give invariance. Every point of any invariant graph has such a past.
+
+To see the rate of attraction, compare a trajectory of length $L_0$ with the graph trajectory having the same terminal phase. In backward time all distances are bounded independently of $L_0$. Inductively suppose the distances on earlier components are at most $C e^{-c L_0}$ on $0\le t\le\theta L_0$, with $c,\theta>0$. At the first component start with $\theta=1$ and zero inputs. Use Lemma~\ref{lem:comp} on $[0,\theta L_0]$. By~\eqref{eq:rates} the function $R$ is bounded by $C'e^{-c'L_0}$ on $[0,\theta L_0/2]$ for some $c'>0$, since the right endpoint term decays over at least $\theta L_0/2$. The second estimate of~\eqref{eq:comp} starts at zero. On $[0,\theta' L_0]$, with $0<\theta'<\theta/2$, it costs at most a factor $C(1+L_0)e^{a_j\theta' L_0}$ on the exponentially small inputs. Choosing $\theta'$ small enough preserves exponential smallness for $X$ and hence $Z$. For a pure fast component only $R$ is needed, and for a pure slow one only the estimate for $X$. After finitely many components the bound at $t=0$ is the asserted estimate on $e(L_0)$.
+\end{proof}

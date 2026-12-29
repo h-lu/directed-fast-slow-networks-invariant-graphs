@@ -1,0 +1,5 @@
+Slow 1 fast 2 exact boundary checks 7 shifts from reciprocal initial projection 7 first d 70003/69720
+Slow 2 fast 1 exact boundary checks 7 shifts from reciprocal initial projection 7 first d 70001/69300
+Slow 2 fast 3 exact boundary checks 7 shifts from reciprocal initial projection 7 first d 1102583998/1100295147
+Slow 3 fast 2 exact boundary checks 7 shifts from reciprocal initial projection 7 first d 816701667/815033905
+Slow 3 fast 3 exact boundary checks 7 shifts from reciprocal initial projection 7 first d 496131298230028/495794349219855

@@ -1,0 +1,129 @@
+\subsection{A sharp boundary for H\"older continuity of the derivative}\label{sec:criticalmod}
+For fixed finite data we can separate the terms in the truncation error that decay algebraically from those that decay exponentially. This determines what regularity beyond $C^1$ is guaranteed at a singleton rate. We use $S,H,T=A+US$ from Section~\ref{sec:slopes}.
+
+Assume~\eqref{eq:exist} and~\eqref{eq:sep}, and let $\mathcal J$ be the set of components with $a_j=b_j$. For each $j\in\mathcal J$ choose nonnegative columns $v_j,w_j$ on the full fast and slow sets, respectively, satisfying
+\begin{equation}\label{eq:criticaldiag}
+ H v_j=a_j v_j,\qquad w_j^t T=a_j w_j^t.
+\end{equation}
+Use positive Perron vectors of $-H_j$ and $T_j$ on component $j$, and extend $v_j$ only to descendants and $w_j$ only to ancestors. These extensions exist and are unique for the given local vectors. Indeed, on a descendant $k$ with fast variables, the equation for $v_j$ uses $(H_k-a_jI)^{-1}\ge0$ since $b_k>a_j$. On an ancestor $i$ with slow variables the row equation for $w_j^t$ uses $(a_jI-T_i)^{-1}\ge0$ since $a_i<a_j$. In the corresponding triangular orders the right sides are nonnegative by the off-diagonal signs.
+
+Let $V_*,W_*$ have columns $v_j,w_j$ in component order, and set $K_*=W_*^t U V_*$. Thus $(K_*)_{ji}=0$ for $i\ne j$ unless $i\sto j$, and $(K_*)_{jj}>0$ by $U_j\ne0$. Only the local vectors contribute to this diagonal entry since any other contribution would give a cycle between components.
+
+\begin{theorem}\label{thm:criticalmod}
+Fix finite data satisfying~\eqref{eq:exist} and~\eqref{eq:sep}. If $\mathcal J$ is empty then $S-S_L=O(e^{-cL})$ for some $c>0$. Otherwise there are constants $c>0$ and $d_j\in\R$ such that, as $L\to\infty$,
+\begin{equation}\label{eq:criticalmod}
+ \begin{aligned}
+ S-S_L&=V_* C(L)^{-1}W_*^t+O(e^{-cL})
+       =\frac1L\sum_{j\in\mathcal J}\frac{v_jw_j^t}{(K_*)_{jj}}+O(L^{-2}),\\
+ C_{ji}(L)&=
+ \begin{cases}
+ (K_*)_{jj} L+d_j,&i=j,\\
+ (K_*)_{ji}/(a_j-a_i),&i\sto j,\\
+ 0,&\text{otherwise},
+ \end{cases}\qquad i,j\in\mathcal J .
+ \end{aligned}
+\end{equation}
+Each $d_j$ is obtained from a linear system on component $j$. For this calculation restrict all matrices to $j$, omit its index and use the local parts $v,w$ of $v_j,w_j$. Take positive vectors $q,p$ with
+\[
+ q^t H=a q^t,\qquad T p=a p,\qquad q^t v=w^t p=1 .
+\]
+For $\kappa=w^t U v$ let $Z$ solve
+\begin{equation}\label{eq:regularpart}
+ TZ-ZH=\kappa p q^t-U,\qquad w^t Z v=0 .
+\end{equation}
+The solution is unique. With an indeterminate $x$ we have
+\begin{equation}\label{eq:lossconstant}
+ \det(I+S Z+x S p q^t)=\delta_0+x\delta_1,\qquad
+ \delta_1>0,\qquad d_j=\delta_0/\delta_1 .
+\end{equation}
+For fields with H\"older continuous first derivatives the graph derivative is H\"older continuous with some positive exponent in the first case. In the second case it has modulus $O(1/\log(1/d))$ at distance $d$ as $d\downarrow0$. The analytic system~\eqref{eq:rotate} attains this order at the equilibrium phase.
+\end{theorem}
+
+The length evolution below is a nonsymmetric matrix Riccati equation. On one mixed component its coefficient matrix in the convention of Guo and Yu~\cite[(1)--(3), Theorems~9--10 and (45)]{GY} is $-W_j(y)$ for any $y\in I_j$. The scalar shifts cancel. For a nonsingular or irreducible singular $M$-matrix they prove convergence from zero to the minimal nonnegative solution. In their critical case they obtain at least linear convergence with rate $1/2$ under doubling of time. At a singleton their criticality condition holds, since the derivative of the Perron eigenvalue vanishes as in Lemma~\ref{lem:green}. We need the matrix asymptotic across components, even when there is no common admissible shift.
+
+\begin{proof}
+We derive an equation in the truncation length, isolate the slowly decaying part on each diagonal block and then extend it to the full matrix.
+
+\partproof{Step 1. The error equation.}
+The matrix $S_L$ is smooth in $L$ since the linear boundary map in~\eqref{eq:twoend} is invertible in the unknown initial fast vector. For the solution with $v(0)=I$, $w(0)=S_{L+h}$, $w(L+h)=0$, restriction to $[h,L+h]$ gives $w(h)=S_L v(h)$. Differentiating in $h$ at zero yields
+\[
+ S_L'=V-DS_L+S_L A+S_L U S_L .
+\]
+Consequently $E=S-S_L$ satisfies
+\begin{equation}\label{eq:lossflow}
+ E'=-HE+ET-EUE,\qquad E(0)=S .
+\end{equation}
+We have $0\le E\le S$ and $E\to0$ by~\eqref{eq:sumwalk} and monotone convergence. Its support permits only the same component pairs as $S$. Thus each diagonal block satisfies~\eqref{eq:lossflow} with local matrices. On a strict mixed component, omitting $-EUE$ gives the upper bound $e^{-H_j L} S_j e^{T_j L}$ by positivity, exponentially small by~\eqref{eq:rates}.
+
+\partproof{Step 2. A singleton.}
+Use the local notation of~\eqref{eq:regularpart} on a component $j\in\mathcal J$. The scalar $m=q^t E p$ satisfies
+\[
+ -C m^2\le m'=-q^t E U E p\le0
+\]
+since $E\ge0$ and hence $\norm E\le C m$. In particular $m(L)\ge c/(1+L)$ since $S>0$.
+
+To compute the constant in $1/m$, put
+\[
+ M_L=\int_0^L e^{T t}U e^{-H t}\dd t,\qquad B_L=I+S M_L .
+\]
+Then
+\begin{equation}\label{eq:lossboundary}
+ E(L)=e^{-H L}B_L^{-1} S e^{T L}.
+\end{equation}
+Indeed write the slow and fast solutions in~\eqref{eq:twoend} as $\xi,\eta$, with zero inputs and $\eta(L)=0$. Since $(\eta-S\xi)'=H(\eta-S\xi)$, for $r=S\xi(L)$ we have
+\[
+ \eta(t)-S\xi(t)=-e^{-H(L-t)}r,\qquad
+ \xi(L)=e^{T L}\xi(0)-M_L r .
+\]
+Thus $B_L r=S e^{T L}\xi(0)$. A vector $r$ in the kernel would give a solution with both boundary data zero by integrating $\xi'=T\xi-Ue^{-H(L-t)}r$ from $\xi(0)=0$ and defining $\eta$ by the first identity. Uniqueness gives $r=0$, proving invertibility and~\eqref{eq:lossboundary}. Starting from $\det B_0=1$, we obtain
+\[
+ (\log\det B_L)'=\operatorname{tr}(B_L^{-1}S e^{T L}U e^{-H L})
+                  =\operatorname{tr}(U E(L))\ge0 .
+\]
+
+By~\eqref{eq:rates} the matrices $e^{(T-aI)t},e^{(aI-H)t}$ converge exponentially to $p w^t,v q^t$, respectively. Consequently
+\[
+ M_L=\kappa L p q^t+Z+O(e^{-cL}),\qquad
+ Z=\int_0^\infty (e^{T t}U e^{-H t}-\kappa p q^t)\dd t .
+\]
+Integration of the derivative of the integrand gives~\eqref{eq:regularpart}, with $w^t Z v=0$ by the normalization. For a difference $Y$ of two solutions, $e^{T t}Y e^{-H t}=Y$ for all $t$, and the limit is $p w^t Y v q^t=0$. This proves uniqueness. Since $\det B_L\ge1$ and the entries of $B_L$ are $O(1+L)$, its inverse grows at most polynomially by the adjugate formula. Thus~\eqref{eq:lossboundary} gives, reducing $c>0$ if needed,
+\[
+ E(L)=m(L)v w^t+O(e^{-cL}),\qquad m(L)=q^t B_L^{-1}S p .
+\]
+The second identity is exact by the eigenvector equations.
+
+The determinant in~\eqref{eq:lossconstant} is affine by the rank-one perturbation. For fixed $x$,
+\[
+ (\det B_L)(1+x m(L))=\det(B_L+x S p q^t)
+       =\delta_0+(\kappa L+x)\delta_1+O(e^{-cL}),
+\]
+where polynomial factors are again absorbed by reducing $c$. Comparing the constant and linear coefficients gives
+\[
+ \det B_L=\delta_0+\kappa L\delta_1+O(e^{-cL}),\qquad
+ (\det B_L)m(L)=\delta_1+O(e^{-cL}) .
+\]
+Since $(\det B_L)m(L)\ge c'/(1+L)$, we have $\delta_1>0$. Taking the ratio yields $1/m(L)=\kappa L+d_j+O(e^{-cL})$ for some possibly smaller $c>0$. This proves the diagonal assertion.
+
+\partproof{Step 3. Propagation and regularity.}
+Let $\Lambda=\diag(a_j:j\in\mathcal J)$. For nonempty $\mathcal J$, $C(L)$ is invertible for large $L$ by triangularity. Its entries give
+\[
+ C'=C\Lambda-\Lambda C+K_*,\qquad
+ (C^{-1})'=-\Lambda C^{-1}+C^{-1}\Lambda-C^{-1}K_* C^{-1}.
+\]
+Consequently $\widehat E=V_* C^{-1}W_*^t$ solves~\eqref{eq:lossflow} without the initial condition by~\eqref{eq:criticaldiag}. Its support permits only reachable pairs and diagonal blocks since $C^{-1}$ also has this property. Its diagonal blocks agree with $E$ up to exponentially decaying errors by Steps~1 and~2. When $\mathcal J$ is empty take $\widehat E=0$.
+
+For $F=E-\widehat E$ we have
+\[
+ F'=-HF+FT-FUE-\widehat E U F .
+\]
+For $i\sto j$ with a nonempty block $F_{ji}$ the homogeneous evolution $Y\mapsto e^{-H_jt}Y e^{T_it}$ decays exponentially by~\eqref{eq:sep}. The additional terms involving $F_{ji}$ itself are
+$-F_{ji}U_i E_{ii}-\widehat E_{jj}U_j F_{ji}$, with coefficients tending to zero. All other terms use blocks of $F$ with smaller index differences, multiplied by bounded coefficients. Assume inductively that these inputs decay exponentially. Choose $2c>0$ as a common decay rate for them and the homogeneous evolution. Variation of constants for $L\ge L_0$ gives
+\[
+ e^{c L}\norm{F_{ji}(L)}
+   \le C_{L_0}+\eta_{L_0}\int_{L_0}^L e^{-c(L-t)}e^{ct}\norm{F_{ji}(t)}\dd t,
+ \qquad \eta_{L_0}\to0 \quad(L_0\to\infty).
+\]
+For $\eta_{L_0}<c/2$, taking the supremum up to $L$ proves exponential decay of $F_{ji}$. This proves the first equality in~\eqref{eq:criticalmod}. Expanding $C^{-1}$ at infinity gives the second.
+
+Take $L$ a sufficiently small positive multiple of $\log(1/d)$ in~\eqref{eq:uppermod}. The second term is then $O(d^\eta)$ for some $\eta>0$, giving the asserted upper bounds. If $\mathcal J$ is nonempty the coefficient of $1/L$ in~\eqref{eq:criticalmod} is nonzero. Use a sufficiently large multiple of $\log(1/d)$ in~\eqref{eq:lowermod} for~\eqref{eq:rotate}. In that proof one may replace $\Omega(d)$ by $\sup_{0\le t\le d}\norm{D\psi(t\one)-D\psi(0)}$, since Taylor's formula uses only this segment. The resulting lower bound is $c/\log(1/d)$.
+\end{proof}

@@ -1,0 +1,2 @@
+Rates (1, 2, 3, 4) exact inverse-loss comparisons 64
+Rates (1, 1, 2, 2) exact inverse-loss comparisons 16

@@ -1,0 +1,110 @@
+\section{Uniform estimates and limits of local networks}\label{sec:uniform}
+
+The constants of Theorem~\ref{thm:exist} alone say little as the network grows. The sharpness in Theorem~\ref{thm:lip} permits an exact test with constants common to a family. We use maximum norms of block lengths throughout this section. Attraction refers to error above the instantaneous phase, without a change of phase.
+
+\subsection{A pair of matrix inequalities}
+Consider any family of finite data in Definition~\ref{def:class}, with $\sup_i\gamma_i$ bounded uniformly over the family. We include the size and the value of $\eps$ in the index. We first impose no restriction on the number of incident edges. For infinite interconnections the small-gain conditions in~\cite[Theorems~6.2 and~6.5]{MKG} give sufficient tests for input-to-state stability in terms of subsystem estimates and a comparison system. Here a converse for the invariant graph uses the extremal analytic fields of Section~\ref{sec:rotation}.
+
+\begin{theorem}\label{thm:uniform}
+The following are equivalent.
+\begin{enumerate}
+ \item At every index, every system in the class for that index has an invariant graph, with a common Lipschitz bound and common constants $M,c>0$ in
+ \begin{equation}\label{eq:uniform}
+  \norm{e(s)}_\infty\le M e^{-cs}\norm{e(0)}_\infty
+          \qquad(s\ge0)
+ \end{equation}
+ throughout the product.
+ \item For each index there are a nonnegative matrix $R$ and column $w\ge0$ with uniformly bounded $\norm R_\infty$ and $\norm w_\infty$ such that
+ \begin{equation}\label{eq:super}
+  DR\ge V+RA+RUR,\qquad (D-RU)w\ge\one .
+ \end{equation}
+ \item The partial sums of the nonnegative matrices $R_k$ and columns $w_k$ below have uniformly bounded maximum row sum and maximum entry respectively. The bounds are common to all indices and all truncation orders. Use $R_0=0$, $w_0=\Gamma^{-1}\one$ and, for $k\ge1$,
+ \begin{equation}\label{eq:radius}
+ \begin{aligned}
+  \Gamma R_k&=\one_{\{k=1\}}V+BR_{k-1}+R_{k-1}A
+                    +\sum_{l+j=k-1}R_l U R_j,\\
+  \Gamma w_k&=B w_{k-1}+\sum_{l+j=k-1} R_l U w_j .
+ \end{aligned}
+ \end{equation}
+\end{enumerate}
+In this case all the graphs are $C^1$. The sums in \textup{(3)} equal $S$ and $H^{-1}\one$ from Theorem~\ref{thm:lip}. The coefficient of order $k$ at a site depends only on matrix entries along incoming walks of length at most $k$.
+\end{theorem}
+
+\begin{proof}
+\partproof{$(1)\Rightarrow(2)$.}
+Theorems~\ref{thm:exist} and~\ref{thm:lip} require~\eqref{eq:exist} and~\eqref{eq:sep} at every index. In~\eqref{eq:rotate} the derivative at zero attains $S$ on the all-ones direction. The small fast perturbations with $w=\one$ there likewise show $\norm{e^{-Hs}}_\infty\le M e^{-cs}$, since the exponential is nonnegative. Use $R=S$ and $w=\int_0^\infty e^{-Hs}\one\dd s$, so $\norm w_\infty\le M/c$.
+
+\partproof{$(2)\Rightarrow(1)$.}
+Put $H_R=D-RU$. Since $\gamma_i w_i\ge1$, all entries of $w$ have a common positive lower bound. If $\norm w_\infty\le K$, then $H_R w\ge K^{-1}w$. Consequently $e^{-H_Rs}w\le e^{-s/K}w$ by positive comparison. With $\gamma^*=\sup\gamma_i$ over the family we obtain
+\[
+ \norm{e^{-H_Rs}}_\infty\le \gamma^* K e^{-s/K}.
+\] The full version of~\eqref{eq:diff} gives
+\begin{equation}\label{eq:supercomp}
+ (Z-RX)'\ge H_R(Z-RX)+(DR-V-RA-RUR)X\ge H_R(Z-RX).
+\end{equation}
+Integrating from the right proves $Z\le RX$ on bounded pasts. For a common terminal phase, $X(0)=0$ and $X'\le(A+UR)X$, giving uniqueness. The compactness construction in Section~\ref{sec:components} gives the graph. The proof of Lemma~\ref{lem:assembly} gives~\eqref{eq:sharp} with $R,H_R$, and hence~\eqref{eq:uniform}. This implication uses only the derivative bounds and forward invariance.
+
+\partproof{$(2)\Rightarrow(3)$.}
+By induction the partial sums through order $k$ are bounded by $R,w$ of~\eqref{eq:super}. Indeed after summation of~\eqref{eq:radius}, all quadratic terms are bounded by using both partial sums through $k-1$ in the corresponding products. The walk assertion follows by induction since each middle factor $U$ adds one edge to the two walks being concatenated.
+
+\partproof{$(3)\Rightarrow(2)$.}
+Sum~\eqref{eq:radius} to infinity by nonnegativity. The sums solve~\eqref{eq:super} with equality. They are bounded by every supersolution by the preceding implication. By minimality of $S$ and uniqueness of the solution of $Hw=\one$, the sums equal $S,H^{-1}\one$.
+\end{proof}
+
+Here the data for the walk calculation include $V$, which may already depend on the entire fast network via $h$. The test needs no uniform separation of the two endpoints of a mixed component. In particular a bound on the largest real part of the frozen fast spectrum alone cannot substitute for~\eqref{eq:super}.
+
+\subsection{How far a change in the network can affect a graph value}\label{sec:local}
+For flows on lattices with a prescribed decay function, Blazevski and de la Llave~\cite[Theorem~3]{BdlL} parametrize localized stable fibers of an analytic whiskered torus under decay and hyperbolicity hypotheses. For coupled diffusions on sparse graphs, the locality estimate in~\cite[Lemma~1]{ORS} compares trajectories on a finite time interval with common driving noises. A graph value here depends on an entire past with a prescribed terminal phase. We control distant inputs directly on that past.
+
+Let the slow and fast sites be the vertices of a graph of bounded degree. Use the undirected distance for neighborhoods. All inputs are at distance at most one, and every nonzero entry of the off-diagonal comparison blocks or off-diagonal part of $A,B$ also has this property. Suppose~\eqref{eq:super} holds with uniform bounds as in Theorem~\ref{thm:uniform}. Assume in addition uniform bounds on all the row sums of $A,U,V,B$, on the block dimensions and on the radii of the fast balls. We allow the invariant products and derivative bounds of the paragraph following Theorem~\ref{thm:exist}.
+
+To compare two networks, identify their balls of radius $k\ge1$ about fast roots, preserving block types, dimensions and fast balls. At a site at distance $<k$ let the two rows of the fast-time vector field differ by at most $\lambda$ uniformly on the common local product. Suppose that the terminal phase distances on the ball are at most $\delta$. We estimate the effect at the root, allowing arbitrary changes outside the ball.
+
+\input{locality}
+
+\subsection{Rooted limits}
+A sequence of networks rooted at fast sites converges locally if the balls of each fixed radius eventually agree up to consistent identifications, with convergence of the marks. The marks are the block types and dimensions, the radii, the entries of $\Gamma,A,U,V,B$ and the local vector fields. A limiting edge coefficient may vanish. Adjacency for identifying the balls is retained separately from the marks. Suppose the limiting radii are positive and the rows converge in $C^1$ on neighborhoods of their local products, with common bounds on values and first derivatives there. We retain the connected component of the root. On a possibly infinite limit we use the supremum of the block distances. Invariance of a graph includes complete histories on the graph through all its points.
+
+\begin{corollary}\label{cor:limit}
+Under the hypotheses of Theorem~\ref{thm:local}, every such limit has a unique invariant graph in its product. It is Lipschitz and obeys the uniform attraction estimate from~\eqref{eq:super}. If terminal phases converge locally, the finite graph values and their complete histories converge at every fixed site, uniformly on compact time intervals for the histories.
+\end{corollary}
+
+\begin{proof}
+The limiting inequalities~\eqref{eq:super} follow by passing each finite sum in~\eqref{eq:radius} to the limit and then summing. Indeed $1/\gamma_i$ is uniformly bounded by $\norm w_\infty$, and the partial sums are uniformly bounded. The resulting nonnegative kernels are bounded operators in the supremum norm. Products and identities hold row by row by monotone summation.
+
+The limit equations have unique forward solutions in the product. For instance, extend the rows by projecting fast inputs radially to their balls. The extended lift is uniformly Lipschitz in the supremum norm by the common bounds and finite degree. The face inequalities pass to the limit by approximation of the local states. With the projected inputs an exceeding fast length cannot increase, proving invariance. For two histories the proof of~\eqref{eq:supercomp} remains valid. To justify integration one can use the integral inequalities in each row, shift the diagonal by a common constant and iterate the nonnegative kernel on a finite interval. The remainder tends to zero by the exponential series and the uniform bounds. Thus $Z\le RX$ on bounded pasts. For a common terminal phase the integral inequality for $\norm{X}_\infty$ gives uniqueness. Once existence is proved, $Z\le RX$ gives the Lipschitz estimate. To obtain~\eqref{eq:uniform} apply the short-time argument of Lemma~\ref{lem:assembly} in each row. The remainders in the estimates for the two flows are uniform in the sites by the uniform bounds on velocities and their Lipschitz constants. Thus the bounded kernel $R$ preserves these remainders. The resulting inequality for the vertical error integrates by the same row iteration.
+
+Approximate arbitrary terminal phases by phases on growing finite balls, extending them freely elsewhere on the finite graphs. By bounded velocities and compactness in each fixed block, every subsequence of finite graph histories has a further locally uniformly convergent subsequence on all compact intervals and all finite balls. The limiting integral equations hold by locality. This proves existence of the bounded history, and uniqueness gives convergence of the whole sequence. As before, translation gives invariance.
+\end{proof}
+
+\input{countable}
+\input{derivatives}
+
+\subsection{The uniform fast-time scale as \texorpdfstring{$\eps\to0$}{epsilon tends to zero}}
+For small $\eps$ the criterion for a common exponential rate simplifies if the unscaled data remain bounded. It becomes a condition on the fast network alone. The test by bounded solutions on limiting graphs is related to the injectivity tests of limit-operator theory, for instance~\cite[Theorem~3.1]{CL} on the axis. We give a direct proof for the positive comparison matrices on graphs of bounded degree.
+
+\begin{corollary}\label{cor:small}
+Let $\eps\to0$ along a sequence of data of Definition~\ref{def:class}. Assume common bounds on $\gamma_i$, $f_i$ and on the row sums of $B,L,P,u,\sum_a C_a$. Then Theorem~\ref{thm:uniform}\textup{(1)} holds on a tail if and only if
+\begin{equation}\label{eq:Dinv}
+ \sup\norm{D^{-1}}_\infty<\infty .
+\end{equation}
+In that case $\sup_x\norm{\abs{\psi(x)}}_\infty+\Lip\psi=O(\eps)$, and the strengthened matrix inequalities of Theorem~\ref{thm:local} hold on a tail for some fixed $\theta>0$.
+
+If the fast networks have bounded degree,~\eqref{eq:Dinv} is equivalent to the absence of a bounded nonzero nonnegative field $v$ satisfying $Dv=0$ on any rooted limit of a subsequence with indices tending to infinity. For these limits use just the fast adjacency and the marks $\gamma_i,B_{ij}$, with arbitrary fast roots.
+\end{corollary}
+
+\begin{proof}
+The necessity of~\eqref{eq:Dinv} follows from $0\le e^{-Ds}\le e^{-Hs}$ and the uniform estimate on $e^{-Hs}$ in the proof of Theorem~\ref{thm:uniform}. Conversely let $D_\theta=D-\theta B$. For sufficiently small fixed $\theta>0$ the inverse
+\[
+ D_\theta^{-1}=(I-\theta D^{-1}B)^{-1}D^{-1}
+\]
+is uniformly bounded and nonnegative by the Neumann series. The matrices $A,U,V$ are $O(\eps)$ in row norm, since $h$ is uniformly bounded. With $A_+,U_+,V_+$ denoting their multiples by $1+\theta$, the map
+\[
+ R\longmapsto D_\theta^{-1}(V_++R A_++R U_+R)
+\]
+preserves a nonnegative ball $\norm R_\infty\le C\eps$ for a sufficiently large fixed $C$ and all sufficiently small $\eps$. Monotone iteration from zero gives a solution. Another Neumann series gives a uniformly bounded nonnegative $w=(D_\theta-RU_+)^{-1}\one$. These matrices also satisfy~\eqref{eq:super} for the original data. The graph bounds follow from its product and $Z\le RX$.
+
+If~\eqref{eq:Dinv} fails, choose a subsequence on which $\norm{D^{-1}\one}_\infty\to\infty$. Root at a maximizing site and normalize this column to maximum one. Bounded degree and bounded marks give a subsequential local limit, including the normalized column, by diagonal extraction on the balls. In the limit $Dv=0$ and the root value is one. Conversely suppose such a field exists, normalized to supremum one. Reroot at a site where the value exceeds $1/2$. Multiply the field by $(1-\dist(\cdot,o)/k)_+$. The resulting field has $\norm{Dv}_\infty\le C/k$ after truncation by the row sum bound. Copy the field on this ball to sufficiently late finite networks, with zero extension. All affected rows lie in the ball of radius $k+1$, so the residual is at most $(C+1)/k$ there. Letting $k\to\infty$ contradicts~\eqref{eq:Dinv}.
+\end{proof}
+
+Corollary~\ref{cor:small} concerns exponential decay in fast time with a common prefactor. Tracking on bounded slow intervals and existence at each finite index can persist when~\eqref{eq:Dinv} fails. We next determine two distinct scales in this case.

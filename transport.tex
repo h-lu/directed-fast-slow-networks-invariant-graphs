@@ -1,0 +1,248 @@
+\section{An exact graph threshold for a family of directed networks}\label{sec:gtdelay}
+
+The preceding scales are guarantees over classes. We now determine both thresholds for individual nonlinear systems. Two networks transmit different signals. A tree carries a common frequency to a collection of rotating sites. These sites interact through a second directed network, and one of them feeds back into the phase at the entrance to the tree.
+
+\subsection{A common frequency and a directed transport equation}
+Use $D=\Gamma-B$ as in~\eqref{eq:D} with $D\one\ge0$ on $m\ge2$ sites and choose an observation site $o$. Assume that every site can reach $o$ along the arrows of $B$. Put $h=D^{-1}\one$ and $R=\norm h_\infty$. Write
+\begin{equation}\label{eq:survive}
+ k_i(v)=(e^{-vD}\one)_i=\Pr(\tau_i>v),\qquad
+ h_i=\mathbb E\tau_i,\qquad v\ge0 .
+\end{equation}
+Here $\tau_i$ is the absorption time from site $i$ for the generator with transient part $-D$ and absorption rates $D\one$. Thus a Markov jump from $i$ to $j$ follows a transmission arrow in reverse. The survival functions are strictly decreasing, since they are nonincreasing, analytic, equal to one at zero and tend to zero. The semigroup identity gives
+\begin{equation}\label{eq:survivalratio}
+ k_i(v+u)\le k_i(v)\max_j k_j(u)
+       \le k_i(v)\min(1,R/u)\qquad(u>0).
+\end{equation}
+
+Take a directed binary tree with $m$ terminals all at depth $r\ge1+\lceil\log_2 m\rceil$, counting the root as depth one. Single children are allowed, and one can use $O(m+r)$ vertices by retaining consecutive leaves and their ancestors at minimum depth and inserting a stem. There is one terminal per transport site. The slow phase $x$ is adjacent to the root and to $o$. At each tree vertex put a real fast coordinate $w$, with parent value $\sin x$ at the root. Write $w_i^*$ for terminal $i$. At transport site $i$ put a slow phase $\theta_i$ and two complex fast coordinates $Q_i,z_i$.
+
+Fix $b,l>0$, and take $H_0,\chi$ from~\eqref{eq:saturate}. In fast time the equations are
+\begin{equation}\label{eq:gdmodel}
+ \begin{aligned}
+ \theta_i'&=\eps,\qquad
+ x'=-\eps\{l H_0(x)+b\chi(x)\im z_o\},\\
+ Q_i'&=-Q_i+e^{\iu\theta_i},\qquad w'=-w+w_{\rm parent},\\
+ z_i'&=-(Dz)_i+\iu w_i^* z_i-\im(e^{-\iu\theta_i}Q_i).
+ \end{aligned}
+\end{equation}
+For bounded degree of the transport graph and uniformly bounded $\gamma_i$, these are bounded-degree networks with common bounds on all derivatives of each fixed order on fixed bounded tubes for $\eps\le1$. The frozen fast derivative is block triangular in $Q,w,z$. The last diagonal block generates a flow bounded in lengths by $e^{-sD}$ by the skew frequency term. Hence the frozen spectral abscissa is at most $-\min(1,d)$. If the transport network is acyclic with $\Gamma=I$, every frozen fast eigenvalue has real part $-1$ at every configuration.
+
+In this section an invariant graph means a continuous graph of all fast variables over $(x,\theta)$, with no prescribed size restriction, invariant under the flow. The critical graph consists of the fast equilibria for frozen phases at $\eps=0$. In order, the critical graph and the values of $Q_i$ on any bounded complete history at $\eps>0$ are
+\begin{align}
+ &Q_i=e^{\iu\theta_i},\qquad w=\sin x,\qquad z_i=0 ,
+      \label{eq:gdcrit}\\
+ &Q_i=q(\theta_i)=e^{\iu\theta_i}/(1+\iu\eps),\qquad
+ -\im(e^{-\iu\theta_i}Q_i)=\nu=\eps/(1+\eps^2).
+      \label{eq:gdq}
+\end{align}
+Indeed $q(\theta_i)$ solves the driven equation for $Q_i$, and a nonzero difference would be unbounded in the past. Thus slow rotation of $\theta_i$ generates the same real forcing at each transport site. On~\eqref{eq:gdcrit} the reduced equations in slow time are $\dot x=-l H_0(x)$ and $\dot\theta_i=1$. Tracking measures the maximum of the fast distances from~\eqref{eq:gdcrit} at the instantaneous phases.
+
+For an exponential weight $y$ on past histories define
+\begin{equation}\label{eq:gdtilt}
+ \begin{aligned}
+ S_{D,r}(y)&=(1-y)^{-r}\big((D-yI)^{-1}h\big)_o\\
+   &=(1-y)^{-r}\,\frac{\EE e^{y\tau_o}-1-y h_o}{y^2},
+       \qquad 0\le y<\min(1,d).
+ \end{aligned}
+\end{equation}
+The second expression uses continuity at zero. It follows by integrating~\eqref{eq:survive} twice, since for $J(v)=\int_v^\infty k_o(t)\dd t=(e^{-vD}h)_o$ the transform $\int_0^\infty e^{yv}J(v)\dd v$ equals the fraction in~\eqref{eq:gdtilt}. The function $S_{D,r}$ is strictly increasing, strictly convex and diverges at the right endpoint. For the last claim when $d<1$, take a nonnegative nonzero eigenvector of $-D$ at $-d$. Its entry at $o$ is positive by reachability, and $h$ dominates a positive multiple of it.
+
+\begin{theorem}\label{thm:gddelay}
+For the individual system~\eqref{eq:gdmodel} the following hold.
+\begin{enumerate}
+ \item Along any sequence with $\eps\to0$, uniform tracking of~\eqref{eq:gdcrit} from initial states on it over a fixed positive slow interval in maximum norm holds if and only if
+ \begin{equation}\label{eq:gdtracking}
+   \eps(R+r)\longrightarrow0 .
+ \end{equation}
+ For all initial fast errors bounded by $a_\eps$ one needs in addition $a_\eps\to0$. The slow trajectories then converge uniformly to the reduced trajectories on that interval.
+ \item For any $\eps>0$ an invariant graph over the entire torus of $(x,\theta)$ exists if and only if
+ \begin{equation}\label{eq:gdcondition}
+  \eps l+\eps b\nu S_{D,r}(y)\le y
+       \qquad\text{for some }0<y<\min(1,d) .
+ \end{equation}
+ Whenever it exists, the graph is unique, $C^1$ and exponentially attracting, including at equality. The attraction constants can depend on the index. If the test fails there is no continuous invariant graph over these phases anywhere.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partproof{(1)}
+The error in $Q$ relative to~\eqref{eq:gdcrit} is at most $\eps+(a_\eps+\eps)e^{-s}$ by~\eqref{eq:gdq}. In the transport equation the homogeneous length comparison $e^{-sD}$ has row sums at most one. The steady input $\nu$ and the decaying initial error therefore give
+\[
+ \max_i\abs{z_i(s)}\le 2a_\eps+\eps+\nu R .
+\]
+When $a_\eps+\eps R$ stays bounded, the drift of $\sin x$ is $O(\eps)$ in fast time. Successive comparison along the tree gives errors $O(a_\eps+\eps r)$. The slow velocity in slow time differs from the reduced one by at most $b\abs{z_o}$, proving sufficiency.
+
+For necessity start on~\eqref{eq:gdcrit} at $x=0$. The tree stays zero, $z$ remains real and $x$ stays zero. At time $s$ the transport response differs in maximum norm by at most $\eps$ from
+\[
+ \nu\int_0^s e^{-vD}\one\dd v ,
+\]
+since the initial mismatch with~\eqref{eq:gdq} gives a decaying input. At $s=T/\eps$ the splitting argument after Theorem~\ref{thm:gtvolume} gives necessity of $\eps R\to0$, as $\nu/\eps\to1$.
+
+If $\eps R\to0$ and $\eps r$ stays bounded below by a positive number on a subsequence, take $x(0)=\pi/4$. The phase follows $\dot x=-lH_0(x)$ up to $o(1)$ on fixed slow intervals. This motion is strictly decreasing at first. At a fixed positive slow time within the interval and below half the lower bound on $\eps r$, the terminal tree signals still differ from their initial value by $o(1)$. Indeed the response to a bounded boundary change is bounded by a constant times the lower tail of a gamma variable of mean $r$ and variance $r$, evaluated at $s\le r/2$. This contradicts tracking. Taking the initial error as large as $a_\eps$ shows the necessity of $a_\eps\to0$ already at time zero.
+
+\partproof{(2)}
+We first compare complete histories near the stationary phases. We then prove sufficiency on the intervening arcs by changing the phase coordinate. Finally we use two reflected histories to rule out a graph if the test fails.
+
+\partproof{Step 1. The stationary phases.}
+Impose~\eqref{eq:gdq}. The equations for $x,w,z$ are then autonomous. The product
+\begin{equation}\label{eq:gdbox}
+ \abs w\le1\ \text{on the tree},\qquad \abs{z_i}\le\nu h_i\quad (1\le i\le m)
+\end{equation}
+is forward invariant and contains all bounded complete histories by scalar comparison in the tree and the bound $e^{-sD}$ for transport differences with prescribed frequencies. Every phase $x$ has a bounded past in this product by the finite-interval shooting in Section~\ref{sec:components}. The tree signals at each depth coincide on such pasts, by uniqueness for a prescribed boundary path. Through a given $x$ history all bounded tree and transport states are determined in the same way.
+
+Let $\mathcal D$ be the matrix on all tree and transport sites with unit tree diagonal, entries $-1$ from parent to child, transport block $D$ and coefficient $-\nu h_i$ from terminal $i$ to transport site $i$. Take $V=e_{\rm root}$ at the tree root. Differences in fast lengths in~\eqref{eq:gdbox} satisfy the forward derivative bound $-\mathcal D Z+V\abs{\sin x-\sin\tilde x}$. In fact the common part of the frequency term on a difference is skew, and a change in the frequency costs at most $\nu h_i$ times the change in its tree signal. By substitution along the tree,
+\begin{equation}\label{eq:gdlip}
+ L(y)=(\mathcal D-yI)^{-1}V,\qquad
+ L_{\rm tree}(k;y)=(1-y)^{-k},\qquad
+ L_o(y)=\nu S_{D,r}(y)
+\end{equation}
+at depth $k$ and at the observation site, respectively.
+
+At $x=\pm\pi/2$ the phase is stationary. Around either value choose a small closed interval $J$ on which the derivative in $x$ of the unscaled slow field is at least $l/2$ throughout~\eqref{eq:gdbox}. This is possible since $\chi$ and its derivative vanish at the center and $H_0'=-1$ there. All pasts through phases of $J$ stay in $J$ and tend to its center backwards. For two such pasts, integration of the forward fast comparison and the backward phase inequality gives
+\begin{equation}\label{eq:face}
+ \sup Z\le L(0)\sup X,\qquad
+ \sup X\le X(0)+\frac{2b}{l}\max_J\chi\, L_o(0)\sup X ,
+\end{equation}
+where $X$ is the absolute phase difference in $J$, the suprema are over the past, and the terminal time is zero. We shrink $J$ so the last multiplier is below $1/2$. Thus these pasts are unique for fixed terminal phase, independently of any graph test, and depend Lipschitz continuously on that phase in the uniform norm. The same estimates on bounded variational histories give uniqueness for prescribed terminal direction. The compact-interval difference quotient argument of Proposition~\ref{prop:c1} gives $C^1$ dependence of the fast value through the stationary phase.
+
+\partproof{Step 2. The open arcs.}
+On either open arc between the stationary phases use a real coordinate $\xi$ with $\mathrm d\xi/\mathrm dx=1/\chi(x)$. The endpoints are at infinite distance and cannot be reached in finite time by uniqueness. In this coordinate
+\[
+ \xi'=-\eps\left(l\,H_0(x)/\chi(x)+b\im z_o\right).
+\]
+With $t_0=\sin^2 x$ we have
+\begin{equation}\label{eq:stretch}
+ \frac{\mathrm d(H_0/\chi)}{\mathrm d\xi}
+   =1-2t_0+\frac{4t_0^2}{1+t_0}\le1,\qquad
+ \left|\frac{\mathrm d(\sin x)}{\mathrm d\xi}\right|\le1 .
+\end{equation}
+Thus the derivative bounds on this arc are exactly of the form used for~\eqref{eq:diff}, with $A=\eps l$, $U=\eps b\,e_o^t$ at the observation site, and $\mathcal D,V$ from Step~1. All sites belong to a single mixed component, since every tree vertex has a terminal descendant and every transport site has a path to $o$. By~\eqref{eq:gdlip} the condition~\eqref{eq:resolvent} is precisely~\eqref{eq:gdcondition}.
+
+Suppose the test passes and let $a$ be the smaller interval endpoint. Lemma~\ref{lem:ric} gives $S=L(a)$, since $T=A+US$ is the scalar $a$ and $(\mathcal D-aI)S=V$. For two bounded fast histories on the same arc, apply Lemma~\ref{lem:comp} on each finite interval with $X=\abs{\xi-\tilde\xi}$. Only $Z$ needs to be bounded at the remote end, as the term $-S X$ was discarded. We obtain $Z\le S X$ and $X(t)\le e^{at}X(0)$ in backward time. This proves uniqueness and gives the required difference quotient bounds for Lemma~\ref{lem:uniqvar} and Proposition~\ref{prop:c1}, locally on the arc. We conclude that the entire graph $\psi(x)$ for the tree and transport is $C^1$, with
+\[
+ \chi(x)\abs{\psi'(x)}\le L(a)
+\]
+also at the stationary phases by Step~1. Adjoining~\eqref{eq:gdq} gives the unique full graph.
+
+For an arbitrary trajectory let $E$ be the column of tree and transport distances to $\psi(x)$ and put $e_Q=\max_j\abs{Q_j(0)-q(\theta_j(0))}$. Differentiating the errors along the graph gives
+\[
+ D^+ E\le (-\mathcal D+L(a)U)E+\one e^{-s} e_Q .
+\]
+Indeed the frequency difference multiplies a graph value bounded by $\nu h_i$, and the change of slow velocity is bounded by $\eps b\chi(x)E_o$. The estimate therefore holds even outside~\eqref{eq:gdbox}. Lemma~\ref{lem:ric} gives exponential decay since $\sa(-\mathcal D+L(a)U)<0$, and the additional input decays at rate one.
+
+\partproof{Step 3. A collision above a common phase.}
+Assume now that~\eqref{eq:gdcondition} fails. On any full graph~\eqref{eq:gdq} holds. Pick $x_0<\pi/2$ in the interior of the upper interval of Step~1, sufficiently close to $\pi/2$ that $-x_0$ lies in the lower interval. The unique bounded histories through these phases are related by
+\[
+ x\mapsto-x,\qquad w\mapsto-w,\qquad z\mapsto\overline z
+\]
+since the reduced equations after~\eqref{eq:gdq} have this symmetry. The two histories can be taken with identical $\theta$ lists on a proposed graph, by uniqueness in Step~1.
+
+Follow the trajectory from $x_0$ while the phase is positive. The common terminal signal $w^*$ is the convolution of $\sin x$ with the unit-mass kernel $e^{-v}v^{r-1}/(r-1)!$ on $v\ge0$. If $x$ has decreased from $\pi/2$ up to the current time while positive, $w^*$ is positive and nonincreasing throughout the past. Since the sites have a common rotation, integration from the past gives
+\begin{equation}\label{eq:gdsine}
+ \im z_i(s)=\nu\int_0^\infty k_i(v)
+             \sin\left(\int_0^v w^*(s-t)\dd t\right)\dd v>0 .
+\end{equation}
+To see the sign, change variable to the argument of the sine. It increases to infinity with positive nondecreasing derivative. The new weight is integrable and strictly decreasing by~\eqref{eq:survive}. Pairing successive positive and negative half-periods proves the inequality. Thus a first zero of the phase velocity on the positive arc is impossible, and~\eqref{eq:gdsine} holds also at a first hit of $x=0$.
+
+If there is no hit, $x(s)\downarrow0$ by the drift term. Then $w^*\to0$ and $z_i\to\nu h_i$ by integration against the stable kernels. Write $Y$ for the tree signals and imaginary transport coordinates and $\mathcal D=\widehat\Gamma-\mathcal B$ for the diagonal and off-diagonal splitting. For every small $\tau>0$, eventually
+\begin{equation}\label{eq:gdlog}
+ -x'\ge(1-\tau)(Ax+UY),\qquad
+ Y'\ge-\big(\widehat\Gamma-(1-\tau)\mathcal B\big)Y+(1-\tau)Vx
+\end{equation}
+in forward time. Indeed $H_0(x)/x,\chi(x),\sin(x)/x\to1$ and the input to the imaginary part at site $i$ from the tree is $w_i^*\re z_i$. For small $\tau$ this is impossible by Lemma~\ref{lem:tail} and persistence of the empty interval.
+
+Hence there is a finite first hit. All imaginary components are positive there by~\eqref{eq:gdsine}. The reflected trajectory reaches zero at the same time with negative imaginary coordinates and the same $\theta$ list. These two points cannot lie on one graph.
+\end{proof}
+
+\subsection{Joint limits of the two lengths}\label{sec:joint}
+Since $\eps\nu=\eps^2/(1+\eps^2)$ increases strictly, the test~\eqref{eq:gdcondition} passes precisely for $0<\eps\le\eps_c$. Here $\eps_c>0$ is determined by a unique tangency. In fact the difference between the left and right sides is strictly convex with positive values at zero and near the upper endpoint, and its minimum passes strictly through zero as $\eps$ increases. The tracking criterion contains only $R$ and $r$. The asymptotics of $\eps_c$ can also depend on tails of the law in~\eqref{eq:survive}.
+
+Assume $R\to\infty$ and $\inf h_o/R>0$. Denote the scale $R$ by $N$ when used as a sequence index. It need not be an integer. Put
+\begin{equation}\label{eq:gdmoment}
+ T_N=\tau_o/N,\qquad \mu=\tfrac12\EE\tau_o^2=(D^{-2}\one)_o
+                  \asymp N^2 .
+\end{equation}
+The last comparison follows from Jensen's inequality and $\norm{D^{-1}}_\infty=N$. For $0<y<1$,
+\begin{equation}\label{eq:gdneumann}
+ \EE e^{y T_N}\le(1-y)^{-1}
+\end{equation}
+by~\eqref{eq:gdtilt} and the Neumann series. In particular the laws are tight and their means are uniformly integrable.
+
+When $r/N\to\rho<\infty$, assume $T_N\Rightarrow T$. We need the exponential moments of $T$ and two bounds on the moments before the limit. Define
+\begin{equation}\label{eq:beta}
+ \begin{aligned}
+ \beta&=\sup\{y>0:\limsup_N\EE e^{yT_N}<\infty\},\\
+ \widehat\beta&=\sup\{y>0:\liminf_N\EE e^{yT_N}<\infty\},\\
+ b_T&=\sup\{y>0:\EE e^{yT}<\infty\}.
+ \end{aligned}
+\end{equation}
+Thus $1\le\beta\le\widehat\beta\le b_T$ by~\eqref{eq:gdneumann} and lower semicontinuity. The first bound on moments holds eventually along the sequence and the second along a subsequence, at each strictly smaller positive argument. Put
+\begin{equation}\label{eq:gdlimM}
+ M(y)=e^{\rho y}\frac{\EE e^{yT}-1-y\EE T}{y^2},\quad
+ m_z=\sup_{0<y<z}\frac y{M(y)}\quad (1\le z\le\infty),\quad
+ m_{\rm law}=m_\infty ,
+\end{equation}
+with continuous extension of $M$ at zero and $y/\infty=0$ for $y>0$. Since $\EE T>0$, Jensen's inequality gives vanishing of the ratio at zero and infinity. By lower semicontinuity of $M$ the maximum of $y/M(y)$ is attained at some finite positive $y$. The maximizer is unique by strict convexity of $M$ on its domain of finiteness, as seen by writing the fraction in $M$ as $\EE\int_0^T(T-t)e^{yt}\dd t$. The ratio increases strictly to its maximum and then decreases as long as $M$ remains finite, by the sign of $M-yM'$. At $b_T<\infty$ we have $M(b_T)=\lim_{y\uparrow b_T}M(y)$ by monotone convergence. Thus $m_z$ is continuous and nondecreasing, with $m_{b_T}=m_{\rm law}$.
+
+We distinguish the limits of $r/N$ in $[0,\infty]$. For $r/N\to\infty$ the second moment in~\eqref{eq:gdmoment} suffices. Put $q_*=r/\mu$.
+
+\begin{theorem}\label{thm:gdscales}
+For the data just specified the following limits hold.
+\begin{enumerate}
+ \item If $r/N\to\rho<\infty$ and $T_N\Rightarrow T$, then
+ \begin{equation}\label{eq:gdscale}
+  \liminf_N b\eps_c^2 N^3=m_\beta,\qquad
+  \limsup_N b\eps_c^2 N^3=m_{\widehat\beta}.
+ \end{equation}
+ \item Let $r/N\to\infty$. If $q_*\to0$, then $\eps_c\sqrt{\mu r}\to1/\sqrt{be}$. If $q_*\to\kappa\in(0,\infty)$, then $\eps_c r$ tends to the unique $c>0$ satisfying
+ \[
+ \min_{y\ge0}\big(c l+(b c^2/\kappa)e^y-y\big)=0 .
+ \]
+ \item If $q_*\to\infty$, then
+ \begin{equation}\label{eq:gdlong}
+ \eps_c r l=\log q_*-2\log\log q_*+\log\frac{l^2}{b e}+o(1).
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partproof{(1)}
+With $y$ now the scaled rate, put
+\begin{equation}\label{eq:finiteM}
+ M_N(y)=N^{-2}S_{D,r}(y/N)
+      =(1-y/N)^{-r}\frac{\EE e^{yT_N}-1-y\EE T_N}{y^2} .
+\end{equation}
+This expression is finite on $0\le y<N\min(1,d)$ and we take $M_N=+\infty$ beyond that interval on the positive axis. Indeed the divergence at the first pole was verified after~\eqref{eq:gdtilt}. On every compact subinterval of $[0,\beta)$, $M_N\to M$ uniformly, by weak convergence with a common exponential moment at a larger argument. For each $0<y<\widehat\beta$ the same convergence holds on $[0,y]$ along some subsequence. The graph inequality is
+\begin{equation}\label{eq:scaledtest}
+ a_N+B_N M_N(y)\le y,\qquad
+ a_N=\eps N l,\qquad B_N=b\eps\nu N^3 .
+\end{equation}
+For $\eps=c N^{-3/2}$ with $c>0$ we have $a_N\to0$ and $B_N\to bc^2$. If $bc^2<m_\beta$, a fixed $y<\beta$ passes strictly for all large $N$. If $bc^2<m_{\widehat\beta}$, a fixed $y<\widehat\beta$ passes strictly along a subsequence. These give both lower bounds in~\eqref{eq:gdscale}.
+
+Conversely suppose the test passes along a subsequence at rates $y_N$. These rates stay away from zero and infinity by~\eqref{eq:finiteM} and Jensen's inequality with $\inf\EE T_N>0$. Write $y_0$ for their lower limit along this subsequence. For every $0<y<y_0$ the moments $\EE e^{yT_N}$ are bounded there for large $N$ by~\eqref{eq:finiteM}--\eqref{eq:scaledtest}. Thus $y_0\le\widehat\beta$, and even $y_0\le\beta$ if the test passes along the entire tail. Along indices with $y_N\to y_0$, lower semicontinuity and $M_N(y)\le M_N(y_N)$ give $bc^2 M(y)\le y_0$. Letting $y\uparrow y_0$ gives $bc^2\le m_{\widehat\beta}$, or $bc^2\le m_\beta$ in the entire-tail case. These are the required upper bounds.
+
+\partproof{(2)}
+At scale $y/r$ write
+\[
+ P_r(y)=S_{D,r}(y/r)/\mu .
+\]
+Throughout its positive domain $P_r(y)\ge e^y$ by~\eqref{eq:gdtilt}. Locally uniformly for $y\ge0$, $P_r(y)\to e^y$ since the resolvent differs from its value at zero by a relative $O(yN/r)$ in the observed response. More explicitly the absolute difference in $\big((D-(y/r)I)^{-1}h\big)_o$ is at most $N^2(yN/r)/(1-yN/r)$ for $yN/r<1$, and $\mu\asymp N^2$. The graph test becomes
+\begin{equation}\label{eq:longtest}
+ \eps r l+\frac{b\eps^2\mu r}{1+\eps^2}P_r(y)\le y .
+\end{equation}
+For $q_*\to0$ test $\eps=c/\sqrt{\mu r}$, for which $\eps r\to0$. For $q_*\to\kappa>0$ finite test $\eps=c/r$. The lower bound by $e^y$ confines candidate rates to a compact set for each $c>0$. Passing to the minimum of the limiting difference gives the assertions, using $\max_{y\ge0} y e^{-y}=1/e$ in the first case. In the second case the minimum is continuous for $c>0$, strictly increasing, negative for small $c$ and positive for large $c$, and the zero is attained at an interior rate.
+
+\partproof{(3)}
+Set $a=\eps r l$. Then~\eqref{eq:longtest} reads
+\[
+ a+\frac{b a^2}{l^2 q_*(1+\eps^2)}P_r(y)\le y .
+\]
+For $y=O(\log q_*)$ we have $P_r(y)=(1+o(1))e^y$ uniformly, by the estimate in part~(2) and $yN/r+y^2/r=o(1)$. Since $\max_{y\ge a}(y-a)e^{-y}=e^{-1-a}$, the test passes at $a=(\log q_*)/2$ with $y=1+a$ and fails at $a=2\log q_*$ by $P_r(y)\ge e^y$. Thus at $a_c=\eps_c r l$ the maximum of $(y-a_c)/P_r(y)$ is $(1+o(1))e^{-1-a_c}$ by testing $1+a_c$. At tangency this yields
+\[
+ \frac b{l^2 q_*}a_c^2 e^{1+a_c}=1+o(1) .
+\]
+Taking logarithms gives $a_c\sim\log q_*$ and then~\eqref{eq:gdlong}.
+\end{proof}
+
+In~\eqref{eq:gdscale} take $\eps=cN^{-3/2}$ with $bc^2>m_{\widehat\beta}$. There is tracking from~\eqref{eq:gdcrit} with no continuous invariant graph. In~\eqref{eq:gdlong} take $\eps r\to c>0$ finite. The graph exists, but at $x=\pi/4$ its terminal tree value tends to $\sin x(-c)$ for the reduced motion $\dot x=-lH_0(x)$ through that phase at time zero. Indeed $\abs{z_o}\le\nu N=o(1)$ everywhere on the graph, so its phase history converges on each bounded backward slow interval by Gronwall. The terminal signal averages $\sin x$ on this history against a gamma lag of slow mean $\eps r\to c$ and variance $\eps^2 r\to0$. The limit is strictly greater than $\sin(\pi/4)$. In this regime even the values of the invariant graph fail to approach the critical graph.
+

@@ -1,0 +1,7 @@
+M1 | 127 distinct rational square roots | 1143 denominator pairs | 64 modulus iterates each root
+G3 O2 | slow to (0, 1) | eta 1 | r L M R 1/2 -1/2 -1/2 -1/2
+G3 O2 | slow to (1, 1) | eta 1 | r L M R 1/2 -3/2 -1/2 -1/2
+G3 O2 | slow to (2, 2) | eta 2 | r L M R 1 1 2 1
+G3 O2 | fast to (0, 1) | eta 1 | r L M R 1 0 0 0
+G3 O3 | 8 affine comparisons with coefficient difference 2A and 10 descending zeros
+G3 rounded diagnostic | time difference 0.03873 | weighted speed shortfall 25.82418%

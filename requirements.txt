@@ -1,0 +1,6 @@
+# Optional Python tools used with Python 3.14.4. Typesetting requires none of them.
+pypdf==6.18.0
+matplotlib==3.11.1
+numpy==2.5.2
+scipy==1.18.0
+python-flint==0.9.0

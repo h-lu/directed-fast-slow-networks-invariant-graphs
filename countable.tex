@@ -1,0 +1,42 @@
+\subsection{An exact criterion on countable networks}\label{sec:countable}
+The preceding limit argument starts from finite systems satisfying common estimates. We can also ask whether the estimates for a given infinite network imply the matrix test. Restricting the equations to a finite region changes the response to the forcing, and hence the slow-to-fast derivative bounds. We use two different restrictions to handle the two directions of the test.
+
+We now allow individual networks in a family to have countably infinitely many sites, with at least one site of each type. At such an index replace~\eqref{eq:D} and $h=D^{-1}f$ by
+\begin{equation}\label{eq:countdata}
+ D=\Gamma-B,\qquad Dh=f>0,\qquad h>0,\qquad \norm h_\infty<\infty ,
+\end{equation}
+keeping the sign and support conditions of Definition~\ref{def:class}. Take $h$ as given. We assume the uniform degree, locality, radius and row bounds of Section~\ref{sec:local}, including the upper bound on $\gamma_i$, but initially neither~\eqref{eq:super} nor invertibility of $D$. Allow all choices of block dimensions one or two, or up to any fixed larger bound. Use the supremum metric and the class of Definition~\ref{def:class} with local rows. For each system require that the values and first derivatives of the fast-time rows be bounded uniformly over its sites on neighborhoods of their local products. This bound may depend on the system. Matrices on countable sets act by row sums and have bounded absolute row sums.
+
+\begin{theorem}\label{thm:countable}
+Under these assumptions conditions \textup{(1)}--\textup{(3)} of Theorem~\ref{thm:uniform} are equivalent, even for a family consisting of one countable network. When they hold, $D$ is invertible on the supremum space, and the graph in the product is unique. For $S=\sum_{k\ge1}R_k$, $H=D-SU$, the two estimates in~\eqref{eq:sharp} hold with the least possible nonnegative matrices, entry by entry, at each fixed time. Their maximum row sums, interpreted as suprema, give the optimal scalar bounds in the supremum norm. Theorem~\ref{thm:local} holds also for comparisons involving countable networks.
+\end{theorem}
+
+\begin{proof}
+The equivalence of \textup{(2)} and \textup{(3)} follows exactly as in Theorem~\ref{thm:uniform}, since products of nonnegative kernels can be summed in either order. In particular the sums solve~\eqref{eq:super} with equality.
+
+\partproof{$(2)\Rightarrow(1)$.}
+On increasing finite sets exhausting the sites, fix every exterior phase and fast variable at zero and retain the interior rows of the given field. The face inequalities still hold on the restricted product. The restrictions of $R,w$ satisfy~\eqref{eq:super} for the restricted matrices. Indeed, on writing the left sides with $\Gamma$ in place of $D$ and moving all other terms to the right, restriction only removes nonnegative summands on the right. The derivative bounds use the restriction of the given $V$, since we keep the original radii. The sufficiency proof of Theorem~\ref{thm:uniform} therefore gives the finite estimates. The compactness and uniqueness argument of Corollary~\ref{cor:limit} applies directly, with eventual equality of the local rows at each fixed site. It gives~\eqref{eq:sharp} by using the sums from \textup{(3)} in~\eqref{eq:supercomp}. The spatial estimate passes from finite restrictions by first retaining the entire common ball and then exhausting both networks.
+
+\partproof{$(1)\Rightarrow(3)$.}
+Let $I$ run through an increasing finite exhaustion, always containing sites of both types. Denote restrictions by a subscript $I$. Since $D_I h_I\ge f_I>0$, the matrix $-D_I$ has negative spectral abscissa by positive comparison. Recompute the response and the derivative bound on $I$ as
+\[
+ h^{I}=D_I^{-1}f_I\le h_I,\qquad
+ V^{I}_{ia}=\eps\big(u_{ia}+((C_a)_I h^{I})_i\big)
+                   \quad(i,a\in I).
+\]
+Use the finite systems of Sections~\ref{sec:obstruction} and~\ref{sec:rotation} with these data, omitting all exterior inputs to $I$. Outside $I$ take $F_a=0$, $G_i=-\gamma_i z_i$. These fields satisfy the full bounds on the original product, since the finite constructions satisfy~\eqref{eq:class} globally. They have the required row regularity because only finitely many rows are nonlinear.
+
+Any invariant graph restricts at fixed exterior phases to an invariant graph for the finite system. Its active fast values belong to the smaller balls of radii $\eps h^I$ by~\eqref{eq:track} from the infinite past. Its exterior fast values vanish by the diagonal equations. Consequently the finite obstruction requires~\eqref{eq:exist} on $I$, and the analytic system~\eqref{eq:rotate} requires~\eqref{eq:sep} there. Denote the resulting matrices by $S^{I},H^{I}=D_I-S^{I}U_I$. Testing the first variations of~\eqref{eq:rotate} with constant exterior phases and zero exterior fast states gives
+\begin{equation}\label{eq:finiteinfinite}
+ \norm{S^{I}}_\infty\le C,\qquad
+ 0\le e^{-sD_I}\le e^{-sH^{I}},\qquad
+ \norm{e^{-sH^{I}}}_\infty\le M e^{-cs}.
+\end{equation}
+Here $C,M,c$ are the constants from \textup{(1)}.
+
+By a common scalar shift, the nonnegative series for $e^{-sD_I}$ increases entrywise to that for $e^{-sD}$, extending finite matrices by zero. Thus $\norm{e^{-sD}}_\infty\le M e^{-cs}$, so $D$ has bounded inverse $\int_0^\infty e^{-sD}\dd s$ on the supremum space. By monotone convergence $h^I\uparrow D^{-1}f=h$ and $V^I\uparrow V$. Now each finite sum of~\eqref{eq:radius} with $V^I$ increases entrywise to the corresponding sum for the full data. The row norm bounds $C,M/c$ follow from~\eqref{eq:finiteinfinite} by Theorem~\ref{thm:uniform} and monotone convergence. This proves \textup{(3)}.
+
+Finally $S^I\uparrow S$ by summing over all orders, and $e^{-sH^{I}}\uparrow e^{-sH}$ by the same scalar shift and nonnegative series. Any matrices valid in~\eqref{eq:sharp} must dominate their finite counterparts on $I$, by the single-coordinate perturbations of the equilibrium of~\eqref{eq:rotate}. For scalar constants use the all-ones tests on $I$ and pass to the limit of the row sums. This proves both optimality assertions.
+\end{proof}
+
+The argument gives the sharp estimates on countable products by approximation with finite perturbations. It does not use differentiability of the limiting graph. We next examine when such differentiability follows.

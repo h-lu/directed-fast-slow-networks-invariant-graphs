@@ -1,0 +1,291 @@
+\section{The exact modulus of continuity along a path}\label{sec:powers}
+
+An incoming difference can become order one far back in the history. Its influence at the terminal phase depends on both the time of that transition and the shape of the difference before the transition. For Theorems~\ref{thm:power} and~\ref{thm:forget} we estimate the response to inputs on a finite interval, with slow data at the left and fast data at the right. When only one rate is admissible, retaining both boundary conditions will be essential even for the order of the logarithm.
+
+\subsection{Response on a finite interval}
+Fix one component satisfying~\eqref{eq:exist}. In backward time on $[0,R]$ consider the linear system
+\begin{equation}\label{eq:twoend}
+ v'=Av+Uw+F,\qquad w'=Dw-Vv-G,\qquad v(0)=v_0,\quad w(R)=w_R ,
+\end{equation}
+with the local matrices. Write $\mathcal L_R$ for the map from these data to $(v,w)$, including only the variables present. Inputs are piecewise continuous. The map exists, is positive and bounds every pair satisfying~\eqref{eq:diff} with the same or smaller data. Indeed the positive parts of the differences satisfy~\eqref{eq:diff} with zero inputs, by the signs of the off-diagonal terms. Lemma~\ref{lem:comp} then applies. For existence, the linear map from $w(0)$ to $w(R)$ with the other data zero has zero kernel by comparison in both directions. It is therefore onto. For nonnegative data with $w_R=0$, lengthening the interval with nonnegative inputs can only increase the solution on the original interval.
+
+The two boundary inputs already differ when $A=U=V=1$, $D=3$ and $F=G=0$. The only admissible rate is $2$. Put $(\bar v,\bar w)=e^{-2t}(v,w)$. Then $\bar v'=\bar w'=\bar w-\bar v$ is constant. Imposing both boundary conditions gives
+\[
+ \binom{\bar v(t)}{\bar w(t)}
+ =\frac{v_0}{1+R}\binom{1+R-t}{R-t}
+  +\frac{e^{-2R}w_R}{1+R}\binom{t}{1+t}.
+\]
+After removing $v_0$, the first column has maximum norm $(1+R-t)/(1+R)$. Its order is one near the left end and in the middle third, and $R^{-1}$ within bounded distance of the right end. For the second column, after removing $e^{-2R}w_R$, the factor is $(1+t)/(1+R)$. Thus the first column starts with $(d_L,d_M,d_R)=(0,0,-1)$ in Definition~\ref{def:log}, the second with $(-1,0,0)$ in Definition~\ref{def:faststart}.
+
+Starting from the first column with $(\eta,r)=(2,1)$, let the next interval be $[0,1]$ (purely fast), $\{1\}$ or $\{2\}$. By~\eqref{eq:path}--\eqref{eq:logtable}, the corresponding tuples $(r',d_L',d_M',d_R')$ on these paths are
+\[
+ (\tfrac12,-\tfrac12,-\tfrac12,-\tfrac12),\qquad
+ (\tfrac12,-\tfrac32,-\tfrac12,-\tfrac12),\qquad
+ (1,1,2,1).
+\]
+In both drops to rate $1$ the right power $d_R=-1$ is halved. For $\{1\}$ the left power falls by one more unit. At $\{2\}$ the left power rises to $d_M+1=1$. Thus for $\ell=\log(1/\delta)$ the three paths contribute orders $\delta^{1/2}\ell^{-1/2}$, $\delta^{1/2}\ell^{-3/2}$ and $\delta\ell$, respectively, before comparison with other paths. The second column starts with $(\eta,r)=(2,2)$ and $d_R=0$, so the continuation to $[0,1]$ gives $(1,0,0,0)$.
+
+For a mixed component put
+\begin{equation}\label{eq:green}
+ \begin{aligned}
+ J_R(t,u)&=
+ \begin{cases}
+ 1,& a<b,\\
+ \dfrac{(1+\min(t,u))(1+R-\max(t,u))}{1+R},& a=b ,
+ \end{cases}\\
+ P_R(t,u)&=J_R(t,u)
+   \begin{cases} e^{a(t-u)},&u\le t,\\ e^{b(t-u)},&u>t .\end{cases}
+ \end{aligned}
+\end{equation}
+The factor $J_R$ describes how the opposite boundary limits growth at a double rate.
+
+\begin{lemma}\label{lem:green}
+There are $K,C,c>0$ independent of $R\ge2K+2$ with the following properties for a mixed component. For an input equal to one in a single row of $F$ or $G$ on $[u,u+1]\subset[0,R]$ and zero other data, each output at $t$ is at most $C P_R(t,u)$. It is at least $c P_R(t,u)$ if $t$ and the input interval belong to $[K,R-K]$. For boundary data $v_0=\one$ or $w_R=\one$ alone the same estimates hold with $u=0$ or $u=R$ respectively, requiring only $K\le t\le R-K$ for the lower bounds.
+\end{lemma}
+
+\begin{proof}
+We reduce the system to exit and occupation probabilities, then estimate the expected time spent in a unit interval. The process is a finite-state Markov-modulated fluid as in~\cite[\S8]{LN}. We give the estimates with constants uniform in the interval length.
+
+\partproof{Step 1. The weighted equations and exits.}
+Let $p>0$ satisfy $W(a)p=0$, let $E=\diag(p)$ and set $Q=E^{-1}W(a)E$. This is an irreducible Markov generator. A particle in state $i$ moves with velocity $s_i=-1$ in a slow state and $s_i=1$ in a fast state. Its state changes with generator $Q$. Stop on reaching the left boundary in a slow state or the right boundary in a fast state. The expected stopping time for each fixed interval is finite, since an interval of time $R$ without a jump suffices and has a uniformly positive probability at fixed $R$.
+
+The column $f(t)=e^{-at}E^{-1}\binom{v(t)}{w(t)}$ satisfies
+\[
+ \diag(s) f'(t)+Q f(t)=-e^{-at}E^{-1}\binom{F(t)}{G(t)} .
+\]
+Thus $f_i(t)$ is the expected boundary datum in these coordinates plus the expected integral of the positive source on the right with the minus sign removed. Indeed integrating one row along its straight flight with factor $e^{Q_{ii}v}$ at elapsed time $v$ gives the identity up to the first jump or exit. Iteration gives the assertion by finite mean exit time and bounded jump rates. In particular a solution with zero source is the expectation of its boundary values. This holds on any subinterval.
+
+Write $\pi_R(t,i)$ for the probability of exit at the right. If $a<b$, the positive harmonic column $e^{(b-a)t}E^{-1}p_b$, where $W(b)p_b=0$, gives
+\[
+ \pi_R(t,i)\le C e^{-(b-a)(R-t)} .
+\]
+It gives the reverse inequality up to a constant for $t\ge K$ by subtracting the bounded left boundary term. For $t\le R-K$ the left exit probability is at least $1/2$ for large fixed $K$.
+
+If $a=b$, let $\pi$ be the stationary row of $Q$. Differentiating the simple Perron eigenvalue of $W(y)$ at its minimum gives $\pi s=0$, since $W'(a)=\diag(s)$. Hence $Qh=-s$ has a solution. The harmonic column $t\one+h$ gives the zero-drift exit identity of~\cite[Lemma~8.3]{LN} in this setting. In particular
+\begin{equation}\label{eq:ruin}
+ \abs{R\pi_R(t,i)-t}\le 2\norm h_\infty .
+\end{equation}
+Thus the probabilities of exiting at the two ends are bounded above by constants times $(1+R-t)/(1+R)$ and $(1+t)/(1+R)$ respectively. The lower estimates hold away from the opposite ends. Undoing the weights gives the boundary assertions in both cases.
+
+\partproof{Step 2. Time spent near a source.}
+Starting at the unit interval $I=[u,u+1]$, count visits as follows. A visit lasts until exit from the band $[u-D_0,u+1+D_0]$ or from the full interval, whichever comes first. After leaving the band a new visit begins at the next return to $I$. Take $D_0$ fixed and sufficiently large for the exit estimates of Step~1. Each visit has bounded mean duration by the no-jump estimate at this fixed length. When the band lies strictly inside $[0,R]$, the expected time during a visit spent in $I$ in any prescribed state is bounded below by a positive constant. Indeed from any state one can reach a state moving towards the center within time $1/16$ with uniformly positive probability by irreducibility. A flight to within $1/8$ of the center, followed by a switch to the prescribed state within $1/16$ and no jumps for $1/8$, suffices. When already within $1/8$ of the center it suffices to switch directly to the prescribed state on that time scale. Such switches can use a finite sequence of jumps, each of which can occur within an arbitrarily short positive time with positive probability.
+
+In the strict case there is a probability bounded below of leaving the band on the left and never returning to $I$, or exiting the full interval first. To see this, switch to a left-moving state in unit time and keep that state long enough to travel across the band. After leaving it, return before left exit has probability at most $C e^{-(b-a)D_0}$ by Step~1. Hence the expected number of visits is bounded.
+
+In the critical case put $d_I=1+\min(u,R-u-1)$. The probability of no further visit is at least $c/d_I$. Choose the nearer end and use a flight as in the strict case towards it. If the full interval extends beyond the band on that side,~\eqref{eq:ruin} on the intervening interval gives the lower bound, taking $D_0>2\norm h_\infty+1$. If the band lies strictly inside, the probability of no further visit is also at most $C/d_I$, by~\eqref{eq:ruin} after either band exit. These conditional bounds apply at every visit. Summing the geometric bounds gives at most $C d_I$ visits in expectation and at least $c d_I$ for an interior band. For the latter bound use the first visit alone if $C/d_I\ge1$. Multiplying the conditional time estimates per visit by the probabilities of starting the successive visits gives the same orders for expected occupation.
+
+Lastly, from $t<u$ the probability of reaching $I$ is the right exit probability on $[0,u]$. From $t>u+1$ it is the left exit probability on $[u+1,R]$. It is one in $I$ itself, apart from immediate stopping at a boundary. In the critical case multiplication by $d_I$ gives, for example when $t<u$,
+\[
+ d_I\frac{1+t}{1+u}\asymp\frac{(1+t)(1+R-u)}{1+R}.
+\]
+From the right the analogous factors are $d_I(1+R-t)/(1+R-u)$. In the strict case the factors are $e^{-(b-a)(u-t)}$ from the left and one from the right. Here each comparison from below is used only in the stated interior range. Since the weight at the source varies by at most $e^a$ across $I$, multiplication by $e^{a(t-u)}$ gives~\eqref{eq:green} and proves the lemma.
+\end{proof}
+
+On a pure component we use the corresponding one-sided exponential in~\eqref{eq:green}, with $J_R=1$, and zero on the unused side. Indeed~\eqref{eq:twoend} then uses $e^{A(t-u)}$ for $u\le t$ or $e^{-D(u-t)}$ for $u\ge t$. Each entry has the indicated upper bound and a matching lower bound at separation at least one, by irreducibility and the simple dominant eigenvalue.
+
+\subsection{Propagation of the powers and logarithms}
+We now evaluate the response to an incoming difference. We use $Q$ for a scalar function in the remainder of this section. Take a large parameter $\ell$ and put $\delta=e^{-\ell}$. For phase increments $\delta$ will be their size, while for initial fast errors $\ell$ will be the elapsed time. To write the estimates for Definitions~\ref{def:path} and~\ref{def:log}, set
+\begin{equation}\label{eq:indexchange}
+ g=d_R,\qquad k=d_M-d_L,\qquad l=d_M-d_R .
+\end{equation}
+The table preserves $k,l\in\Z_{\ge0}$. Define
+\begin{equation}\label{eq:profile}
+ h_Q=\frac{r\ell-g\log\ell}{\eta},\qquad
+ Q(t)=\begin{cases}
+ e^{-\eta(h_Q-t)}
+    \left(\dfrac{1+t}{1+h_Q}\right)^k(1+h_Q-t)^l & 0\le t\le h_Q,\\
+ 1 & t>h_Q .
+ \end{cases}
+\end{equation}
+Here $h_Q\asymp\ell$, the functions are uniformly bounded, and their values at times a bounded distance apart are comparable. In particular
+\begin{equation}\label{eq:profilezero}
+ Q(0)\asymp\delta^r\ell^{g+l-k}=\delta^r\ell^{d_L}.
+\end{equation}
+More generally, $e^{-\eta t}Q(t)$ has order $\delta^r\ell^{d_M}$ in the middle third of $[0,h_Q]$ and $\delta^r\ell^{d_R}$ within a fixed distance of $h_Q$. All constants in these comparisons are independent of $\delta$. There are only finitely many component paths.
+
+\begin{lemma}\label{lem:profile}
+At a starting component use the initial indices to define $Q_+$. Give~\eqref{eq:twoend} the data $v_0=\delta\one$ for a slow start (Definition~\ref{def:path}) or $w_R=\one$ for a fast start (Definition~\ref{def:faststart}). At a subsequent component with incoming function $Q$ use~\eqref{eq:path} and~\eqref{eq:logtable} to define $Q_+$, and give a single row of $F$ or $G$ the input $Q$ from any fixed time $t_0\ge0$ onwards. All other data are zero. In both cases set $R=h_{Q_+}$.
+\begin{enumerate}
+\item Every output is at most $C Q_+(t)$ on $[0,R]$ and at least $c Q_+(t)$ on $[K_1,R-K_1]$ for some fixed $K_1,c,C>0$.
+\item Data $w_R=\one$ alone, when present, yield outputs at most $C Q_+(t)$. The same upper bound holds with zero boundary data and input $Q_+^{3/2}$ in all rows.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\partproof{(1)}
+For slow starts,~\eqref{eq:green} gives the comparison with $\delta e^{at}$ if $a<b$ and with $\delta e^{at}(1+R-t)/(1+R)$ if $a=b$. These are comparable to~\eqref{eq:profile} with the stated initial indices. For a fast start $R=\ell$ and the corresponding expressions are $e^{-b(R-t)}$ and $e^{-b(R-t)}(1+t)/(1+R)$, respectively. They agree with~\eqref{eq:profile} by~\eqref{eq:faststart}.
+
+For a subsequent component write $h=h_Q$. From the table, $R\le h$ for large $\ell$ and $R\asymp h\asymp\ell$. By Lemma~\ref{lem:green} it suffices for the upper bound to estimate
+\begin{equation}\label{eq:propint}
+ \int_0^R P_R(t,u)Q(u)\dd u .
+\end{equation}
+Indeed on each unit interval both factors vary by bounded ratios for a mixed component. A final partial interval can be covered by the last unit interval. For a lower bound use only whole unit intervals after $t_0$ and away from the two ends. For pure components use the appropriate half of the integral, retaining separation at least one for lower bounds. The following estimates give both comparisons, with $K_1$ chosen large enough for the indicated lower integrations.
+
+\partproof{Case 1. $\eta<a$ or $\eta>b$.}
+If $\eta<a$,~\eqref{eq:propint} is bounded by a constant times
+\[
+ e^{at} Q(0) J_R(t,0).
+\]
+Indeed $Q(u)\le Q(0)e^{\eta u}(1+u)^k$, $J_R(t,u)\le (1+u)J_R(t,0)$, and the residual exponential is at most $e^{-(a-\eta)u}$. Integration on one fixed interior unit interval before $t$ gives the lower estimate. The factor $J_R(t,0)$ is one in the strict case and $(1+R-t)/(1+R)$ in the critical case. Substitution of~\eqref{eq:profilezero} gives the first row in each group of~\eqref{eq:logtable}.
+
+If $\eta>b$, then $R=h$. The corresponding expression is
+\[
+ e^{-b(R-t)}J_R(t,R).
+\]
+Here $Q(u)\le e^{-\eta(R-u)}(1+R-u)^l$ and the residual exponential is at most $e^{-(\eta-b)(R-u)}$. Use $J_R(t,u)\le(1+R-u)J_R(t,R)$ and take a fixed interior unit interval a bounded distance from $R$ for the lower bound. At $a=b$ the extra factor is $(1+t)/(1+R)$. Since $e^{-bR}=\delta^{rb/\eta}\ell^{gb/\eta}$, this gives the last row in each group.
+
+\partproof{Case 2. $a<\eta<b$.}
+Again $R=h$. After division by $Q(t)$ the integrand is bounded by a polynomial in $1+|u-t|$ times an exponential decaying in $|u-t|$. The lower estimate uses a unit interval at bounded distance from $t$ on an available side. Thus the indices are unchanged.
+
+\partproof{Case 3. Exactly one endpoint equals $\eta$.}
+For $\eta=a<b$ the part $u\le t$ is bounded above by a constant times
+\[
+ e^{-a(h-t)} (1+t)^{k+1}\ell^{l-k}.
+\]
+This is a lower bound up to a constant on the interior by integrating over $t/4\le u\le t/2$. The other side, when present, satisfies the upper bound by $b>a$. Since $R=h-(l+1)\log\ell/a$, the expression is comparable to $Q_+(t)$ with $(g',k',l')=(g+l+1,k+1,0)$ by~\eqref{eq:indexchange}.
+
+For $\eta=b>a$ we have $R=h$. The part $u\ge t$ is bounded by a constant times
+\[
+ e^{-b(R-t)}(1+R-t)^{l+1},
+\]
+with the reverse bound on the interior by using the middle half of $[t,R]$. The part $u<t$, if present, satisfies the upper bound by $b>a$. This gives $(g',k',l')=(g,0,l+1)$.
+
+\partproof{Case 4. $\eta=a=b$.}
+Here $R=h-(l+1)\log\ell/a$. After extracting $e^{-a(h-t)}$ the integral is bounded by
+\[
+ C (1+t)(1+R-t)\ell^l .
+\]
+Indeed $J_R(t,u)\le(1+t)(1+R-t)/(1+R)$. On $R/3\le u\le 2R/3$ this last bound for $J_R$ is comparable to its actual value, and $(1+u)/(1+h)\asymp1$, $1+h-u\asymp\ell$. This gives the lower estimate and $(g',k',l')=(g+l+1,1,1)$.
+
+\partproof{(2)}
+Write $(\bar\eta,\bar r,\bar g,\bar k,\bar l)$ for the indices of $Q_+$. We have $a\le\bar\eta\le b$. In the strict case with $\bar\eta=b<\infty$ we have $\bar k=0$. At a singleton $\bar k\le1$. Thus the right boundary estimate follows from $P_R(t,R)\le C Q_+(t)$, using exponential decay to absorb $(1+R)/(1+t)\le1+R-t$ when $\bar\eta<b$.
+
+For the distributed source divide the integrand in~\eqref{eq:propint}, with $Q_+^{3/2}$ in place of $Q$, by $Q_+(t)$. For $u\le t$, $P_R(t,u) Q_+(u)/Q_+(t)$ is bounded by $(1+R-u)^{\bar l+1}$ since $\bar\eta\ge a$. For $u\ge t$ and $a<b$ the ratio is bounded. Indeed either $b>\bar\eta$ absorbs $(1+u-t)^{\bar k}$ or $\bar k=0$. For $u\ge t$ and $a=b$, the factor $(1+t)/(1+R)$ in $J_R$ absorbs $((1+u)/(1+t))^{\bar k}$, leaving at most $1+R-u$. In all cases the remaining factor
+\[
+ Q_+(u)^{1/2}\le e^{-\bar\eta(R-u)/2}(1+R-u)^{\bar l/2}
+\]
+gives a bounded integral independently of $R$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:power}]
+We estimate~\eqref{eq:diff} in component order. A component with no slow ancestor, including itself, has zero distances by Lemma~\ref{lem:comp} on the infinite interval. On every other component we bound all distances by a constant times the sum of~\eqref{eq:profile} over the paths arriving there, including local starts. All distances are bounded independently of $\delta$ by the product dimensions and radii.
+
+Use~\eqref{eq:twoend} up to the smallest of the arriving horizons $R=h_{Q_+}$. The boundary value of $Z$ at this time is bounded by a constant, so Lemma~\ref{lem:profile}\textup{(2)} bounds its contribution using a minimizing path. For each input and local start take the solution with zero right boundary and extend its interval to its own horizon, which can only increase the result. Now apply Lemma~\ref{lem:profile}\textup{(1)} to the external terms~\eqref{eq:external} and to the local terminal phases. Beyond $R$ the minimizing path already contributes one. This proves the induction. Equation~\eqref{eq:profilezero} at the fast sites gives~\eqref{eq:holder}, since any larger power of $\delta$ absorbs a fixed power of $\ell$.
+\end{proof}
+
+
+\subsection{A matching analytic lower bound}
+We return to the single analytic system~\eqref{eq:rotate}. Reducing all its linear gains by a fixed factor could alter the endpoint rates. Instead we estimate the nonlinear errors by powers strictly larger than one and use Lemma~\ref{lem:profile}\textup{(2)}.
+
+Use histories with terminal phase in $[0,\pi/2]^p$, write $y=\im z$, and recall Lemma~\ref{lem:positive}. We first bound the loss in the real parts in terms of the imaginary parts. The matrices in the next lemma are those of the full network.
+
+\begin{lemma}\label{lem:gain}
+One can fix $\sigma>0$ small enough in~\eqref{eq:rotate} so that on these histories
+\begin{equation}\label{eq:realcontrol}
+ |z_i-\eps h_i|\le C\sqrt{y_i}.
+\end{equation}
+There are constants $C_0>0$ and $c_0>0$ such that, with $v=\min(u,c_0)$ and $g_0(u)=v-C_0 v^{3/2}$ for $u\ge0$, the function $g_0$ is nonnegative and nondecreasing and
+\begin{equation}\label{eq:realclip}
+ \begin{aligned}
+ x'_a&\ge (A g_0(x)+U g_0(y))_a &&\text{when }x_a\le c_0,\\
+ -y'_i&\ge-\gamma_i y_i-C_0 y_i^{3/2}+(B g_0(y)+V g_0(x))_i .
+ \end{aligned}
+\end{equation}
+The function is applied entrywise and derivatives are in backward time.
+\end{lemma}
+
+\begin{proof}
+Choose $0<\tau<1$ sufficiently close to one that $\Gamma-B/\tau$ has all eigenvalues in the open right half-plane. Then choose $\sigma$ so small that $\re z_i\ge\eps h_i/2$ by Lemma~\ref{lem:positive} and the cosines of the off-diagonal rotation angles are at least $\tau$. The sines of the source and edge angles are bounded below by a fixed positive multiple of their arguments, and $\phi_\sigma(x)\ge c x$ on $[0,\pi/2]$. Integrating the imaginary equations from the past, and using the length comparison with $(0,\eps h)$ for the second estimate, gives
+\begin{equation}\label{eq:positiveconv}
+ \begin{aligned}
+ y(t)&\ge c\int_0^\infty e^{(-\Gamma+\tau B)s} V x(t+s)\dd s ,\\
+ \abs{z(t)-\eps h}&\le\int_0^\infty e^{(-\Gamma+B)s} V x(t+s)\dd s .
+ \end{aligned}
+\end{equation}
+Each entry of $e^{(-\Gamma+B)s}$ is at most the geometric mean of the corresponding entries with $B$ replaced by $\tau B,B/\tau$. Indeed after a common diagonal shift, an entry of the exponential with $\theta B$ has a series in $\theta$ with nonnegative coefficients. Apply Cauchy--Schwarz to the series. A second Cauchy--Schwarz inequality in the sum and integral of~\eqref{eq:positiveconv} gives~\eqref{eq:realcontrol}, since the integral with $B/\tau$ is uniformly bounded.
+
+For a slow row let $m=(Ax+Uy)_a$ and $P=x'_a$. For a fast row let $m=(By+Vx)_i$ and $P=-y'_i+\gamma_i y_i$. In either case $P\ge c m$ for a fixed $c>0$, in the slow case for $x_a$ sufficiently small. We also have
+\begin{equation}\label{eq:gainerror}
+ P\ge m-C m^{3/2}-C e^{3/2},
+\end{equation}
+where $e=0$ on the slow row and $e=y_i$ on the fast row. On the slow row this follows from~\eqref{eq:saturate}, since $A_{aa}>0$. On the fast row the imaginary input from $j\ne i$ is
+\[
+ B_{ij}\big(y_j\cos\theta+\re z_j\sin\theta\big),\qquad
+ \theta=\Phi(C_{ij})/B_{ij}
+\]
+when $B_{ij}>0$. Both $y_j$ and each phase occurring in $\theta$ are bounded by a constant times $m$, since $h_j>0$. Taylor's inequality and~\eqref{eq:realcontrol} give an error $O(m^{3/2})$ from its linear part. The source angle has the same estimate. The diagonal frequency gives in addition $O(m\sqrt{y_i})$, bounded by $C(m^{3/2}+y_i^{3/2})$. This proves~\eqref{eq:gainerror}.
+
+Choose $m_0>0$ such that $m-C m^{3/2}$ is increasing on $[0,m_0]$. Truncate each input in $m$ at $c_0$ and denote the result by $\tilde m$. For $m\le m_0$ we can replace $m$ by $\tilde m$ in~\eqref{eq:gainerror}. For $m>m_0$ use $P\ge c m$ and take $c_0$ so small that $\tilde m\le c m_0$. For a row with weights $w_j$,
+\[
+ \left(\sum_j w_j v_j\right)^{3/2}
+ \le\left(\sum_j w_j\right)^{1/2}\sum_j w_j v_j^{3/2}.
+\]
+Taking $C_0$ sufficiently large and decreasing $c_0$ further for monotonicity gives~\eqref{eq:realclip}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:power}]
+We prove along any single path that all its current coordinates $x_a,y_i$ are bounded below by a positive multiple of the current function $Q(t)$ for $t$ above some fixed time. Constants and this time can depend on the path.
+
+In a starting component let $v,w$ be the response to the initial slow data of Lemma~\ref{lem:profile}. At a subsequent component choose an edge from the preceding one. By induction and monotonicity of $g_0$, this edge supplies at least $c Q(t)$ to its receiving row in~\eqref{eq:realclip} once $t\ge t_0$ for a fixed $t_0$. Here $Q$ denotes the incoming function, which is uniformly bounded, and $g_0(u)\ge c\min(u,c_0)$. Use the response $v,w$ to $Q$ in this row from $t_0$ onwards as in Lemma~\ref{lem:profile}.
+
+In either case write $Q_+$ for the new function and $R=h_{Q_+}$. Let $\tilde v,\tilde w$ be the solution of~\eqref{eq:twoend} with zero boundary data and all input entries equal to $Q_+^{3/2}$. For a constant $C_1$ and a small $\lambda>0$ compare the actual history to
+\begin{equation}\label{eq:subsolution}
+ (\hat v,\hat w)=\lambda(v,w)-C_1\lambda^{3/2}(\tilde v,\tilde w).
+\end{equation}
+We claim that $x\ge\hat v$, $y\ge\hat w$ on the component. Indeed $\hat v,\hat w$ are bounded above by $C\lambda Q_+\one$ by positivity and Lemma~\ref{lem:profile}. Choose $\lambda$ small enough that this upper bound is below $c_0$ and the actual boundary and external data dominate the scaled data. For an internal coordinate $z_0$ of the nonnegative columns $x,y$ with comparison value $v_*$ from~\eqref{eq:subsolution},
+\[
+ v_*-g_0(z_0)\le (v_*-z_0)_+ + C' \lambda^{3/2}Q_+^{3/2}.
+\]
+This follows by monotonicity and by using the formula for $g_0$ up to $(v_*)_+$. Where $\hat w_i>y_i$, the term $C_0 y_i^{3/2}$ has the same error bound. Taking $C_1$ larger than the sums of these error constants in every row, the positive parts $(\hat v-x)_+,(\hat w-y)_+$ therefore satisfy~\eqref{eq:diff} with zero inputs. The correction in~\eqref{eq:subsolution} subtracts $C_1\lambda^{3/2} Q_+^{3/2}$ from each source. At zero the derivatives of the positive parts vanish almost everywhere. Both boundary discrepancies have zero positive part. Lemma~\ref{lem:comp} proves the claim.
+
+With this fixed $C_1$, Lemma~\ref{lem:profile} gives a lower bound $c\lambda Q_+$ in every row on $[K_1,R-K_1]$ by further decreasing $\lambda$. At $R-K_1$ the bound is uniformly positive. If slow variables are present, they retain that lower bound by monotonicity. Each fast variable in a mixed component is reached from a slow variable by a final sequence of fast edges, so~\eqref{eq:positiveconv} extends the positive lower bound to all later times. In a pure fast component $R=h_Q$, so the incoming coordinate itself stays bounded below for $t\ge R-K_1$. Integrating the imaginary equations from $t+1$ to $t$ along the incoming and internal fast edges, with the positive coefficients used in~\eqref{eq:positiveconv}, gives the same conclusion. This completes the induction.
+
+Take a path attaining $r_*,d_*$ and a fast site $i$ in its last component. At a fixed $t_*$ we have $y_i(t_*)\ge c Q(t_*)$ for the final function. All imaginary inputs in forward time are nonnegative, so
+\[
+ \abs{z_i(0)-\eps h_i}\ge y_i(0)\ge e^{-\gamma_i t_*}y_i(t_*)
+                   \ge c' Q(0).
+\]
+Equation~\eqref{eq:profilezero} gives the matching lower estimate. If there is no such path the upper-bound induction gave zero distances. The assertion on H\"older exponents follows since every positive power of $1/\delta$ dominates every fixed power of $\log(1/\delta)$.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:blockmod}]
+For the upper estimate first vary just one slow block $a$. The upper-bound induction now has starts only at its component. It gives the asserted bound at $i$, including zero if no path arrives. Changing the slow blocks one at a time and using the triangle inequality gives~\eqref{eq:blockmod} with a factor at most the number of blocks.
+
+For the lower estimate take the terminal phases to be the entire column $(\delta_a)_a$. Fix $a$ with $\delta_a>0$. We have $x_a(t)\ge\delta_a$ throughout the past. At a fixed time $t_0$ all slow coordinates in its component are at least $c\delta_a$, independently of the other terminal phases in the cube. Indeed a lower bound $c\delta_a$ for all times beyond a fixed one passes along each fast input edge by integration from $t+1$ to $t$ in the imaginary equations. For a slow receiver,~\eqref{eq:realclip} gives a derivative at least $c'\delta_a$ until the receiver reaches $c_0$, and we can integrate over one unit of backward time. Strong connectivity proves the assertion.
+
+Start the lower-bound induction at $t_0$ using size $\delta_a$ with the multiplier $\lambda$ in~\eqref{eq:subsolution} decreased if necessary. All omitted inputs are nonnegative. The fixed time translation changes the final lower bound only by a constant, by integration to time zero on the last fast coordinate. This gives the lower bound for each reachable pair. Taking the maximum proves the simultaneous assertion.
+\end{proof}
+
+\subsection{Sharp decay from the initial fast variables}
+The two ends of~\eqref{eq:twoend} play different roles at a singleton interval. In the estimate from $w_R$ it is the factor $1+t$ that is small near the phase at which the error is measured. This accounts for the initial power $-1$ in~\eqref{eq:faststart}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:forget}]
+We first give the upper estimate. For the lower estimate we construct one finite history and compare it separately with every path from either end.
+
+\partproof{Step 1. Upper estimate.}
+By Corollary~\ref{cor:blockmod} it suffices to estimate the error at $x(s)$. Compare the trajectory with the graph trajectory through that phase. In backward time $X(0)=0$ and $Z(s)$ is bounded by twice the column of radii. Use $\ell=s$ and only fast starts in the upper-bound induction of Theorem~\ref{thm:power}. Indeed a component with fast variables now has its own start of horizon $s$, and each subsequent horizon along a path is no larger than the preceding one by Lemma~\ref{lem:profile} and its proof. Thus we may use the shortest arriving horizon as before, bounding the right boundary there by the product diameters. With no arriving path a pure slow component has zero difference. By~\eqref{eq:profilezero} the sum at site $i$ and $t=0$ is at most $C E_i(s)$.
+
+\partproof{Step 2. A finite positive history.}
+Use~\eqref{eq:rotate} on $0\le t\le s$ in backward time. Prescribe
+\[
+ x_a(0)=\delta_a,\qquad z_i(s)=\eps h_i e^{\iu\omega}
+\]
+for a fixed sufficiently small $\omega>0$. As in Lemma~\ref{lem:positive}, a finite history exists in the cube with $x'\ge0$ and $y=\im z\ge0$. In fact the length comparison for a prescribed phase path has just the additional term $e^{-D(s-t)}|z(s)-\eps h|$. This is uniformly small with $\omega$, so the same argument for positive real parts, imaginary parts and the fixed point applies.
+
+Lemma~\ref{lem:gain} holds on this interval with constants independent of $s$ and the terminal phases. In~\eqref{eq:positiveconv} truncate both integrals at $s-t$ and add respectively
+\[
+ e^{(-\Gamma+\tau B)(s-t)} y(s),\qquad
+ e^{-D(s-t)}\abs{z(s)-\eps h}.
+\]
+The same Cauchy--Schwarz estimate applies to the extra terms, since $|z_i(s)-\eps h_i|^2/y_i(s)$ is bounded and $e^{(-\Gamma+B/\tau)(s-t)}$ is bounded. This proves~\eqref{eq:realcontrol} and hence~\eqref{eq:realclip} here. Also $y_i(t)\ge e^{-\gamma_i(s-t)}y_i(s)$, so all $y_i$ are uniformly positive on the last unit of the interval.
+
+\partproof{Step 3. Lower estimates from both ends.}
+For a fast start take the data $w_R=\one$, $R=\ell=s$ in Lemma~\ref{lem:profile}. For a slow start with $\delta_a>0$, first pass to the fixed time $t_0$ in the proof of Corollary~\ref{cor:blockmod}. That argument only uses a fixed number of unit intervals and holds for all large $s$. Shift the origin to $t_0$ and use $\ell=\log(1/\delta_a)$. Denote the remaining length by $S_0$, equal to $s$ for a fast start and $s-t_0$ for a slow one.
+
+Along either kind of path, form the subsolution~\eqref{eq:subsolution} at each component on its full prescribed interval $[0,R]$. Compare only on $[0,\min(R,S_0)]$. The left data are dominated by construction. If $R<S_0$, the right comparison value is zero. If $R\ge S_0$, each actual fast value $y_i$ at the right end is the fixed positive $\eps h_i\sin\omega$, whereas the subsolution is at most $C\lambda Q_+\le C'\lambda$. Thus a sufficiently small $\lambda$ gives the right boundary comparison even when the history ends before the prescribed horizon. The proof with positive parts after~\eqref{eq:subsolution} now gives the lower bound $c Q_+$ on $[K_1,\min(R-K_1,S_0)]$.
+
+When $S_0>R-K_1$, the bound extends to $S_0$ as in Theorem~\ref{thm:power}. Slow phases remain nondecreasing. For fast sites at least one unit before $S_0$, integrate along the final fast edges using only that unit, subdividing it among the edges if needed. In a pure fast component the incoming bound is uniformly positive there since $R=h_Q$, and in a mixed component the internal slow phases already have a positive lower bound. Within one unit of $S_0$ use Step~2. This proves the induction up to the available time. All fixed lower cutoffs can be met by taking $s$ large and the nonzero $\delta_a$ small, since there are finitely many paths.
+
+As in the proof of Theorem~\ref{thm:power}, integrate the last fast coordinate back to $t=0$ from a fixed time. For each $i$ this gives all the lower estimates from~\eqref{eq:profilezero} on the same trajectory. Since $\psi(0)=\eps h$, they imply the reverse of~\eqref{eq:forget}.
+\end{proof}

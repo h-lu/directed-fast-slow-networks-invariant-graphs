@@ -1,0 +1,157 @@
+\section{Differentiability and the exact slope matrix}\label{sec:slopes}
+
+By Theorem~\ref{thm:exist}, a graph exists whenever the component intervals are nonempty. To control its slope we must propagate variations through the edges between components. The possible resonances are different for an edge between components and for a repeated endpoint in one component.
+
+\subsection{Assembly along the directed graph}
+Suppose~\eqref{eq:exist} and~\eqref{eq:sep} hold. For each component take the matrices $S_j,T_j,H_j$ of Lemma~\ref{lem:ric}. We obtain a global slope matrix by solving linear equations for the off-diagonal blocks.
+
+\begin{lemma}\label{lem:assembly}
+There is a nonnegative solution $S$ of~\eqref{eq:ric} with diagonal blocks $S_j$ and off-diagonal blocks $S_{ji}=0$ unless $i\sto j$. Then $T=A+US$ and $H=D-SU$ are block lower triangular with diagonal blocks $T_j,H_j$, and $\sa(-H)<0$. Every graph satisfies~\eqref{eq:sharp} with this $S$.
+\end{lemma}
+
+\begin{proof}
+Construct the nonempty blocks $S_{ji}$ with $i\sto j$ in increasing order of $j-i$. The equation for such a block reads
+\begin{equation}\label{eq:sylvester}
+ H_j S_{ji}-S_{ji}T_i=R_{ji}.
+\end{equation}
+Here
+\[
+ R_{ji}=V_{ji}+\sum_{k=i}^{j-1}B_{jk}S_{ki}
+       +\sum_{k=i+1}^j S_{jk}A_{ki}
+       +\sum_{i\le l\le k\le j}{}' S_{jk}U_{kl}S_{li}.
+\]
+The prime omits $(k,l)=(i,i),(j,j)$, which account for the two corrections on the left of~\eqref{eq:sylvester}. All terms are known and nonnegative. Blocks with no connecting path have zero right side by the support condition on products. By~\eqref{eq:rates} and $a_i<b_j$,
+\begin{equation}\label{eq:cross}
+ S_{ji}=\int_0^\infty e^{-H_jt}R_{ji}e^{T_i t}\dd t
+\end{equation}
+is finite and nonnegative. Differentiation of the integrand proves~\eqref{eq:sylvester}. The spectral assertion follows from the diagonal blocks.
+
+Apply the proof of Lemma~\ref{lem:comp} to the full matrices and two graph histories, with no external terms. Since $e^{-Ht}\to0$ it gives $Z(t)\le SX(t)$, proving the first bound in~\eqref{eq:sharp}. To see the second, at each time $s$ start a graph trajectory at the current phase $x(s)$. Over a short forward interval of length $v$ the phase discrepancy is at most $vUe(s)+o(v)$. The fast distance to this moving graph trajectory is at most $e(s)-vDe(s)+o(v)$ by the forward length inequality, since the initial phases agree. The first bound thus gives $D^+ e\le(-D+SU)e$ for the upper right derivative, proving the result by positive comparison.
+\end{proof}
+
+\subsection{Variational histories at a double endpoint}\label{sec:critical}
+We continue to assume~\eqref{eq:sep}. A strict difference between the rates within a component usually permits a change of exponential weight when taking derivatives. When $a_j=b_j$, we instead prove uniqueness of the variational history at that very rate.
+
+For pairs of graph histories measured backwards as in~\eqref{eq:diff}, the global comparison gives
+\begin{equation}\label{eq:growth}
+ X(t)\le e^{Tt}X(0),\qquad Z(t)\le S X(t).
+\end{equation}
+Choose finite $r_j$ with $a_j<r_j<b_j$ if $a_j<b_j$, and $r_j=a_j$ if $a_j=b_j$, so that $r_i<r_j$ whenever $i\sto j$. To do this, proceed in topological order, keeping $r_j$ strictly below every $b_k$ with $j\sto k$. When the interval has positive length, the maximum of $a_j$ and the chosen predecessor rates is strictly below $b_j$ and all those $b_k$ by~\eqref{eq:sep} and the previous choices. At a singleton the predecessor rates are strictly smaller than $a_j$, which itself satisfies the remaining inequalities.
+
+By~\eqref{eq:growth} and triangularity,
+\begin{equation}\label{eq:varbound}
+ \norm{X_j(t)}+\norm{Z_j(t)}\le C e^{r_j t}\norm{X(0)} .
+\end{equation}
+Indeed the diagonal slow exponential is bounded by $C e^{a_j t}$, and each input from a predecessor is bounded inductively by $C e^{r_i t}\norm{X(0)}$. Integration against $e^{r_j(t-u)}$ gives~\eqref{eq:varbound} since $r_i<r_j$. The second inequality of~\eqref{eq:growth} then applies also on pure fast components.
+
+\begin{lemma}\label{lem:uniqvar}
+Along a graph history, at most one solution of the variational equation has prescribed slow value at $t=0$ and growth $O(e^{r_j t})$ in each component as $t\to\infty$ backwards.
+\end{lemma}
+
+\begin{proof}
+Take a difference with zero terminal slow value and work in component order, assuming earlier components have vanished. Let $X,Z$ be the lengths within the current component. The exterior terms in~\eqref{eq:diff} vanish. If $r_j<b_j$, the terminal term of Lemma~\ref{lem:comp} tends to zero by~\eqref{eq:rates}, so the difference vanishes. This includes the pure cases with the empty blocks omitted.
+
+Suppose $r_j=a_j=b_j=a$ and suppress the component index. Set $f_0=AX+UZ-X'\ge0$ and $g_0=Z'-DZ+VX\ge0$. Then $Y=Z-SX$ satisfies
+\begin{equation}\label{eq:slack}
+ X'=TX+UY-f_0,\qquad Y'=HY+g_0+S f_0 .
+\end{equation}
+If $Z(0)\ne0$, take a positive left eigenvector $q$ of $H$ at $a$. Then $q^t e^{-at}Y(t)$ is positive, nondecreasing and bounded. In particular $e^{-at}(g_0+S f_0)$ is integrable, and so is $e^{-at} f_0$ since $S>0$.
+
+Choose lengths $L_0\to\infty$ along which the averages
+\[
+ \frac1{L_0}\int_0^{L_0}e^{-at}Y(t)\dd t
+\]
+converge to some $v$. The second equation of~\eqref{eq:slack}, integrated after multiplication by $e^{-at}$ and division by $L_0$, gives $(H-aI)v=0$. Since $q^t v>0$, the simple Perron eigenspace of $-H$ gives $v>0$. For a positive left eigenvector $p$ of $T$ at $a$, integration of the first equation gives
+\[
+ \frac1{L_0}p^t[e^{-at}X(t)]_0^{L_0}=
+ \frac1{L_0}\int_0^{L_0} e^{-at}p^t(UY-f_0)\dd t .
+\]
+The left side tends to zero and the right side tends to $p^t Uv$. This is impossible because $U\ne0$. Hence $Z(0)=0$, and uniqueness for the linear initial value problem concludes the induction.
+\end{proof}
+
+The uniqueness in Lemma~\ref{lem:uniqvar} identifies all limits of difference quotients along the bounded pasts.
+
+\begin{proposition}\label{prop:c1}
+Under~\eqref{eq:exist} and~\eqref{eq:sep} the invariant graph is $C^1$.
+\end{proposition}
+
+\begin{proof}
+Take terminal phases $\xi,\xi+\delta v$, with $\norm v=1$, and divide the differences of the graph histories by $\delta$. On each bounded backward interval the slow differences have consistent short lifts for all sufficiently small $\delta$ by~\eqref{eq:varbound}. The quotients are bounded and equicontinuous there by the differential equations. If $\xi$ and $v$ converge as $\delta\downarrow0$, every locally uniform subsequential limit solves the variational equation at the limiting base point with the limiting terminal direction. This follows by integrating the derivatives along the segments between the two histories. Estimate~\eqref{eq:varbound} passes to the limit.
+
+Lemma~\ref{lem:uniqvar} gives uniqueness for each direction. By linearity of the variational equation and uniqueness, the value of the fast variation at $t=0$ is linear in the terminal slow direction. Compactness of the unit sphere in this fixed dimension gives Fr\'echet differentiability. The same uniform bounds and compactness applied to variational histories as the base point varies give continuity of the derivative.
+\end{proof}
+
+\subsection{Analytic systems attaining the bounds}\label{sec:rotation}
+The scalar construction~\eqref{eq:scalar} approximates the desired derivative matrix as $\sigma\to0$. To attain the matrix exactly, we now take two real coordinates per fast block, written as a complex number. A change of angle at a point of maximal length permits a nonzero tangential derivative.
+
+Use~\eqref{eq:saturate} on every slow site. For a nonnegative list $c=(c_a)$ write $\Phi(c)=\sum_a c_a\phi_\sigma(x_a)$, and write $C_{ij}$ for the list $((C_a)_{ij})_a$. Take
+\begin{equation}\label{eq:rotate}
+\begin{aligned}
+ G_i={}&(-\gamma_i+\iu\Phi(C_{ii}))z_i
+  +\sum_{j:B_{ij}>0} B_{ij} e^{\iu\Phi(C_{ij})/B_{ij}}z_j
+  +\eps f_i e^{\iu\Phi(u_{i\cdot})/f_i},\\
+ F_a={}&-L_{aa}H_0(x_a)
+   -\chi(x_a)\left(\sum_{c\ne a}L_{ac}\phi_\sigma(x_c)
+      +\sum_i P_{ai}\beta_\sigma(\im z_i)\right).
+\end{aligned}
+\end{equation}
+The bounds~\eqref{eq:class} hold globally for small $\sigma$, by differentiation and the slow diagonal estimate after~\eqref{eq:slow}. The equilibrium $(0,\eps h)$ belongs to the graph by Theorem~\ref{thm:exist}. Its variational equation in backward time decouples the real fast variations. For the phase and imaginary variations $\xi,\eta$ it is exactly
+\begin{equation}\label{eq:exactvar}
+ \xi'=A\xi+U\eta,\qquad \eta'=D\eta-V\xi .
+\end{equation}
+
+Suppose first that~\eqref{eq:sep} holds. For terminal phase variation $v$ the solution with zero real variation and
+\[
+ \xi(t)=e^{Tt}v,\qquad \eta(t)=S e^{Tt}v
+\]
+satisfies~\eqref{eq:exactvar} by~\eqref{eq:ric} and has the rates in~\eqref{eq:varbound}. Thus Lemma~\ref{lem:uniqvar} and Proposition~\ref{prop:c1} give $D\psi(0)v=\iu S v$. This proves sharpness of the first estimate in~\eqref{eq:sharp}. For any nonnegative fast column $w$, start at zero phase with
+\[
+ z_i(0)=\sqrt{(\eps h_i)^2-\delta^2 w_i^2}+\iu\delta w_i
+\]
+for small $\delta>0$. The first-order real variation vanishes. In forward time the linearized imaginary error $\eta-S\xi$ solves $(\eta-S\xi)'=-H(\eta-S\xi)$ with initial value $w$. Therefore $e(s)/\delta\to e^{-Hs}w$ at each fixed $s\ge0$. This proves the second sharpness assertion.
+
+To prove minimality, iterate $R\mapsto D^{-1}(V+RA+RUR)$ from zero on the full network. The iterates increase and are bounded by every nonnegative solution, in particular by $S$. Their limit $\widehat S$ solves~\eqref{eq:ric}, with $\sa(-D+\widehat S U)\le\sa(-H)<0$. Hence the proof of Lemma~\ref{lem:assembly} gives~\eqref{eq:sharp} also with $\widehat S$. The derivative just computed implies $S\le\widehat S$.
+
+\subsection{Failure of Lipschitz regularity across components}
+To treat equality across components we use positivity of special histories of~\eqref{eq:rotate}. This will also give the nonlinear lower estimates for the H\"older exponents.
+
+\begin{lemma}\label{lem:positive}
+Assume~\eqref{eq:exist}. For all sufficiently small $\sigma>0$, the graph history of~\eqref{eq:rotate} through any terminal phase in $[0,\pi/2]^p$ satisfies, in backward time,
+\[
+ 0\le x_a(t)\le\pi/2,\qquad x'_a(t)\ge0,\qquad
+ \im z_i(t)\ge0,\qquad \abs{z_i(t)-\eps h_i}\le\sigma\eps (D^{-1}K\one)_i .
+\]
+\end{lemma}
+
+\begin{proof}
+On $[0,L_0]$ in backward time prescribe an arbitrary continuous path of phases in the cube. Solve for $z$ from $\eps h$ at $L_0$ towards $0$, that is, in forward physical time. Estimate~\eqref{eq:track} gives $\abs z\le\eps h$. In the equation for $z-\eps h$ the extra terms relative to the unrotated equation have lengths bounded by $\sigma\eps K\one$ since $\abs{e^{\iu v}-1}\le\abs v$. Positive comparison gives the stated distance bound. Choose $\sigma$ small enough that all real parts are positive and the off-diagonal rotation angles and source angles lie in $[0,\pi/2]$. The equations for the imaginary parts then have nonnegative off-diagonal terms and nonnegative sources, including the terms involving the real parts. Thus $\im z_i\ge0$.
+
+With this $z$ path solve the phases backwards from their specified values at $0$. The cube is invariant in that direction, since the derivative is nonnegative in the cube and vanishes at the upper face of each coordinate. This defines a continuous map of the space of cube-valued paths into itself, with a common Lipschitz bound on its outputs at the given index. Composing with piecewise linear interpolation on a finite grid gives a fixed point on the interpolated paths by Brouwer's theorem. As the mesh tends to zero the interpolation errors of the outputs tend uniformly to zero. Compactness then gives a fixed point for the original map. Finally let $L_0\to\infty$ and use local compactness and uniqueness from Theorem~\ref{thm:exist}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:lip}]
+It remains to exclude guaranteed Lipschitz regularity when~\eqref{eq:sep} fails. Suppose the graph of~\eqref{eq:rotate} is Lipschitz at zero. Take terminal phases $\delta\one$, subtract the equilibrium and divide by $\delta$. The initial variations are bounded by hypothesis. By continuous differentiability of the flow on each finite interval, a subsequence gives a solution of~\eqref{eq:exactvar} on the entire backward half-line. Lemma~\ref{lem:positive} gives $\xi,\eta\ge0$ there, and $\xi(0)=\one$.
+
+On each mixed component, suppressing the component index, we claim $\eta\ge S\xi$ for the local $S$. Indeed the external terms from~\eqref{eq:external} with $\xi,\eta$ in place of $X,Z$ give
+\begin{equation}\label{eq:positivevar}
+ \xi'=A\xi+U\eta+F_0,\qquad \eta'=D\eta-V\xi-G_0 .
+\end{equation}
+Integrating the second equation from the right and discarding nonnegative terms yields
+\[
+ \eta(t)\ge\int_0^\infty e^{-Ds}V\xi(t+s)\dd s .
+\]
+If $\eta\ge S_k\xi$, the first equation gives $\xi(t+s)\ge e^{T_k s}\xi(t)$. By~\eqref{eq:iterate} we obtain $\eta\ge S_{k+1}\xi$ and hence the claim.
+
+Now let $i\sto j$ with $a_i\ge b_j$. Component $i$ has slow blocks and $j$ has fast blocks. Every slow coordinate in $i$ is bounded below by a positive multiple of $e^{a_i t}$, since $\xi_i(t)\ge e^{T_i t}\one$ and $\one$ dominates a positive multiple of the Perron vector. The same holds for the fast coordinates there by $S_i>0$ if $i$ is mixed. Such bounds propagate to every coordinate on the path at sufficiently late times. For a slow receiver integrate its equation over $[t-1,t]$, and for a fast receiver integrate from $t+1$ to $t$, retaining its diagonal factor $e^{-\gamma_k s}$ and the indicated incoming edge. Each operation preserves the lower bound up to a fixed positive factor.
+
+In component $j$, the nonnegative vector $Y=\eta_j-S_j\xi_j$ satisfies
+\[
+ Y'=H_jY-G_0-S_jF_0 .
+\]
+For a pure fast component take $Y=\eta_j$ and only $G_0$. A positive left eigenvector $q$ of $H_j$ at $b_j$ satisfies $q^t(G_0+S_jF_0)\ge c e^{a_i t}$ at late times by the last edge into $j$. Consequently
+\[
+ \frac{\mathrm d}{\mathrm dt}\big(e^{-b_jt}q^tY(t)\big)
+       \le-c e^{(a_i-b_j)t},
+\]
+contradicting nonnegativity on the half-line. This includes $a_i=b_j$.
+\end{proof}

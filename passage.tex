@@ -1,0 +1,230 @@
+\section{First crossing and the information lost in a weak limit}\label{sec:gdpassage}
+
+The reduced motion from a small positive phase approaches zero without crossing it. We now ask when the actual phase first reaches zero. For the initial states in Theorem~\ref{thm:gpzero} the finite system has the graph threshold of Theorem~\ref{thm:gddelay}. For shrinking initial phases the limiting first-zero threshold depends on the limiting absorption law and the limiting relative depth of the tree.
+
+\subsection{The phase equation with memory}\label{sec:memory}
+Take $N=R\ge2$, fix $0<A\le1$ and start~\eqref{eq:gdmodel} at $x_0=A/N$ with all tree values $\sin x_0$, transport states $z=0$ and arbitrary initial $\theta_i$. We consider both $Q_i=q(\theta_i)$ from~\eqref{eq:gdq} and the critical preparation $Q_i=e^{\iu\theta_i}$ from~\eqref{eq:gdcrit}. In time $u=s/N$ set
+\begin{equation}\label{eq:gppar}
+ X_N=Nx,\qquad Y_N=z_o/(\nu N),\qquad
+ a_N=\eps N l,\qquad B_N=b\eps\nu N^3 .
+\end{equation}
+Use a continuous real lift and extend $X_N$ by $A$ before zero. For $t\ge0$ put
+\begin{align}
+ h_N(X)&=\tfrac N2\sin(2X/N),\qquad g_N(X)=N\sin(X/N),\qquad
+ c_N(X)=\chi(X/N),\nonumber\\
+ K_N(t)&=k_o(Nt)=\Pr(T_N>t),\qquad
+ \mu_N(\dd t)=N e^{-Nt}(Nt)^{r-1}\dd t/(r-1)! .\label{eq:gpkernels}
+\end{align}
+Write $W_N=\mu_N*g_N(X_N)$ for causal convolution using the entire past. Direct solution of the $Q$ equation, the tree filters and the common rotation in the transport equation gives
+\begin{equation}\label{eq:gpexact}
+ \begin{aligned}
+ X_N'&=-a_N h_N(X_N)-B_N c_N(X_N)\im Y_N ,\\
+ Y_N(u)&=\int_0^u K_N(t)d_N(u-t)
+       \exp\left(\iu\int_0^t W_N(u-j)\dd j\right)\dd t ,\\
+ d_N(v)&=1\quad\text{or}\quad
+   1-e^{-Nv}\big(\cos(\eps N v)-\eps\sin(\eps N v)\big),
+ \end{aligned}
+\end{equation}
+respectively for the two preparations. Indeed $Nw_i^*=W_N$ at all terminals, and $\iu w_i^*$ is the same scalar at every site. The matrix factor in the transport propagator is therefore $e^{-NtD}$. In the second preparation the initial difference $e^{\iu\theta_i(0)}-q(\theta_i(0))$ decays at rate one in fast time, giving the second $d_N$.
+
+For a sequence as in Theorem~\ref{thm:gdscales}\textup{(1)} put $K(t)=\Pr(T>t)$. The linear response to a small phase after the initial forcing transient uses the kernels
+\begin{equation}\label{eq:gpm}
+ \begin{aligned}
+ L_N(v)&=\int_v^\infty K_N(t)\dd t,\qquad p_N=\mu_N*L_N,\\
+ L(v)&=\int_v^\infty K(t)\dd t,\qquad p(v)=L(v-\rho)
+ \end{aligned}
+\end{equation}
+with $L_N,L$ set to zero for $v<0$. Their positive exponential transforms are $M_N,M$ of~\eqref{eq:finiteM} and~\eqref{eq:gdlimM}, respectively, for $p_N,p$. This follows by Fubini and the gamma transform. In particular $p$ has positive mass on an interval of positive lags.
+
+\begin{proposition}\label{prop:gplimit}
+Under the hypotheses of Theorem~\ref{thm:gdscales}\textup{(1)}, suppose $\eps N^{3/2}\to\lambda\ge0$ and put $B_*=b\lambda^2$. On compact $u$ intervals in $[0,\infty)$ we have $X_N\to X$ in $C^1$ and $Y_N\to Y$ uniformly, where
+\begin{equation}\label{eq:gplimit}
+ \begin{aligned}
+ X'&=-B_*\im Y,\qquad X|_{(-\infty,0]}=A ,\\
+ Y(u)&=\int_0^u K(t)
+       \exp\left(\iu\int_0^t X(u-\rho-j)\dd j\right)\dd t .
+ \end{aligned}
+\end{equation}
+For every $0\le y<\beta$ the kernels $K_N,p_N$ converge to $K,p$ in $L^1(e^{yt}\dd t)$. The transforms $M_N$ and all fixed derivatives converge locally uniformly in the complex half-plane $\re y<\beta$.
+\end{proposition}
+
+\begin{proof}
+Survival functions converge at every continuity point of $K$. The bound at a larger exponential weight from~\eqref{eq:beta} controls the tails for $K_N$ and $L_N$. The gamma laws $\mu_N$ have mean $r/N\to\rho$ and variance $r/N^2\to0$, with bounded moments at any fixed exponential weight on a tail. Thus $p_N\to p$ in the stated norms by translation continuity applied to $L$ and concentration of $\mu_N$. Using a slightly larger weight again gives the assertions on transforms and derivatives.
+
+In~\eqref{eq:gpexact} one has $\norm{d_N-1}_{L^1(0,\infty)}=O(1/N)$. Since $\int K_N\le1$ and $a_N\to0$, the phases are uniformly bounded and Lipschitz on each fixed interval, including the extension by $A$. The moment bounds give $W_N(u)=X_N(u-\rho)+o(1)$ uniformly there. Thus substitution of the limiting kernels and scalar nonlinearities costs $o(1)$ uniformly. The remaining difference of right sides is bounded by $o(1)$ plus a constant times the supremum of the phase error up to the given time. This gives both convergence assertions by Gronwall. The same Lipschitz estimate gives existence and uniqueness for~\eqref{eq:gplimit} by successive approximations.
+\end{proof}
+
+\subsection{A finite-index equivalence and its limit}\label{sec:hit}
+For deterministic $T=1$ and $\rho>0$, $p(v)=(1+\rho-v)\one_{[\rho,\rho+1]}(v)$. The equivalence between oscillation of all solutions of the autonomous \emph{linear} equation with delay kernel $B_*p$ and absence of real characteristic roots is covered by~\cite[Theorem~3.1]{MalSab} for $B_*>0$. We study the nonlinear first zero for specified histories, allowing $\rho=0$, unbounded support of the delay, and the initial transient in~\eqref{eq:gpexact}.
+
+\begin{theorem}\label{thm:gpzero}
+Take initial values $w=\sin x_0$, $z=0$ and arbitrary phases $\theta_i$.
+\begin{enumerate}
+ \item At finite size take any $R>0$ and $0<x_0<\pi/2$. Use $Q_i=q(\theta_i)$ with any $\eps>0$, or use $Q_i=e^{\iu\theta_i}$ with $R\sin x_0\le1$ and $0<\eps\le\eps_0(l)$ for a sufficiently small constant independent of the network and $b$. Then $x$ has a finite first zero if and only if~\eqref{eq:gdcondition} fails.
+ \item In~\eqref{eq:gplimit} with $0<A\le1$ a finite first zero occurs exactly when $B_*>m_{\rm law}$. Every first zero in \textup{(1)} and \textup{(2)} has strictly negative phase derivative.
+ \item For either preparation of Section~\ref{sec:memory} with $x_0=A/N$, under the assumptions of Proposition~\ref{prop:gplimit}, the first zero times in units $u$ converge to the first zero time in~\eqref{eq:gplimit}, with $+\infty$ allowed for absence of a hit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\partproof{(1)}
+We prove positivity of the imaginary part, then control the transient on the side where a graph exists. For the critical preparation it suffices, in addition to $R\sin x_0\le1$, to take
+\[
+ 0<\eps\le\tfrac14,\qquad \eps l\le\tfrac14,\qquad
+ 4e^{-1/(4\eps)}\le e^{-2}\eps l .
+\]
+Indeed $e^{-1/(4\eps)}/\eps$ tends to zero at zero and is increasing up to $1/4$, since its logarithmic derivative is $(1-4\eps)/(4\eps^2)$. Thus the three restrictions hold on an interval depending only on $l$. The preparation $Q_i=q(\theta_i)$ allows every $\eps>0$.
+
+\partproof{Step 1. Monotonicity until the hit.}
+For the critical preparation write $d(s)=d_N(s/N)$ in fast time. For $0<\eps\le1/4$,
+\begin{equation}\label{eq:dtrans}
+ d(s)>0\quad(s>0),\qquad
+ (d(s)-1)_+\le2e^{-s}\one_{\{s\ge1/(2\eps)\}} .
+\end{equation}
+Indeed $d(0)=0$ and $d'(s)=(1+\eps^2)e^{-s}\cos(\eps s)>0$ up to $1/(2\eps)$. On this interval $\cos(\eps s)-\eps\sin(\eps s)>0$, so $d(s)<1$. Thereafter $\abs{d(s)-1}\le2e^{-s}\le2e^{-2}<1$. For the first preparation take $d=1$.
+
+In fast time the formula for each imaginary coordinate is
+\begin{equation}\label{eq:imagtrans}
+ \im z_i(s)=\nu\int_0^s k_i(v)d(s-v)
+     \sin\left(\int_0^v w^*(s-t)\dd t\right)\dd v .
+\end{equation}
+While $x$ is positive and decreasing, $0<w^*\le\sin x_0$ and $w^*$ is nonincreasing by the tree convolution with constant past. As in~\eqref{eq:gdsine}, pair each negative sine contribution with the positive one a half-period earlier in angle. The Jacobian is nonincreasing, and for $d=1$ strict positivity follows from the strict decrease of $k_i$.
+
+For the critical preparation, the corresponding lags $v'>v$ satisfy $v'-v\ge\pi/\sin x_0\ge\pi$. By~\eqref{eq:survivalratio} and $R\sin x_0\le1$,
+\[
+ \frac{k_i(v')}{k_i(v)}\le\frac1\pi,\qquad d(s-v)\ge 1-2e^{-\pi}.
+\]
+By~\eqref{eq:dtrans}, $d(s-v')\le1+2e^{-2}<\pi(1-2e^{-\pi})$. Thus the negative contribution is strictly smaller in modulus than its positive partner.
+
+This proves $\im z_i>0$ at every positive time through a first zero, initially for small times and then by excluding a first loss of strict decrease. Indeed $x'(0)<0$ by the drift term, and the tree signal stays strictly positive even at a first hit. At that hit $x'<0$.
+
+If there is no hit, the positive phase tends to zero by the drift term. Then $w^*\to0$ and $z_i\to\nu h_i$ by stability, since the extra real forcing in~\eqref{eq:gpexact} decays. Thus~\eqref{eq:gdlog} holds on a tail, the transient being absent from the imaginary equations. The same argument with Lemma~\ref{lem:tail} as in Theorem~\ref{thm:gddelay} requires~\eqref{eq:gdcondition}.
+
+\partproof{Step 2. A barrier including the initial transient.}
+Suppose~\eqref{eq:gdcondition} holds. Use fast time $s$ and let $y$ be the smaller root, including a double root, of
+\[
+ y=\eps l+c S_{D,r}(y),\qquad c=\eps b\nu .
+\]
+Then $c S_{D,r}'(y)\le1$. In the second preparation we assume $\eps l\le1/4$. Since $S_{D,r}'/S_{D,r}\ge r/(1-y)$ and $r\ge2$, we have
+\begin{equation}\label{eq:boundedrate}
+ y\le(1+r\eps l)/(1+r)\le1/2
+\end{equation}
+in this preparation.
+
+Let $g_r$ be the unit-rate gamma density of shape $r$, $J(v)=\int_v^\infty k_o(t)\dd t$ for $v\ge0$, and $P=g_r*J$, with both factors zero at negative lags. Its transform is $S_{D,r}$. Extend $x$ by $x_0$ before zero. Up to a first hit,~\eqref{eq:gpexact} implies
+\begin{equation}\label{eq:translower}
+ x'\ge-\eps l x-c(P*x)-c x_0 J_+(s),\quad
+ J_+(s)=\int_0^s k_o(v)v(d(s-v)-1)_+\dd v .
+\end{equation}
+Indeed the sine of a nonnegative angle is at most the angle. In the term using $d=1$ we bound $w^*$ by $g_r*x$, extend the positive integral to all lags and exchange integrals, obtaining $P*x$. The extra positive part costs at most $v x_0$ per unit of forcing since the tree signal is at most $x_0$. Also $0\le H_0(x)\le x$ and $0\le\chi(x)\le1$ here.
+
+Write $Z(s)=e^{ys}x(s)/x_0$ and $g(s)=c e^{ys}J_+(s)$. By~\eqref{eq:translower},
+\[
+ Z'(s)\ge c\int_0^\infty e^{yv}P(v)\big(Z(s)-Z(s-v)\big)\dd v-g(s).
+\]
+Put $W=Z-1$ on $s\ge0$ and $W=0$ on $s<0$. For $v>s$ the difference in parentheses equals $W(s)-W(s-v)+1-e^{-y(v-s)}$. Integrating from $0$ to $s$ and using $W(0)=0$ gives
+\begin{equation}\label{eq:barrier}
+ \begin{aligned}
+ W(s)&\ge (k*W)(s)+\int_0^s(F(v)-g(v))\dd v,\\
+ k(t)&=c\int_t^\infty e^{yv}P(v)\dd v,\qquad
+ F(t)=c\int_t^\infty e^{yv}P(v)(1-e^{-y(v-t)})\dd v .
+ \end{aligned}
+\end{equation}
+For $d=1$ we already have $g=0$.
+
+For the critical preparation we compare the two cumulative inputs over the same range of lags. By~\eqref{eq:dtrans}, $g$ vanishes up to $1/(2\eps)\ge1$. For $s\ge1$, applying Fubini and~\eqref{eq:boundedrate} gives
+\begin{equation}\label{eq:errorcumul}
+ \int_0^s g(t)\dd t
+ \le 4c e^{-1/(4\eps)}\int_0^{s-1} k_o(v)\,v e^{yv}\dd v .
+\end{equation}
+Indeed the remaining integral of $2e^{-(1-y)t}$ from $1/(2\eps)$ to infinity is at most $4e^{-1/(4\eps)}$.
+
+Let $U$ have density $g_r$. By the definitions of $P$ and $J$,
+\[
+ F(t)=c\int_0^\infty k_o(v)\int_0^v
+          \EE\big[(e^{y(U+j)}-e^{yt})_+\big]\dd j\dd v .
+\]
+Restrict to $v\le s-1$, $0\le t\le j+1$ and $U\ge2$. The last event has probability at least $e^{-2}$ and on it the integrand inside the expectation is at least $y e^{yj}$. Hence
+\[
+ \int_0^s F(t)\dd t\ge c e^{-2} y\int_0^{s-1} k_o(v)
+        \int_0^v(1+j)e^{yj}\dd j\dd v
+ \ge c e^{-2} y\int_0^{s-1} k_o(v)\,v e^{yv}\dd v ,
+\]
+since $(j e^{yj})'\le(1+j)e^{yj}$. This dominates~\eqref{eq:errorcumul} because $4e^{-1/(4\eps)}\le e^{-2}\eps l\le e^{-2}y$. Thus $\int_0^s(F-g)\ge0$ for every $s$. By~\eqref{eq:barrier} the negative part of $W$ is bounded above by its convolution with $k$, hence vanishes by Gronwall on every finite interval before a hit. It follows that $x(s)\ge x_0 e^{-ys}$ and no finite hit occurs.
+
+\partproof{(2)}
+When $B_*=0$ the solution is constant. For $B_*>0$ the sign argument of Step~1 applies to~\eqref{eq:gplimit}. Indeed $K(t')\le K(t)/(t'-t)$ for $t'>t$ by~\eqref{eq:survivalratio}, first at continuity points and then by right continuity. The angle increases with lag with nondecreasing derivative, bounded by $A$ as long as $X$ is positive and decreasing. The sine integral is strictly positive since $K$ has positive mass near zero. This starts the decrease for small $u>0$ by continuity and positivity of the small angles. The argument still applies at a first hit, using positive lags for the angle change if $\rho=0$. Thus the first derivative there is strictly negative. If there is no hit, $X\downarrow0$, since a positive limit $x_*$ would give $\im Y\to\int_0^\infty K(t)\sin(x_*t)\dd t>0$ by the same pairing.
+
+For $0<B_*\le m_{\rm law}$ choose $y>0$ with $B_*M(y)\le y$. Until a first hit the positive-angle estimate gives $X'\ge-B_*(p*X)$ with the constant past. Consequently the derivative of $e^{yu}X$ is positive at zero and cannot first vanish. At such a time $u$ we would have $X(u-v)<e^{yv}X(u)$ for all $v>0$, by earlier strict increase including the negative history. Integration against $p$ would still give a positive derivative. This rules out the hit.
+
+Conversely suppose no hit occurs. Fix $L>0$ and $0<\delta<1$. At late times
+\begin{equation}\label{eq:limcut}
+ -X'(u)\ge(1-\delta)B_*
+       \int_0^L K(t)\int_0^t X(u-\rho-j)\dd j\dd t .
+\end{equation}
+To justify truncation despite the sine, take $J>L$ large. At late times all angles for lags at most $J$ are uniformly small. A negative contribution paired with a positive one at lag $t\le L$ must come from a lag beyond $J$, and its relative size is at most $1/(J-L)$ by the kernel bound. Pairs with positive lag beyond $L$ have nonnegative net contribution. Taking $J$ large and then the angles small proves~\eqref{eq:limcut}.
+
+Set $\alpha=\liminf_{u\to\infty}(-X'/X)$. By restricting~\eqref{eq:limcut} to a set of lags bounded away from zero with positive mass, we have $-X'(u)\ge c X(u-h)$ at late times for some $c,h>0$. Thus $\alpha>0$ and
+\[
+ X(u)\ge (ch/2) X(u-h/2)
+\]
+by integration up to $u+h/2$. This precludes $\alpha=\infty$. For any $\xi>0$ we have $X(u-v)/X(u)\ge e^{(\alpha-\xi)v}$ eventually on $0\le v\le\rho+L$. Divide~\eqref{eq:limcut} by $X(u)$ and take the lower limit. Sending $\xi,\delta$ to zero and $L$ to infinity gives $\alpha\ge B_*M(\alpha)$ by monotone convergence. Hence $B_*\le m_{\rm law}$.
+
+\partproof{(3)}
+Compact convergence in Proposition~\ref{prop:gplimit} and the strict derivative at a finite first hit give convergence of the first times. When the limit stays positive there is a positive minimum on each compact interval, which gives divergence of the first times in the extended sense.
+\end{proof}
+
+\input{attain}
+
+\subsection{Different graph thresholds on the same directed graph}\label{sec:branch}
+For $T=1$ and $\rho=0$,~\eqref{eq:depth} fails. We give a finite-size distinction between the two sides of the graph test in this case. The proof uses explicit inequalities throughout a range of sizes.
+
+Use the construction of Theorem~\ref{thm:attain} with the minimum tree depth, $s_n=n^2$ and $\ell_n=n$. Now $J_n=n-1$, so there are $n+n^2$ transport sites. For every integer $n\ge2$,
+\[
+ \pi_n=1-1/n,\qquad \vartheta_n=\frac{n-1}{n(1-\pi_n^{n^2})}<1
+\]
+since $n\pi_n^{n^2}<1$. The observer has $h_o=n$, all other means are smaller and $N=n$. The incoming coefficients are $1-\delta_n$ and $\delta_n \vartheta_n$. The entire column $h$ and the frozen fast spectrum are independent of $\delta_n\in(0,1)$ for a given configuration. In~\eqref{eq:gdlimM},
+\begin{equation}\label{eq:chain}
+ M(y)=\frac{e^y-1-y}{y^2},\qquad m_1=1/(e-2).
+\end{equation}
+For $\delta_n\to0$ with $\log(1/\delta_n)/n\to\kappa$ the threshold $b\eps_c^2 n^3$ tends to $m_{1+\kappa}$, by Step~3 of Theorem~\ref{thm:attain}.
+
+\begin{theorem}\label{thm:branch}
+Let $l=b=1$ and $\eps^2 n^3=8/5$. For every $n\ge1024$ the network with $\delta_n=2^{-4n}$ has a $C^1$ graph and that with $\delta_n=2^{-\lceil n/8\rceil}$ has no continuous graph. Only the latter has a first zero for $Q_i=q(\theta_i)$ as in Theorem~\ref{thm:gpzero}. The same distinction holds for the critical preparation for all sufficiently large $n$ with $R\sin x_0\le1$.
+\end{theorem}
+
+\begin{proof}
+Here $a_N<0.04$, $1.59<B_N<1.6$ in~\eqref{eq:scaledtest} and $r\le2\log_2 n+3$. For $\delta_n=2^{-4n}$ take $y=2$ and $q=(1-y/n)^{-1}$. Since $\log q\le 2/(n-2)$ and the second experiment uses at most $n^2+1$ stages in total,
+\[
+ q^r<1.05,\qquad
+ \EE e^{2T_N}\le e^{2n/(n-2)}+2^{-4n}e^{2(n^2+1)/(n-2)}<7.5 .
+\]
+Hence $a_N+B_N M_N(2)<0.04+1.6\cdot1.05\cdot4.5/4<2$.
+
+For $\delta_n=2^{-\lceil n/8\rceil}$, Jensen's inequality gives $M_N(y)\ge M(y)$. On $0<y\le6/5$,
+\[
+ \frac y{M_N(y)}\le \frac{y}{1/2+y/6+y^2/24}\le\frac{30}{19}<B_N .
+\]
+Now reset $y=6/5$ and $q=(1-y/n)^{-1}$. Consider just the event of traversing the entire second path. Since $\vartheta_n\ge1/2$ and $\log \pi_n\ge-1/(n-1)$,
+\[
+ \EE e^{yT_N}\ge\delta_n \vartheta_n \pi_n^{n^2-1}q^{n^2+1}
+ \ge\exp\big(6n/5-(n+1)-(n/8+2)\log 2\big)>e^{n/10}.
+\]
+Thus $M_N(6/5)>n$, excluding the entire remaining range $6/5\le y<n$ by monotonicity. Theorems~\ref{thm:gddelay} and~\ref{thm:gpzero} now give the graph and first-zero assertions. In fact the critical preparation with $R\sin x_0\le1$ works throughout $n\ge1024$. For $l=1$ the exponential inequality in the proof of Theorem~\ref{thm:gpzero}\textup{(1)} at $\eps=1/32$ reduces to $128\le e^6$. By the monotonicity proved there, it also holds for $\eps=\sqrt{8/5}\,n^{-3/2}<1/32$.
+\end{proof}
+
+The two networks in Theorem~\ref{thm:branch} track on every fixed slow interval by~\eqref{eq:gdtracking}. Their limiting phase stays positive, since $m_{\rm law}\ge8/(e^2-3)>8/5$. For the larger weight the first zero therefore tends to infinity in $u$ units. The one-row change preserves all rooted limits of the marked coefficients. There is no uniform bound on $\norm{D^{-1}}_\infty=n$ as in Corollary~\ref{cor:small}.
+
+Figure~\ref{fig:branch} illustrates the size of the change. The left panel uses the Poisson probabilities for the two paths, including the cutoff at $n^2$. For $n=1024$ the two survival functions differ by less than $3\cdot10^{-39}$ everywhere. On the right we use~\eqref{eq:branchmgf} and solve for tangency in~\eqref{eq:scaledtest}. At $b=l=1$ the equations are
+\[
+ \eps_c=(n^3 M_N'(y)-1)^{-1/2},\qquad
+ n\eps_c+M_N(y)/M_N'(y)-y=0 .
+\]
+The last expression is strictly decreasing on the domain of the first. Bisection with 320-bit interval arithmetic at $n=2^j$, $5\le j\le20$, gives $1.70736<\eps_c^2 n^3<1.70738$ and $1.36921<\eps_c^2 n^3<1.36923$ at $n=1024$, in the order of Theorem~\ref{thm:branch}.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/branch.pdf}
+\caption{Survival probabilities and graph thresholds for the two weights in Theorem~\ref{thm:branch}.}
+\label{fig:branch}
+\end{figure}

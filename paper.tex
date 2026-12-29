@@ -1,0 +1,62 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=28mm,right=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,graphicx,microtype,enumitem,xcolor}
+\input{mathtext}
+% Restrict font expansion to text. pdfTeX also loads OT1 fonts for math.
+\DeclareMicrotypeSet[expansion]{romantext}{encoding={T1}}
+\UseMicrotypeSet[expansion]{romantext}
+\definecolor{refblue}{RGB}{20,76,130}
+\usepackage[colorlinks,linkcolor=refblue,citecolor=refblue,urlcolor=refblue,bookmarksopen]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\setlist[enumerate,1]{label=\textup{(\arabic*)},ref=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\partproof}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sa}{\operatorname{sa}}
+\newcommand{\bX}{\mathcal X}
+\newcommand{\bZ}{\mathcal Z}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\sto}{\rightsquigarrow}
+\hypersetup{pdftitle={Invariant graphs, sharp regularity and first passage in directed fast-slow networks},pdfauthor={Haibo Lu}}
+\begin{document}
+\title[Invariant graphs in directed fast--slow networks]{Invariant graphs, sharp regularity and first passage in directed fast--slow networks}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\input{opening}
+\maketitle
+\input{introduction}
+\input{criteria}
+\input{components}
+\input{obstruction}
+\input{slopes}
+\input{powers}
+\input{uniform}
+\input{length}
+\input{transport}
+\input{passage}
+\input{times}
+\input{disclosure}
+\input{references}
+\end{document}
