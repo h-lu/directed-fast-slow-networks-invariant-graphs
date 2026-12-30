@@ -4,6 +4,8 @@
 
 [Read the preprint (64 pages)](Network.pdf) · [LaTeX source](paper.tex) · [Source and reproduction archive](artifacts/Network-source.zip) · [License](LICENSE.md)
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25776466) · [Hexagon preprint](https://hexagonmath.org/2612.11921v1)
+
 ## Problem and contributions
 
 A finite directed network couples slow angular variables and contracting fast blocks. In a fixed finite-dimensional system, normal hyperbolicity can yield a persistent graph of the fast variables over the slow state. However, in growing directed networks a spectral gap alone does not bound nonnormal transients or give graph estimates uniform in network size.
