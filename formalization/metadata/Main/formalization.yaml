@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: Invariant graphs, sharp regularity and first passage in directed fast–slow
+    networks
+  description: Frozen principal Lean formalization of Theorems 1.3 and 1.4, pp. 6–7.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Invariant graphs, sharp regularity and first passage in directed fast–slow
+    networks
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25776466
+  location: Theorems 1.3 and 1.4, pp. 6–7
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: The unchanged paper and matching TeX are at https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/tree/ae6d48eac5136b5dfdbb5d5a76e35800756650e8.
+classification:
+  arxiv:
+  - math.DS
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, pinned Mathlib and Tau Ceti; local proof development
+      and independent statement review.
+  notes: Official verification is tracked by GitHub Actions.
+status:
+  scope: Theorems 1.3 and 1.4, pp. 6–7; the separate Challenge retains intentional
+    statement placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: DirectedFastSlow.theorem_1_3
+    file: Solution.lean
+    comparator_config: comparators/Main.json
+    sorry_count: 0
+    axioms: *id001
+    literature_dependencies: []
+  - declaration: DirectedFastSlow.theorem_1_4
+    file: Solution.lean
+    comparator_config: comparators/Main.json
+    sorry_count: 0
+    axioms: *id001
+    literature_dependencies: []
+review:
+  status: unchecked
+  notes: Both frozen main results compiled and matched exactly. All 80 Solution modules
+    passed local Lean replay; a separate Lean4Lean replay accepted 62,405 transitive
+    constants from an empty environment. No protected Comparator or official con-ron
+    result yet. No registry acceptance claimed.
