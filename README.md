@@ -1,8 +1,12 @@
 # Invariant graphs, sharp regularity and first passage in directed fast–slow networks
 
+[![Lean official mechanical verification](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/runs/52862016891)
+
+**Formalization scope:** Theorems 1.3 and 1.4 (invariant graphs and sharp regularity/first passage): 2/2 exact principal targets passed official verification. [official run](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/runs/52862016891).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
-[![Lean official mechanical verification](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/workflows/lean.yml)
+
 
 [Read the preprint (64 pages)](Network.pdf) · [LaTeX source](paper.tex) · [Source and reproduction archive](artifacts/Network-source.zip) · [License](PAPER-LICENSE.md)
 
@@ -46,7 +50,7 @@ The graph increment is bounded componentwise by $S$ applied to the slow block di
 
 ## Lean formalization
 
-Both frozen main results compiled and matched exactly. All 80 Solution modules passed local Lean replay; a separate Lean4Lean replay accepted 62,405 transitive constants from an empty environment. No protected Comparator or official con-ron result yet. All target proofs use only the three standard axioms. See [formalization guide](formalization/README.md), [complete target configuration](formalization/comparator.json), [official CI](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/workflows/lean.yml) and [licence scope](LICENSE-SCOPE.md). No Palomar registration or official pass is claimed.
+Both frozen main results compiled and matched exactly. All 80 Solution modules passed local Lean replay; a separate Lean4Lean replay accepted 62,405 transitive constants from an empty environment. The subsequent official protected verification accepted both exact principal targets. All target proofs use only the three standard axioms. See [formalization guide](formalization/README.md), [complete target configuration](formalization/comparator.json), [official CI](https://github.com/h-lu/directed-fast-slow-networks-invariant-graphs/actions/workflows/lean.yml) and [licence scope](LICENSE-SCOPE.md). The official mechanical pass is not Palomar registry registration.
 
 ## Reproduction
 
